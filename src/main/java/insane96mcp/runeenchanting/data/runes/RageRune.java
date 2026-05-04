@@ -43,8 +43,8 @@ public class RageRune extends Rune {
     }
 
     @Override
-    public float modifyEnchantmentDamage(Player player, Entity attacked, float damage, float originalDamage, DamageSource damageSource, ItemStack stack) {
-        return damage + (originalDamage * getBonusDamage(player));
+    public float modifyEnchantmentDamage(LivingEntity attacker, Entity attacked, float damage, float originalDamage, DamageSource damageSource, ItemStack stack) {
+        return damage + (originalDamage * getBonusDamage(attacker));
     }
 
     public float getBonusDamage(LivingEntity attacker) {
