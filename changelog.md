@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.1.0
 * Max Health Fix is now required
 * Taking off armor with Healthy no longer makes you regenerate the lost health when putting it back on: the health lost is given back when you equip armor with Healthy again (it's lost on death)
 * Curses can now be removed in the Runic Table even if the item is left with more runes than sockets
