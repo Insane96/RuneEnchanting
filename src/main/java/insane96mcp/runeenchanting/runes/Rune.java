@@ -142,7 +142,18 @@ public abstract class Rune {
         return List.of();
     }
 
+    /**
+     * Fires when an item with this rune leaves an equipment slot ({@code stack} is {@link LivingEquipmentChangeEvent#getFrom()},
+     * a copy of the item). The item's attribute modifiers are still applied and the entity's health hasn't been capped to the
+     * new max health yet.
+     */
     public void onEquipmentChange(LivingEquipmentChangeEvent event, ItemStack stack) {}
+
+    /**
+     * Fires when an item with this rune is put in an equipment slot ({@code stack} is {@link LivingEquipmentChangeEvent#getTo()}).
+     * The item's attribute modifiers are applied only after this event.
+     */
+    public void onEquip(LivingEquipmentChangeEvent event, ItemStack stack) {}
 
     public void onLivingIncomingDamage(LivingIncomingDamageEvent event, ItemStack stack, EnchantmentTarget target) {}
 

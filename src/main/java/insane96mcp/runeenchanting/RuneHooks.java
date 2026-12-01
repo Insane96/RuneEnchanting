@@ -107,6 +107,7 @@ public class RuneHooks extends Feature {
     @SubscribeEvent
     public void onEquipmentChange(LivingEquipmentChangeEvent event) {
         forRunes(event.getFrom(), rune -> rune.onEquipmentChange(event, event.getFrom()));
+        forRunes(event.getTo(), rune -> rune.onEquip(event, event.getTo()));
         //Like vanilla, location changed effects are run when an item is equipped
         if (event.getEntity().level() instanceof ServerLevel level)
             forRunes(event.getTo(), event.getSlot(), rune -> rune.onLocationChanged(level, event.getTo(), event.getEntity()));

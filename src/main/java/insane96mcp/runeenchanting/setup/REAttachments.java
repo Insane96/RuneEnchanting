@@ -44,6 +44,25 @@ public class REAttachments {
                     .copyOnDeath()
                     .build());
 
+    ///Health lost by unequipping items with the Healthy rune, given back when items with the rune are equipped again. Server only, lost on death.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<HealthyStoredHealth>> HEALTHY_STORED_HEALTH =
+            REGISTRY.register("healthy_stored_health", () -> AttachmentType.builder(() -> HealthyStoredHealth.EMPTY)
+                    .serialize(HealthyStoredHealth.CODEC)
+                    .build());
+
+    /**
+     * @param stored health lost by unequipping items with the Healthy rune
+     * @param toRestore health taken from {@code stored} when an item with the rune was equipped, given back on the next
+     *                  tick, once the item's max health modifier is applied
+     */
+    public record HealthyStoredHealth(float stored, float toRestore) {
+        public static final HealthyStoredHealth EMPTY = new HealthyStoredHealth(0f, 0f);
+        public static final Codec<HealthyStoredHealth> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.FLOAT.fieldOf("stored").forGetter(HealthyStoredHealth::stored),
+                Codec.FLOAT.fieldOf("to_restore").forGetter(HealthyStoredHealth::toRestore)
+        ).apply(instance, HealthyStoredHealth::new));
+    }
+
     public record SoulboundEntry(int slot, ItemStack stack) {
         public static final Codec<SoulboundEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.INT.fieldOf("slot").forGetter(SoulboundEntry::slot),
