@@ -107,7 +107,7 @@ All declared in `runeenchanting.mixins.json`. Server-side:
 - `ServerPlayerMixin` — wraps the sprinting on ground `causeFoodExhaustion` (ordinal 3) in `checkMovementStatistics` for Sprinty's extra hunger (skipped when Stamina is installed, which uses extra stamina instead).
 - `ProjectileWeaponItemMixin` — hooks crossbow/bow firing for projectile rune effects.
 - `EnchantWithLevelsFunctionMixin` / `EnchantRandomlyFunctionMixin` — cancels loot-table enchant functions when `disableExperience` is active (replaced by rune loot modifiers).
-- `FishingHookAccessor` / `MobEffectInstanceAccessor` — accessor mixins exposing private fields.
+- `FishingHookAccessor` — accessor mixin exposing private fields.
 
 Client-side (in `mixin/client/`):
 - `GuiGraphicsMixin` — suppresses the XP bar rendering when `disableExperience` is active.

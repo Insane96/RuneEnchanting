@@ -1,20 +1,10 @@
 package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
-import insane96mcp.runeenchanting.RuneEnchanting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.neoforged.neoforge.common.extensions.IAttributeExtension;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 
 public class FireProtectionRune extends DamageReductionRune {
     @Config
     public static Double damageReduction = 0.30d;
-    @Config(description = "Multiple runes don't increase this multiple times")
-    public static Double burningDurationReduction = 0.30d;
 
     @Override
     public String getName() {
@@ -23,27 +13,11 @@ public class FireProtectionRune extends DamageReductionRune {
 
     @Override
     public String getDescription() {
-        return "Reduces damage taken by lava and fire and reduces time on fire";
+        return "Reduces damage taken by lava and fire";
     }
-
-    @Override
-    public String getInfo() {
-        return "Damage reduction: %s%% (max 80%% combined). Burning duration reduction: %s%% (doesn't stack with multiple pieces)";
-    }
-
 
     @Override
     public float damageReduction() {
         return damageReduction.floatValue();
-    }
-
-    @Override
-    public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.BURNING_TIME, new AttributeModifier(RuneEnchanting.id("fire_protection"), -burningDurationReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
-    }
-
-    @Override
-    public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(damageReduction * 100), IAttributeExtension.FORMAT.format(burningDurationReduction * 100));
     }
 }
