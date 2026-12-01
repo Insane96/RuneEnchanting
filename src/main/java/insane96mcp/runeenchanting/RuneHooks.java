@@ -3,27 +3,19 @@ package insane96mcp.runeenchanting;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.event.HurtItemStackEvent;
-import insane96mcp.insanelib.setup.ILAttributes;
 import insane96mcp.runeenchanting.compat.SupplementariesCompat;
-import insane96mcp.runeenchanting.mixin.MobEffectInstanceAccessor;
-import insane96mcp.runeenchanting.runes.MagicProtectionRune;
-import insane96mcp.runeenchanting.runes.ProjectileProtectionRune;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.runes.VibrationDetectionRune;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.util.REUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -94,15 +86,6 @@ public class RuneHooks extends Feature {
     }
 
     @SubscribeEvent
-    public void onEffectApplied(MobEffectEvent.Added event) {
-        if (event.getEffectInstance().isInfiniteDuration()
-                || event.getEffectInstance().getEffect().value().getCategory() != MobEffectCategory.HARMFUL
-                || !RuneHelper.hasRuneOnArmor(event.getEntity(), RERunes.MAGIC_PROTECTION))
-            return;
-        ((MobEffectInstanceAccessor) event.getEffectInstance()).setDuration((int) (event.getEffectInstance().getDuration() * MagicProtectionRune.negativeEffectsDurationMultiplier));
-    }
-
-    @SubscribeEvent
     public void onLivingTick(EntityTickEvent.Pre event) {
         if (!(event.getEntity().level() instanceof ServerLevel level)
                 || !(event.getEntity() instanceof LivingEntity living))
@@ -127,27 +110,6 @@ public class RuneHooks extends Feature {
         //Like vanilla, location changed effects are run when an item is equipped
         if (event.getEntity().level() instanceof ServerLevel level)
             forRunes(event.getTo(), event.getSlot(), rune -> rune.onLocationChanged(level, event.getTo(), event.getEntity()));
-        if (event.getSlot().isArmor())
-            updateProjectileProtectionDetectionRange(event.getEntity());
-    }
-
-    /**
-     * Managed explicitly (rather than through {@code addAttributeModifiers}) because vanilla's per-item attribute
-     * application is keyed only by modifier {@link net.minecraft.resources.ResourceLocation id}, not by slot: with
-     * the same id on every armor piece (needed so the rune doesn't stack), unequipping one rune-bearing piece would
-     * remove the modifier even if another rune-bearing piece is still worn. Recomputing from live armor state here
-     * avoids that.
-     */
-    private static final ResourceLocation PROJECTILE_PROTECTION_DETECTION_RANGE_ID = RuneEnchanting.id("projectile_protection");
-
-    private static void updateProjectileProtectionDetectionRange(LivingEntity entity) {
-        AttributeInstance attributeInstance = entity.getAttribute(ILAttributes.MOB_DETECTION_RANGE);
-        if (attributeInstance == null)
-            return;
-        if (RuneHelper.hasRuneOnArmor(entity, RERunes.PROJECTILE_PROTECTION))
-            attributeInstance.addOrUpdateTransientModifier(new AttributeModifier(PROJECTILE_PROTECTION_DETECTION_RANGE_ID, ProjectileProtectionRune.sightModifier - 1d, AttributeModifier.Operation.ADD_VALUE));
-        else
-            attributeInstance.removeModifier(PROJECTILE_PROTECTION_DETECTION_RANGE_ID);
     }
 
     /**

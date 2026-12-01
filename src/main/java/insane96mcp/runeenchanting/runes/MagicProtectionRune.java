@@ -3,18 +3,11 @@ package insane96mcp.runeenchanting.runes;
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.extensions.IAttributeExtension;
-
-import javax.annotation.Nullable;
 
 public class MagicProtectionRune extends DamageReductionRune {
     @Config
     public static Double damageReduction = 0.30d;
-    @Config(min = 0, max = 1, description = "Multiple runes don't increase this multiple times")
-    public static Double negativeEffectsDurationMultiplier = 0.8d;
 
     @Override
     public String getName() {
@@ -23,12 +16,7 @@ public class MagicProtectionRune extends DamageReductionRune {
 
     @Override
     public String getDescription() {
-        return "Reduces damage taken by magic attacks and decreases the duration of negative effects";
-    }
-
-    @Override
-    public @Nullable String getInfo() {
-        return "Damage reduction: %s%% (max 80%% combined). Negative effects duration: -%s%% (doesn't stack with multiple pieces)";
+        return "Reduces damage taken by magic attacks";
     }
 
     @Override
@@ -41,10 +29,5 @@ public class MagicProtectionRune extends DamageReductionRune {
         super.addItemsToApplicableTag(appender);
         //Wolf armor already absorbs every other damage type, while magic bypasses it
         appender.addTag(REItemTagProvider.WOLF_ARMOR);
-    }
-
-    @Override
-    public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(damageReduction * 100), IAttributeExtension.FORMAT.format((1f - negativeEffectsDurationMultiplier) * 100));
     }
 }
