@@ -35,6 +35,15 @@
     ],
     "subtitle": "subtitles.runeenchanting.curse_learned"
   },
+  "rune.charged_jump": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "block.note_block.pling"
+      }
+    ],
+    "subtitle": "subtitles.runeenchanting.rune.charged_jump"
+  },
   "rune.curse_of_ender": {
     "sounds": [
       {

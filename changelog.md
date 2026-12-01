@@ -3,6 +3,8 @@
 * Taking off armor with Healthy no longer makes you regenerate the lost health when putting it back on: the health lost is given back when you equip armor with Healthy again (it's lost on death)
 * Curses can now be removed in the Runic Table even if the item is left with more runes than sockets
 * Double Jump now consumes 4 durability per double jump instead of 2% of the boots' durability
+* Charged Jump now plays a sound each time the jump charges, higher pitched at each level
+* Fixed the player not hearing the Momentum sound when reaching the maximum level
 * Fixed Double Jump pushing you far forward when used while sprinting, now it only makes you jump higher and keeps your current speed
 * Blast, Fire, Melee, Magic and Projectile Protection no longer have extra effects, they only reduce damage taken from their damage type
   * Blast Protection no longer reduces explosion knockback

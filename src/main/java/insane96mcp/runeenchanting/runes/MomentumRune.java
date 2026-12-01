@@ -127,6 +127,6 @@ public class MomentumRune extends Rune {
         int amplifier = current == null ? 0 : Math.min(current.getAmplifier() + 1, maxLevel - 1);
         entity.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, true));
         if (amplifier == maxLevel - 1 && (current == null || current.getAmplifier() < amplifier))
-            entity.playSound(RESoundEvents.MOMENTUM.get(), 0.5f, 1.75f);
+            entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), RESoundEvents.MOMENTUM.get(), entity.getSoundSource(), 0.5f, 1.75f);
     }
 }
