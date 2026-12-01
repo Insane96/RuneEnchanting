@@ -32,7 +32,7 @@ public record ServerboundDoubleJumpMessage() implements CustomPacketPayload {
             ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
             if (!RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
                 return;
-            int damage = (int) Math.ceil(DoubleJumpRune.durabilityConsumed * boots.getMaxDamage());
+            int damage = DoubleJumpRune.durabilityConsumed;
             if (damage <= 0)
                 return;
             boots.hurtAndBreak(damage, (ServerLevel) player.level(), player,
