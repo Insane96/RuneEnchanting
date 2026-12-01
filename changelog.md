@@ -1,5 +1,6 @@
 # Upcoming
 * Curses can now be removed in the Runic Table even if the item is left with more runes than sockets
+* Double Jump now consumes 4 durability per double jump instead of 2% of the boots' durability
 
 # 1.6.0.0-beta
 * Rebalanced sockets, so that stronger materials no longer get fewer sockets

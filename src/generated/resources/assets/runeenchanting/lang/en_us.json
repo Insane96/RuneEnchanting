@@ -145,7 +145,7 @@
   "rune.runeenchanting.depth_strider.info": "Water movement efficiency: +%s%%",
   "rune.runeenchanting.double_jump": "Double Jump",
   "rune.runeenchanting.double_jump.description": "Press jump while in the air to jump again",
-  "rune.runeenchanting.double_jump.info": "Durability consumed per double jump: %s%%",
+  "rune.runeenchanting.double_jump.info": "Durability consumed per double jump: %s",
   "rune.runeenchanting.dwarfing": "Dwarfing",
   "rune.runeenchanting.dwarfing.description": "Increases mining speed. The deeper you mine, the higher the mining speed",
   "rune.runeenchanting.dwarfing.info": "Max bonus mining speed: %s",

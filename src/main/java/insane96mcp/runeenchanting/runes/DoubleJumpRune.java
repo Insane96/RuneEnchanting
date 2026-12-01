@@ -17,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.common.extensions.IAttributeExtension;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
@@ -25,8 +24,8 @@ import javax.annotation.Nullable;
 public class DoubleJumpRune extends Rune {
     @Config
     public static Integer extraJumps = 1;
-    @Config(min = 0, max = 1, description = "Percentage")
-    public static Double durabilityConsumed = 0.02d;
+    @Config(min = 0)
+    public static Integer durabilityConsumed = 4;
 
     private static final String DOUBLE_JUMPS_KEY = "runeenchanting:double_jumps";
 
@@ -42,7 +41,7 @@ public class DoubleJumpRune extends Rune {
 
     @Override
     public @Nullable String getInfo() {
-        return "Durability consumed per double jump: %s%%";
+        return "Durability consumed per double jump: %s";
     }
 
     @Override
@@ -94,6 +93,6 @@ public class DoubleJumpRune extends Rune {
 
     @Override
     public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(durabilityConsumed * 100));
+        return Component.translatable(getInfoTranslationKey(), durabilityConsumed);
     }
 }
