@@ -11,12 +11,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
@@ -66,7 +69,12 @@ public class DoubleJumpRune extends Rune {
         if (jumpsUsed >= extraJumps)
             return;
 
-        player.jumpFromGround();
+        //Not using jumpFromGround, as while sprinting it adds a forward boost that in the air (low friction) pushes the player much further
+        Vec3 motion = player.getDeltaMovement();
+        float jumpPower = (float) player.getAttributeValue(Attributes.JUMP_STRENGTH) + player.getJumpBoostPower();
+        player.setDeltaMovement(motion.x, jumpPower, motion.z);
+        player.hasImpulse = true;
+        CommonHooks.onLivingJump(player);
         player.getPersistentData().putInt(DOUBLE_JUMPS_KEY, jumpsUsed + 1);
         player.fallDistance = 0f;
         ServerboundDoubleJumpMessage.send();
