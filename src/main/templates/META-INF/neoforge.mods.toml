@@ -38,6 +38,13 @@ Find gems and upgrade your tools
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="maxhealthfix"
+    type="required"
+    versionRange="${max_health_fix_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="stamina"
     type="optional"
     versionRange="${stamina_version_range}"

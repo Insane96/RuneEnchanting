@@ -90,6 +90,9 @@ dependencies {
     compileOnly("maven.modrinth:insane-stamina:${stamina_version}") { transitive = false }
     compileOnly("maven.modrinth:supplementaries:${supplementaries_version}") { transitive = false }
     implementation(jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.3"))
+    localRuntime("maven.modrinth:max-health-fix:${max_health_fix_version}") { transitive = false }
+    localRuntime("maven.modrinth:bookshelf-lib:${bookshelf_version}") { transitive = false }
+    localRuntime("maven.modrinth:prickle:${prickle_version}") { transitive = false }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -104,6 +107,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version            : mod_version,
             insanelib_version_range: insanelib_version_range,
             stamina_version_range  : stamina_version_range,
+            max_health_fix_version_range: max_health_fix_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
