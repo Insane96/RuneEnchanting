@@ -58,7 +58,6 @@ public class RELanguageProvider extends LanguageProvider {
         add("container.runeenchanting.runic_table.reason.too_many_curses", "The item can't have more curses");
         add("container.runeenchanting.runic_table.reason.not_present", "The item doesn't have this rune");
         add("container.runeenchanting.runic_table.reason.curse_locked", "Curses can't be removed");
-        add("container.runeenchanting.runic_table.reason.would_overload", "Removing this curse would leave the item with too many runes");
         add(RuneEnchanting.lang("encased_rune.tooltip"), "Smelt to get a random rune");
         add(RuneEnchanting.lang("sockets"), "Sockets: %d/%d");
         add(RuneEnchanting.lang("sockets_with_curses"), "Sockets: %d/%d (Curses: %d/%d)");

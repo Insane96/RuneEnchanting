@@ -1,3 +1,6 @@
+# Upcoming
+* Curses can now be removed in the Runic Table even if the item is left with more runes than sockets
+
 # 1.6.0.0-beta
 * Rebalanced sockets, so that stronger materials no longer get fewer sockets
   * Tools, weapons, armor, bows, crossbows and tridents now have 4 sockets, no matter the material

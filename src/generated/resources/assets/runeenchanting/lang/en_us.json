@@ -25,7 +25,6 @@
   "container.runeenchanting.runic_table.reason.not_applicable": "Can't be applied to this item",
   "container.runeenchanting.runic_table.reason.not_present": "The item doesn't have this rune",
   "container.runeenchanting.runic_table.reason.too_many_curses": "The item can't have more curses",
-  "container.runeenchanting.runic_table.reason.would_overload": "Removing this curse would leave the item with too many runes",
   "container.runeenchanting.runic_table.search": "Search...",
   "container.runeenchanting.runic_table.sockets": "Sockets: %s/%s",
   "death.attack.runeenchanting.blood_fueled": "%1$s's was consumed by blood-fueled rune",

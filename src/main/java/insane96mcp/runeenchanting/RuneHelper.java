@@ -152,7 +152,7 @@ public class RuneHelper {
     }
 
     public enum RemoveCheck {
-        OK, NOT_PRESENT, CURSE_LOCKED, WOULD_OVERLOAD;
+        OK, NOT_PRESENT, CURSE_LOCKED;
 
         public String getTranslationKey() {
             return "container.runeenchanting.runic_table.reason." + name().toLowerCase(java.util.Locale.ROOT);
@@ -176,18 +176,12 @@ public class RuneHelper {
         return ApplyCheck.OK;
     }
 
-    ///Whether a player can remove the rune from the item. Curses need extractCurses and, since they grant sockets, must not leave the item overloaded
+    ///Whether a player can remove the rune from the item. Curses need extractCurses (removing one can leave the item overloaded, since curses can grant sockets)
     public static RemoveCheck canRemoveRune(ItemStack stack, Holder<Rune> rune) {
         if (!stack.getOrDefault(REDataComponents.RUNES, List.of()).contains(rune))
             return RemoveCheck.NOT_PRESENT;
-        if (Rune.isCurse(rune)) {
-            if (!RuneFeature.extractCurses)
-                return RemoveCheck.CURSE_LOCKED;
-            ItemStack result = stack.copy();
-            removeRune(result, rune);
-            if (isOverloaded(result))
-                return RemoveCheck.WOULD_OVERLOAD;
-        }
+        if (Rune.isCurse(rune) && !RuneFeature.extractCurses)
+            return RemoveCheck.CURSE_LOCKED;
         return RemoveCheck.OK;
     }
 
