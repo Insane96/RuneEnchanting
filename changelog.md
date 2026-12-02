@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.2.0
 * Decreased Enduring Rune bonus durability (+200% -> +150%)
 * Runes in the Runic Table now have the same tooltip in both lists, and their description is always shown without holding shift
 * Unknown Curses now have a description that tells how to discover them
