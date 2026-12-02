@@ -129,7 +129,18 @@ public class RuneHelper {
         return (int) runes.stream().filter(rune -> Rune.isEnabled(rune) && Rune.isCurse(rune)).count();
     }
 
+    /**
+     * Disabled runes on the item, or the one stored in it if it's a rune item. They have no effect and can only be removed (or rerolled, if stored in a rune item)
+     */
+    public static List<Holder<Rune>> getDisabledRunes(ItemStack stack) {
+        Holder<Rune> storedRune = stack.get(REDataComponents.STORED_RUNE);
+        List<Holder<Rune>> runes = stack.getOrDefault(REDataComponents.RUNES, storedRune == null ? List.of() : List.of(storedRune));
+        return runes.stream().filter(rune -> !Rune.isEnabled(rune)).toList();
+    }
+
     public static boolean addRune(ItemStack stack, Holder<Rune> rune) {
+        if (!Rune.isEnabled(rune))
+            return false;
         List<Holder<Rune>> runes = new ArrayList<>(stack.getOrDefault(REDataComponents.RUNES, List.of()));
         if (runes.contains(rune))
             return false;
@@ -159,7 +170,7 @@ public class RuneHelper {
         }
     }
 
-    ///Whether a player can apply the rune to the item (unlike {@link #addRune}, also checks if the rune is enabled and applicable)
+    ///Whether a player can apply the rune to the item (unlike {@link #addRune}, also checks if the rune is applicable)
     public static ApplyCheck canApplyRune(ItemStack stack, Holder<Rune> rune) {
         if (!Rune.isEnabled(rune))
             return ApplyCheck.DISABLED;
@@ -176,11 +187,11 @@ public class RuneHelper {
         return ApplyCheck.OK;
     }
 
-    ///Whether a player can remove the rune from the item. Curses need extractCurses (removing one can leave the item overloaded, since curses can grant sockets)
+    ///Whether a player can remove the rune from the item. Curses need extractCurses, unless they're disabled (removing one can leave the item overloaded, since curses can grant sockets)
     public static RemoveCheck canRemoveRune(ItemStack stack, Holder<Rune> rune) {
         if (!stack.getOrDefault(REDataComponents.RUNES, List.of()).contains(rune))
             return RemoveCheck.NOT_PRESENT;
-        if (Rune.isCurse(rune) && !RuneFeature.extractCurses)
+        if (Rune.isCurse(rune) && Rune.isEnabled(rune) && !RuneFeature.extractCurses)
             return RemoveCheck.CURSE_LOCKED;
         return RemoveCheck.OK;
     }
@@ -198,9 +209,13 @@ public class RuneHelper {
         return true;
     }
 
+    /**
+     * Removes the runes from the item and returns the removed ones
+     * @param clearCurses if false, curses are kept, unless they're disabled
+     */
     public static List<Holder<Rune>> clearRunes(ItemStack stack, boolean clearCurses) {
         List<Holder<Rune>> runes = new ArrayList<>(stack.getOrDefault(REDataComponents.RUNES, List.of()));
-        List<Holder<Rune>> kept = clearCurses ? List.of() : runes.stream().filter(Rune::isCurse).toList();
+        List<Holder<Rune>> kept = clearCurses ? List.of() : runes.stream().filter(rune -> Rune.isCurse(rune) && Rune.isEnabled(rune)).toList();
         if (kept.isEmpty()) {
             //Removed instead of set to false, so items with vanilla enchantments keep their glint
             stack.remove(REDataComponents.RUNES);

@@ -2,6 +2,12 @@
 * Decreased Enduring Rune bonus durability (+200% -> +150%)
 * Runes in the Runic Table now have the same tooltip in both lists, and their description is always shown without holding shift
 * Unknown Curses now have a description that tells how to discover them
+* Disabled runes are now shown as "Disabled Rune" in tooltips and in the Runic Table, instead of being hidden or looking like any other rune
+  * Right click with a disabled rune in hand to turn it into a random one
+  * Disabled curses can always be removed from items, even if curses can't
+  * Disabled runes can no longer be stored in the Runic Table: when removed from an item they go in the inventory. The ones already stored can be taken out
+  * Disabled runes are no longer in the creative tab and can no longer be added to items with `/rune add`
+* Fixed the attribute bonuses of runes (e.g. Healthy's max health) staying until relogging if the rune was disabled, or the item became overloaded, with `/reload` while the item was equipped
 
 # 1.6.1.0
 * Max Health Fix is now required

@@ -67,7 +67,7 @@ public class RunicTableBlock extends BaseEntityBlock {
         return new RunicTableBlockEntity(pos, state);
     }
 
-    ///Right-clicking with a rune stores the whole held stack
+    ///Right-clicking with a rune stores the whole held stack (disabled runes open the menu instead, like any other item)
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!RunicTableMenu.isStorableRune(stack))

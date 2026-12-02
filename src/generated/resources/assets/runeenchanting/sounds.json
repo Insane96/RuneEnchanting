@@ -35,6 +35,15 @@
     ],
     "subtitle": "subtitles.runeenchanting.curse_learned"
   },
+  "item.rune.reroll": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "block.enchantment_table.use"
+      }
+    ],
+    "subtitle": "subtitles.runeenchanting.item.rune.reroll"
+  },
   "rune.charged_jump": {
     "sounds": [
       {

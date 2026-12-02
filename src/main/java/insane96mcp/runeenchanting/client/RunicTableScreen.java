@@ -39,7 +39,7 @@ import java.util.Locale;
  * Left: tool slot, socket counter and the tool's runes (each with a remove button).
  * Right: search box and the scrollable list of the stored runes. With a tool, only the runes that can be applied to it are listed.
  * Left click applies, right click extracts one, shift + right click extracts a stack. Clicking the list while holding runes stores them (left: all, right: one).
- * Both lists are sorted alphabetically by the shown name. Textures are placeholders drawn with fills.
+ * Both lists are sorted alphabetically by the shown name, with disabled runes at the end. Textures are placeholders drawn with fills.
  */
 public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
     private static final ResourceLocation TEXTURE = RuneEnchanting.id("textures/gui/container/runic_table.png");
@@ -66,6 +66,7 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
     private static final int TEXT = 0xFFFFFF;
     private static final int TEXT_CURSE = 0xFF5555;
     private static final int TEXT_UNAVAILABLE = 0x777777;
+    private static final int TEXT_DISABLED = 0xAAAAAA;
     private static final int TEXT_DARK = 0x404040;
     private static final int TEXT_COUNT = 0xAAAAAA;
     private static final int TEXT_OVERLOADED = 0xAA0000;
@@ -115,8 +116,10 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         this.addRenderableWidget(this.searchBox);
     }
 
-    ///Name shown for a rune: curses the player hasn't learned yet are shown as "Unknown Curse"
+    ///Name shown for a rune: disabled runes are shown as "Disabled Rune", curses the player hasn't learned yet as "Unknown Curse"
     private static Component getDisplayName(Holder<Rune> rune) {
+        if (!Rune.isEnabled(rune))
+            return Component.translatable(RuneEnchanting.lang("disabled_rune"));
         if (isUnknownCurse(rune))
             return Component.translatable(RuneEnchanting.lang("unknown_curse"));
         return rune.value().getNameComponent();
@@ -126,7 +129,9 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         return Rune.isCurse(rune) && RuneFeature.mustLearnCurses && !CurseKnowledge.isLearned(Minecraft.getInstance().player, rune);
     }
 
-    private static final Comparator<Holder<Rune>> ALPHABETICAL = Comparator.comparing(rune -> getDisplayName(rune).getString(), String.CASE_INSENSITIVE_ORDER);
+    ///Alphabetical, with disabled runes at the end
+    private static final Comparator<Holder<Rune>> DISPLAY_ORDER = Comparator.<Holder<Rune>, Boolean>comparing(rune -> !Rune.isEnabled(rune))
+            .thenComparing(rune -> getDisplayName(rune).getString(), String.CASE_INSENSITIVE_ORDER);
 
     private void updateLists() {
         ItemStack tool = this.menu.getTool();
@@ -143,11 +148,11 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             }
             storage.add(entry);
         }
-        storage.sort(Comparator.comparing(Object2IntMap.Entry::getKey, ALPHABETICAL));
+        storage.sort(Comparator.comparing(Object2IntMap.Entry::getKey, DISPLAY_ORDER));
         this.visibleStorage = storage;
         //All the runes on the tool, disabled ones included so they can be removed
         List<Holder<Rune>> runes = new ArrayList<>(tool.getOrDefault(REDataComponents.RUNES, List.of()));
-        runes.sort(ALPHABETICAL);
+        runes.sort(DISPLAY_ORDER);
         this.toolRunes = runes;
     }
 
@@ -191,7 +196,7 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             int buttonX = x + TOOL_LIST_WIDTH - REMOVE_BUTTON_WIDTH;
             if (hoveredRow == index)
                 blitTranslucentSprite(guiGraphics, ROW_HIGHLIGHTED_SPRITE, x, rowY, buttonX - x, ROW_HEIGHT);
-            int color = !Rune.isEnabled(rune) ? TEXT_UNAVAILABLE : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
+            int color = !Rune.isEnabled(rune) ? TEXT_DISABLED : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
             String name = truncate(getDisplayName(rune).getString(), TOOL_LIST_WIDTH - REMOVE_BUTTON_WIDTH - 4);
             guiGraphics.drawString(this.font, name, x + 2, rowY + 2, color, false);
             boolean canRemove = RuneHelper.canRemoveRune(tool, rune) == RuneHelper.RemoveCheck.OK;
@@ -223,9 +228,9 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             String count = "x" + entry.getIntValue();
             int countWidth = this.font.width(count);
             guiGraphics.drawString(this.font, count, x + STORAGE_WIDTH - 2 - countWidth, rowY + 2, TEXT_COUNT, false);
-            //Grayed out if it can't be applied to the current tool (or, without a tool, if it's disabled)
-            boolean available = tool.isEmpty() ? Rune.isEnabled(rune) : RuneHelper.canApplyRune(tool, rune) == RuneHelper.ApplyCheck.OK;
-            int color = !available ? TEXT_UNAVAILABLE : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
+            //Grayed out if it can't be applied to the current tool. Disabled runes (stored before being disabled) are listed only without a tool
+            boolean available = tool.isEmpty() || RuneHelper.canApplyRune(tool, rune) == RuneHelper.ApplyCheck.OK;
+            int color = !Rune.isEnabled(rune) ? TEXT_DISABLED : !available ? TEXT_UNAVAILABLE : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
             String name = truncate(getDisplayName(rune).getString(), STORAGE_WIDTH - countWidth - 8);
             guiGraphics.drawString(this.font, name, x + 2, rowY + 2, color, false);
         }
@@ -286,7 +291,7 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         if (storageRow >= 0) {
             Holder<Rune> rune = this.visibleStorage.get(storageRow).getKey();
             ItemStack runeStack = RunicTableBlockEntity.createRuneStack(rune, 1);
-            List<Component> lines = getRuneTooltip(rune, runeStack);
+            List<Component> lines = getRuneTooltip(rune, runeStack, "disabled_rune.stored");
             lines.add(CommonComponents.EMPTY);
             if (!tool.isEmpty()) {
                 RuneHelper.ApplyCheck check = RuneHelper.canApplyRune(tool, rune);
@@ -306,7 +311,7 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             toolRow = getHoveredRemoveButton(mouseX, mouseY);
         if (toolRow >= 0) {
             Holder<Rune> rune = this.toolRunes.get(toolRow);
-            List<Component> lines = getRuneTooltip(rune, tool);
+            List<Component> lines = getRuneTooltip(rune, tool, "disabled_rune.on_item");
             lines.add(CommonComponents.EMPTY);
             RuneHelper.RemoveCheck check = RuneHelper.canRemoveRune(tool, rune);
             if (check == RuneHelper.RemoveCheck.OK)
@@ -317,9 +322,14 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         }
     }
 
-    ///Tooltip shared by both lists: name, description and infos of the rune. Same infos as the item tooltip (RuneFeature.onTooltip), but shown without holding shift
-    private List<Component> getRuneTooltip(Holder<Rune> rune, ItemStack stack) {
+    ///Tooltip shared by both lists: name, description and infos of the rune. Same infos as the item tooltip (RuneFeature.onTooltip), but shown without holding shift. Disabled runes only have the given description
+    private List<Component> getRuneTooltip(Holder<Rune> rune, ItemStack stack, String disabledDescription) {
         List<Component> lines = new ArrayList<>();
+        if (!Rune.isEnabled(rune)) {
+            lines.add(getDisplayName(rune).copy().withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(RuneEnchanting.lang(disabledDescription)).withStyle(ChatFormatting.GRAY));
+            return lines;
+        }
         boolean curse = Rune.isCurse(rune);
         lines.add(getDisplayName(rune).copy().withStyle(curse ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE));
         if (isUnknownCurse(rune))
@@ -330,8 +340,6 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
                 lines.add(Component.translatable(RuneEnchanting.lang("cursed_info")).withStyle(ChatFormatting.GRAY));
             rune.value().addTooltip(stack, lines, new ExtraInfosTooltipFlag(this.minecraft.options.advancedItemTooltips, false, true));
         }
-        if (!Rune.isEnabled(rune))
-            lines.add(Component.translatable(RuneHelper.ApplyCheck.DISABLED.getTranslationKey()).withStyle(ChatFormatting.RED));
         return lines;
     }
 
