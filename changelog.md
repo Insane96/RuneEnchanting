@@ -12,6 +12,8 @@
   * Items that don't fit in the inventory are now dropped at the player's feet
 * Fixed Telekinesis deleting the drops of mobs killed by the arrows of a player that died in the meantime
 * Fixed Telekinesis and other runes possibly missing drops added or changed by other mods
+* Fixed Charged Jump playing the sound only for the first charge
+* Fixed Momentum not playing the sound when reaching the maximum level
 
 # 1.6.1.0
 * Max Health Fix is now required

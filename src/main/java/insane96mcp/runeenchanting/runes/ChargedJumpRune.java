@@ -55,8 +55,10 @@ public class ChargedJumpRune extends Rune {
             ticks = 0;
             MobEffectInstance current = entity.getEffect(MobEffects.JUMP);
             int amplifier = Math.min((current == null ? 0 : current.getAmplifier()) + 1, maxJumpBoostAmplifier);
+            // Must be checked before addEffect, as it updates the current instance
+            boolean isIncreased = current == null || current.getAmplifier() < amplifier;
             entity.addEffect(new MobEffectInstance(MobEffects.JUMP, (int) (timeToCharge * 1.5d), amplifier, false, false, true));
-            if (current == null || current.getAmplifier() < amplifier) {
+            if (isIncreased) {
                 float pitch = 0.5f + 1.5f * amplifier / Math.max(1, maxJumpBoostAmplifier);
                 level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), RESoundEvents.CHARGED_JUMP.get(), entity.getSoundSource(), 0.5f, pitch);
             }
