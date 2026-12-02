@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -66,15 +67,44 @@ public class TelekinesisRune extends Rune {
         drops.removeIf(itemEntity -> collectIntoInventory(player, itemEntity));
     }
 
-    /// @return true if the whole stack fit in the inventory
+    /**
+     * Picks up the item like the player touched it, so the pickup events are fired and other mods can put the item in
+     * their containers (e.g. Supplementaries' quiver, shulker boxes with ISO's auto pickup). What doesn't fit is moved to
+     * the player's feet.
+     * @return true if the whole stack was picked up. The item entity is discarded, but its stack may not be empty
+     * (see {@link ItemEntity#playerTouch})
+     */
     private static boolean collectIntoInventory(Player player, ItemEntity itemEntity) {
-        ItemStack itemStack = itemEntity.getItem();
-        int originalCount = itemStack.getCount();
-        player.getInventory().add(itemStack);
-        if (itemStack.getCount() != originalCount) {
+        //Same conditions as vanilla pickup. E.g. items given to a player that died before their arrow killed the mob would be lost on respawn
+        if (!player.isAlive() || player.isSpectator())
+            return false;
+
+        int originalCount = itemEntity.getItem().getCount();
+        itemEntity.setNoPickUpDelay();
+        int count;
+        //Mods that pick up only part of the stack can prevent the rest from being picked up until the next touch
+        do {
+            count = itemEntity.getItem().getCount();
+            itemEntity.playerTouch(player);
+        } while (!isCollected(itemEntity) && itemEntity.getItem().getCount() < count);
+
+        boolean collected = isCollected(itemEntity);
+        if (!collected) {
+            itemEntity.setDefaultPickUpDelay();
+            //Fake players may be anywhere, and the player may have changed dimension after shooting
+            if (!player.isFakePlayer() && player.level() == itemEntity.level()) {
+                itemEntity.moveTo(player.position());
+                itemEntity.setDeltaMovement(Vec3.ZERO);
+            }
+        }
+        if (originalCount > 0 && (collected || itemEntity.getItem().getCount() < originalCount)) {
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), RESoundEvents.TELEKINESIS.get(), SoundSource.PLAYERS, 0.2F,
                     ((player.level().random.nextFloat() - player.level().random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
         }
-        return itemStack.isEmpty();
+        return collected;
+    }
+
+    private static boolean isCollected(ItemEntity itemEntity) {
+        return itemEntity.isRemoved() || itemEntity.getItem().isEmpty();
     }
 }
