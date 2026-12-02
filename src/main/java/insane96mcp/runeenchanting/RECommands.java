@@ -40,7 +40,8 @@ public class RECommands {
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("add")
                     .then(Commands.argument("rune", ResourceLocationArgument.id())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(RERunes.REGISTRY.keySet(), builder))
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
+                            RERunes.REGISTRY.holders().filter(Rune::isEnabled).map(holder -> holder.key().location()), builder))
                         .executes(RECommands::addRune)))
                 .then(Commands.literal("remove")
                     .then(Commands.argument("rune", ResourceLocationArgument.id())
@@ -113,6 +114,10 @@ public class RECommands {
             return 0;
         }
         Holder<Rune> runeHolder = holderOpt.get();
+        if (!Rune.isEnabled(runeHolder)) {
+            ctx.getSource().sendFailure(runeHolder.value().getNameComponent().append(" is disabled"));
+            return 0;
+        }
         if (!RuneHelper.addRune(stack, runeHolder)) {
             ctx.getSource().sendFailure(Component.literal("Sockets full or item already has ").append(runeHolder.value().getNameComponent()));
             return 0;

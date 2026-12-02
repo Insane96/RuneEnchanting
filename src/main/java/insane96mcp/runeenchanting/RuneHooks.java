@@ -6,22 +6,26 @@ import insane96mcp.insanelib.event.HurtItemStackEvent;
 import insane96mcp.runeenchanting.compat.SupplementariesCompat;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.runes.VibrationDetectionRune;
+import insane96mcp.runeenchanting.setup.REDataComponents;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.util.REUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.EnchantmentTarget;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -36,9 +40,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import javax.annotation.Nullable;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -71,6 +73,45 @@ public class RuneHooks extends Feature {
     @SubscribeEvent
     public void onStackAttributeModifiers(ItemAttributeModifierEvent event) {
         forRunes(event.getItemStack(), rune -> rune.addAttributeModifiers(event));
+    }
+
+    /**
+     * Updates the attribute modifiers that runes give to every loaded entity, after runes may have become active or inactive without the items changing
+     * (e.g. disabled, or on items overloaded by a data pack).
+     * Vanilla updates them only when an item changes, and removes the ones that the old item gives at that moment: the ones of a rune that
+     * became inactive while equipped aren't among them, so they would stay even after the item is taken off.
+     */
+    static void refreshRuneModifiers(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels())
+            for (Entity entity : level.getAllEntities())
+                if (entity instanceof LivingEntity living)
+                    refreshRuneModifiers(living);
+    }
+
+    private static void refreshRuneModifiers(LivingEntity entity) {
+        Map<EquipmentSlot, ItemAttributeModifiers> runeModifiers = new EnumMap<>(EquipmentSlot.class);
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = entity.getItemBySlot(slot);
+            List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
+            if (runes == null)
+                continue;
+            //Every rune on the item, inactive ones included
+            ItemAttributeModifierEvent event = new ItemAttributeModifierEvent(stack, ItemAttributeModifiers.EMPTY);
+            for (Holder<Rune> holder : runes)
+                holder.value().addAttributeModifiers(event);
+            runeModifiers.put(slot, event.build());
+        }
+        //All removed before adding back the active ones, as the same rune can be on more than one item
+        runeModifiers.forEach((slot, modifiers) -> modifiers.forEach(slot, (attribute, modifier) -> {
+            AttributeInstance instance = entity.getAttribute(attribute);
+            if (instance != null)
+                instance.removeModifier(modifier.id());
+        }));
+        runeModifiers.forEach((slot, modifiers) -> entity.getItemBySlot(slot).forEachModifier(slot, (attribute, modifier) -> {
+            AttributeInstance instance = entity.getAttribute(attribute);
+            if (instance != null && modifiers.modifiers().stream().anyMatch(entry -> entry.matches(attribute, modifier.id())))
+                instance.addOrUpdateTransientModifier(modifier);
+        }));
     }
 
     @SubscribeEvent

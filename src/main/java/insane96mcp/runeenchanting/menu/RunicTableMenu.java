@@ -88,8 +88,10 @@ public class RunicTableMenu extends AbstractContainerMenu {
         return RERunes.REGISTRY.stream().anyMatch(rune -> rune.canBeAppliedTo(stack));
     }
 
+    ///Disabled runes can't be stored, they can only be rerolled (see {@link RuneItem})
     public static boolean isStorableRune(ItemStack stack) {
-        return stack.is(REItems.RUNE) && stack.has(REDataComponents.STORED_RUNE);
+        Holder<Rune> rune = stack.get(REDataComponents.STORED_RUNE);
+        return stack.is(REItems.RUNE) && rune != null && Rune.isEnabled(rune);
     }
 
     @Nullable
@@ -167,7 +169,11 @@ public class RunicTableMenu extends AbstractContainerMenu {
         if (!RuneHelper.removeRune(result, rune))
             return;
         toolContainer.setItem(0, result);
-        blockEntity.addRune(rune, 1);
+        if (Rune.isEnabled(rune))
+            blockEntity.addRune(rune, 1);
+        else
+            //Disabled runes can't be stored, so they're given to the player
+            player.getInventory().placeItemBackInInventory(RunicTableBlockEntity.createRuneStack(rune, 1));
         RECriteriaTriggers.RUNE_REMOVED.get().trigger(player);
         playSound(RESoundEvents.RUNIC_TABLE_REMOVE.get());
     }

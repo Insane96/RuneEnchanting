@@ -42,7 +42,7 @@ public class ClientSetup {
                 return false;
 
             String letter = rune.value().getNameComponent().getString().trim().substring(0, 1).toUpperCase(Locale.ROOT);
-            int color = (Rune.isCurse(rune) ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE).getColor();
+            int color = (!Rune.isEnabled(rune) ? ChatFormatting.GRAY : Rune.isCurse(rune) ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE).getColor();
 
             guiGraphics.pose().pushPose();
             guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
@@ -66,7 +66,7 @@ public class ClientSetup {
 
     public static void onBuildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (Holder<Rune> runeHolder : RERunes.REGISTRY.holders().sorted(Comparator.comparing(Rune::isCurse).thenComparing(h -> h.getKey().location().getPath())).toList()) {
+            for (Holder<Rune> runeHolder : RERunes.REGISTRY.holders().filter(Rune::isEnabled).sorted(Comparator.comparing(Rune::isCurse).thenComparing(h -> h.getKey().location().getPath())).toList()) {
                 ItemStack stack = new ItemStack(REItems.RUNE.get());
                 stack.set(REDataComponents.STORED_RUNE.get(), runeHolder);
                 event.accept(stack);

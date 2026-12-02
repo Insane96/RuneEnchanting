@@ -30,6 +30,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -51,11 +52,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.event.GatherSkippedAttributeTooltipsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -64,6 +67,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.Comparator;
 import java.util.List;
@@ -332,9 +336,10 @@ public class RuneFeature extends Feature {
                     .toList();
         int runesCount = RuneHelper.countRunes(stack, false);
         int noCursesRunesCount = RuneHelper.countRunes(stack);
+        List<Holder<Rune>> disabledRunes = RuneHelper.getDisabledRunes(stack);
         boolean overloaded = RuneHelper.isOverloaded(stack);
         if (sockets > 0 && !stack.is(REItems.RUNE)) {
-            if (runesCount > 0 || showExtraInfos(event.getFlags())) {
+            if (runesCount > 0 || !disabledRunes.isEmpty() || showExtraInfos(event.getFlags())) {
                 event.getToolTip().add(CommonComponents.space());
                 int curseSockets = RuneHelper.getCurseSockets(stack);
                 Component socketsLine = curseSockets > 0
@@ -369,8 +374,33 @@ public class RuneFeature extends Feature {
                 holder.value().addTooltip(stack, event.getToolTip(), event.getFlags());
             }
         }
+        //The description is always shown, as it tells what to do with the disabled rune
+        Component disabledDescription = Component.translatable(RuneEnchanting.lang(stack.is(REItems.RUNE) ? "disabled_rune.rune_item" : "disabled_rune.on_item"));
+        for (int i = 0; i < disabledRunes.size(); i++) {
+            event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("disabled_rune"))).withStyle(ChatFormatting.GRAY));
+            event.getToolTip().add(CommonComponents.space().append(disabledDescription).withStyle(ChatFormatting.GRAY));
+        }
     }
-    
+
+    ///Tags (disabled runes) and item components (sockets) have been reloaded, so runes on equipped items may have become active or inactive
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDatapackReload(OnDatapackSyncEvent event) {
+        //Not null when a player joins
+        if (event.getPlayer() == null)
+            RuneHooks.refreshRuneModifiers(event.getPlayerList().getServer());
+    }
+
+    ///Same as {@link #onDatapackReload}, for the config options that disable runes (enableCurses)
+    @Override
+    public void postReadConfig(ModConfigEvent event) {
+        super.postReadConfig(event);
+        //Null on clients connected to a server
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (event instanceof ModConfigEvent.Reloading && server != null)
+            //Reloading is fired from the config file watcher thread
+            server.execute(() -> RuneHooks.refreshRuneModifiers(server));
+    }
+
     /**
      * Fires after vanilla has already computed the final knockback strength (e.g. including the sprint-attack
      * bonus), unlike {@code EnchantmentHelper.modifyKnockback}, so this is where rune effects that need to see

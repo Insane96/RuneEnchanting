@@ -25,6 +25,7 @@ public class RESoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> RUNIC_TABLE_STORE = register("block.runic_table.store", SoundEvents.CHISELED_BOOKSHELF_INSERT_ENCHANTED, "Rune stored");
     public static final DeferredHolder<SoundEvent, SoundEvent> RUNIC_TABLE_APPLY = register("block.runic_table.apply", SoundEvents.ENCHANTMENT_TABLE_USE, "Rune applied");
     public static final DeferredHolder<SoundEvent, SoundEvent> RUNIC_TABLE_REMOVE = register("block.runic_table.remove", SoundEvents.GRINDSTONE_USE, "Rune removed");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUNE_REROLL = register("item.rune.reroll", SoundEvents.ENCHANTMENT_TABLE_USE, "Rune rerolled");
     public static final DeferredHolder<SoundEvent, SoundEvent> CHARGED_JUMP = register("rune.charged_jump", SoundEvents.NOTE_BLOCK_PLING.value(), "Jump charges");
     public static final DeferredHolder<SoundEvent, SoundEvent> DOUBLE_JUMP = register("rune.double_jump", SoundEvents.FIREWORK_ROCKET_LAUNCH, "Player double jumps");
     public static final DeferredHolder<SoundEvent, SoundEvent> EXECUTIONER = register("rune.executioner", SoundEvents.PLAYER_ATTACK_CRIT, "Executioner strikes");
