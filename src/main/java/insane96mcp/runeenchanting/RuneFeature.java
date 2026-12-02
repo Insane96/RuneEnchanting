@@ -356,6 +356,8 @@ public class RuneFeature extends Feature {
                 ChatFormatting color = isCurse ? ChatFormatting.RED : inactive ? ChatFormatting.DARK_GRAY : ChatFormatting.LIGHT_PURPLE;
                 if (isCurse && mustLearnCurses && !CurseKnowledge.isLearned(player, holder)) {
                     event.getToolTip().add(CommonComponents.space().append(getTooltipName(holder, Component.translatable(RuneEnchanting.lang("unknown_curse")), color)));
+                    if (showExtraInfos(event.getFlags()))
+                        event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("unknown_curse.description"))).withStyle(ChatFormatting.GRAY));
                     continue;
                 }
                 event.getToolTip().add(CommonComponents.space().append(getTooltipName(holder, holder.value().getNameComponent(), color)));

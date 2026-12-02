@@ -368,6 +368,7 @@
   "runeenchanting.sockets": "Sockets: %d/%d",
   "runeenchanting.sockets_with_curses": "Sockets: %d/%d (Curses: %d/%d)",
   "runeenchanting.unknown_curse": "Unknown Curse",
+  "runeenchanting.unknown_curse.description": "Use or trigger this curse to discover it",
   "subtitles.runeenchanting.block.runic_table.apply": "Rune applied",
   "subtitles.runeenchanting.block.runic_table.remove": "Rune removed",
   "subtitles.runeenchanting.block.runic_table.store": "Rune stored",

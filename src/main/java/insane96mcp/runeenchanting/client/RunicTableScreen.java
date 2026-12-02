@@ -27,7 +27,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.client.ClientTooltipFlag;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -285,10 +284,9 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         ItemStack tool = this.menu.getTool();
         int storageRow = getHoveredStorageRow(mouseX, mouseY);
         if (storageRow >= 0) {
-            //Same tooltip as the rune item (handles unknown curses, descriptions with shift and applicable items)
             Holder<Rune> rune = this.visibleStorage.get(storageRow).getKey();
             ItemStack runeStack = RunicTableBlockEntity.createRuneStack(rune, 1);
-            List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(runeStack));
+            List<Component> lines = getRuneTooltip(rune, runeStack);
             lines.add(CommonComponents.EMPTY);
             if (!tool.isEmpty()) {
                 RuneHelper.ApplyCheck check = RuneHelper.canApplyRune(tool, rune);
@@ -297,11 +295,10 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
                 else
                     lines.add(Component.translatable(check.getTranslationKey()).withStyle(ChatFormatting.RED));
             }
-            else if (!Rune.isEnabled(rune))
-                lines.add(Component.translatable(RuneHelper.ApplyCheck.DISABLED.getTranslationKey()).withStyle(ChatFormatting.RED));
             lines.add(Component.translatable("container.runeenchanting.runic_table.hint.extract").withStyle(ChatFormatting.DARK_GRAY));
             lines.add(Component.translatable("container.runeenchanting.runic_table.hint.extract_stack").withStyle(ChatFormatting.DARK_GRAY));
-            guiGraphics.renderTooltip(this.font, lines, runeStack.getTooltipImage(), runeStack, mouseX, mouseY);
+            //The tooltip image shows the items the rune can be applied to
+            guiGraphics.renderTooltip(this.font, lines, runeStack.getTooltipImage(), mouseX, mouseY);
             return;
         }
         int toolRow = getHoveredToolRow(mouseX, mouseY);
@@ -309,21 +306,7 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             toolRow = getHoveredRemoveButton(mouseX, mouseY);
         if (toolRow >= 0) {
             Holder<Rune> rune = this.toolRunes.get(toolRow);
-            List<Component> lines = new ArrayList<>();
-            boolean curse = Rune.isCurse(rune);
-            lines.add(getDisplayName(rune).copy().withStyle(curse ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE));
-            //Same extra infos as the item tooltip (RuneFeature.onTooltip): shown with shift held down
-            TooltipFlag flag = ClientTooltipFlag.of(this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
-            if (!isUnknownCurse(rune)) {
-                if (RuneFeature.showExtraInfos(flag)) {
-                    lines.add(rune.value().getDescriptionComponent().withStyle(ChatFormatting.GRAY));
-                    if (curse)
-                        lines.add(Component.translatable(RuneEnchanting.lang("cursed_info")).withStyle(ChatFormatting.GRAY));
-                }
-                rune.value().addTooltip(tool, lines, flag);
-            }
-            if (!Rune.isEnabled(rune))
-                lines.add(Component.translatable(RuneHelper.ApplyCheck.DISABLED.getTranslationKey()).withStyle(ChatFormatting.DARK_GRAY));
+            List<Component> lines = getRuneTooltip(rune, tool);
             lines.add(CommonComponents.EMPTY);
             RuneHelper.RemoveCheck check = RuneHelper.canRemoveRune(tool, rune);
             if (check == RuneHelper.RemoveCheck.OK)
@@ -333,6 +316,27 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             guiGraphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
         }
     }
+
+    ///Tooltip shared by both lists: name, description and infos of the rune. Same infos as the item tooltip (RuneFeature.onTooltip), but shown without holding shift
+    private List<Component> getRuneTooltip(Holder<Rune> rune, ItemStack stack) {
+        List<Component> lines = new ArrayList<>();
+        boolean curse = Rune.isCurse(rune);
+        lines.add(getDisplayName(rune).copy().withStyle(curse ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE));
+        if (isUnknownCurse(rune))
+            lines.add(Component.translatable(RuneEnchanting.lang("unknown_curse.description")).withStyle(ChatFormatting.GRAY));
+        else {
+            lines.add(rune.value().getDescriptionComponent().withStyle(ChatFormatting.GRAY));
+            if (curse)
+                lines.add(Component.translatable(RuneEnchanting.lang("cursed_info")).withStyle(ChatFormatting.GRAY));
+            rune.value().addTooltip(stack, lines, new ExtraInfosTooltipFlag(this.minecraft.options.advancedItemTooltips, false, true));
+        }
+        if (!Rune.isEnabled(rune))
+            lines.add(Component.translatable(RuneHelper.ApplyCheck.DISABLED.getTranslationKey()).withStyle(ChatFormatting.RED));
+        return lines;
+    }
+
+    ///Tooltip flag with a fixed shift state, to show the extra infos even if shift isn't held down
+    private record ExtraInfosTooltipFlag(boolean isAdvanced, boolean isCreative, boolean hasShiftDown) implements TooltipFlag { }
 
     private boolean isCarryingRune() {
         return RunicTableMenu.isStorableRune(this.menu.getCarried());
