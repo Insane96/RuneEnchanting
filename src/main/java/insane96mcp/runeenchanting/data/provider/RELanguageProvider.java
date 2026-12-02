@@ -63,6 +63,7 @@ public class RELanguageProvider extends LanguageProvider {
         add(RuneEnchanting.lang("sockets_with_curses"), "Sockets: %d/%d (Curses: %d/%d)");
         add(RuneEnchanting.lang("overloaded_runes"), "Too many runes: runes are inactive. Remove them with a grindstone.");
         add(RuneEnchanting.lang("unknown_curse"), "Unknown Curse");
+        add(RuneEnchanting.lang("unknown_curse.description"), "Use or trigger this curse to discover it");
         add(RuneEnchanting.lang("cursed_info"), "+1 Socket");
         add(RuneEnchanting.lang("curse_learned"), "You have learned about %s");
 
