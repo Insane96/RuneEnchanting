@@ -1,3 +1,6 @@
+# Upcoming
+* Decreased Enduring Rune bonus durability (+200% -> +150%)
+
 # 1.6.1.0
 * Max Health Fix is now required
 * Taking off armor with Healthy no longer makes you regenerate the lost health when putting it back on: the health lost is given back when you equip armor with Healthy again (it's lost on death)
