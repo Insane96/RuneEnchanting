@@ -25,7 +25,8 @@ public class BrushableBlockEntityMixin {
     private boolean runeenchanting$onBrushDrop(Level level, Entity entity, Operation<Boolean> original, @Local(argsOnly = true) Player player) {
         if (entity instanceof ItemEntity drop) {
             RuneHooks.onBrushDrop(player, drop);
-            if (drop.getItem().isEmpty())
+            //Picked up items are discarded, but vanilla restores the count of their stack
+            if (drop.isRemoved() || drop.getItem().isEmpty())
                 return false;
         }
         return original.call(level, entity);

@@ -8,6 +8,10 @@
   * Disabled runes can no longer be stored in the Runic Table: when removed from an item they go in the inventory. The ones already stored can be taken out
   * Disabled runes are no longer in the creative tab and can no longer be added to items with `/rune add`
 * Fixed the attribute bonuses of runes (e.g. Healthy's max health) staying until relogging if the rune was disabled, or the item became overloaded, with `/reload` while the item was equipped
+* Telekinesis now picks up items like when walking over them, so they can go into other mods' containers (e.g. arrows in Supplementaries' Quiver, items in Insane's Survival Overhaul's Shulker Boxes with auto pickup)
+  * Items that don't fit in the inventory are now dropped at the player's feet
+* Fixed Telekinesis deleting the drops of mobs killed by the arrows of a player that died in the meantime
+* Fixed Telekinesis and other runes possibly missing drops added or changed by other mods
 
 # 1.6.1.0
 * Max Health Fix is now required

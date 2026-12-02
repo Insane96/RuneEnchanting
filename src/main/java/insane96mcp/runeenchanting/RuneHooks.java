@@ -184,7 +184,8 @@ public class RuneHooks extends Feature {
         forRunes(weapon, rune -> rune.onKill(level, weapon, event.getEntity(), event.getSource()));
     }
 
-    @SubscribeEvent
+    //LOWEST so that other mods can add or change drops before runes (e.g. Telekinesis) take them
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onLivingDrops(LivingDropsEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level)) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity killer)) return;
