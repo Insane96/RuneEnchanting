@@ -9,6 +9,8 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -38,12 +40,14 @@ public class CurseOfTheVoidRune extends Rune {
     }
 
     @Override
-    public void onLivingDrops(LivingDropsEvent event, ItemStack stack) {
-        if (event.getDrops().isEmpty()
+    public void onLivingDrops(LivingDropsEvent event, ItemStack stack, LivingEntity killer) {
+        //Killed players' drops are their inventory
+        if (event.getEntity() instanceof Player
+                || event.getDrops().isEmpty()
                 || event.getEntity().level().getRandom().nextFloat() >= chanceToVoid)
             return;
         event.getDrops().clear();
-        CurseKnowledge.reveal(event.getSource().getEntity(), RERunes.CURSE_OF_THE_VOID);
+        CurseKnowledge.reveal(killer, RERunes.CURSE_OF_THE_VOID);
     }
 
     @Override

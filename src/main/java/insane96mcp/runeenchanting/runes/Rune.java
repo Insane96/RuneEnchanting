@@ -205,9 +205,15 @@ public abstract class Rune {
 
     public void onPostAttack(ServerLevel level, @Nullable ItemStack stack, EnchantmentTarget target, Entity attacked, DamageSource damageSource) {}
 
-    public void onKill(ServerLevel level, ItemStack stack, LivingEntity killed, DamageSource damageSource) {}
+    /**
+     * Called for the weapon that killed the entity, which may not be what the killer is holding (see {@link insane96mcp.insanelib.util.KillCredit}).
+     * {@code killer} must be used instead of the damage source's entity, as there's none if the entity died on its own (e.g. burning) shortly after
+     * being hit with the weapon.
+     */
+    public void onKill(ServerLevel level, ItemStack stack, LivingEntity killed, LivingEntity killer, DamageSource damageSource) {}
 
-    public void onLivingDrops(LivingDropsEvent event, ItemStack stack) {}
+    ///Called for the weapon that killed the entity, {@code killer} must be used instead of the damage source's entity, see {@link #onKill}
+    public void onLivingDrops(LivingDropsEvent event, ItemStack stack, LivingEntity killer) {}
 
     public void onProjectileSpawned(ServerLevel level, ItemStack stack, AbstractArrow arrow, Consumer<Item> onBreak) {
 

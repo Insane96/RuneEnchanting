@@ -2,9 +2,11 @@ package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.ModNBTData;
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.insanelib.util.WeaponDamageSource;
 import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
+import insane96mcp.runeenchanting.setup.REAttachments;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.setup.RESoundEvents;
 import insane96mcp.runeenchanting.util.REUtils;
@@ -75,6 +77,7 @@ public class ExplosiveRune extends Rune {
         ModNBTData.put(attacked, NBT_POWER, explosionPower.floatValue());
         ModNBTData.put(attacked, NBT_DESTROY_BLOCKS, destroyBlocks);
         ModNBTData.put(attacked, NBT_ATTACKER, damageSource.getEntity().getUUID());
+        attacked.setData(REAttachments.EXPLOSIVE_WEAPON, stack.copy());
         ModNBTData.remove(attacked, NBT_FROM_CURSE);
     }
 
@@ -101,13 +104,17 @@ public class ExplosiveRune extends Rune {
         ModNBTData.remove(entity, NBT_DESTROY_BLOCKS);
         UUID attackerUUID = ModNBTData.get(entity, NBT_ATTACKER, UUID.class);
         ModNBTData.remove(entity, NBT_ATTACKER);
+        ItemStack weapon = entity.removeData(REAttachments.EXPLOSIVE_WEAPON);
         boolean fromCurse = ModNBTData.contains(entity, NBT_FROM_CURSE);
         ModNBTData.remove(entity, NBT_FROM_CURSE);
         Entity attacker = attackerUUID != null ? level.getEntity(attackerUUID) : null;
         // The explosion has no source entity, otherwise the attacker would be excluded from its damage. The attacker is only
         // the causing entity of the damage (no direct entity, so it doesn't count as a melee hit) and the one asked for griefing
         boolean griefing = shouldDestroyBlocks && EventHooks.canEntityGrief(level, attacker);
-        level.explode(null, level.damageSources().explosion(null, attacker), null, entity.getX(), entity.getY(), entity.getZ(), power, false,
+        // The weapon is only for the drops (e.g. Luck) of the entities killed
+        DamageSource damageSource = new WeaponDamageSource(level.damageSources().explosion(null, attacker).typeHolder(), null, attacker,
+                weapon == null ? ItemStack.EMPTY : weapon);
+        level.explode(null, damageSource, null, entity.getX(), entity.getY(), entity.getZ(), power, false,
                 griefing ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
         if (fromCurse)
             CurseKnowledge.reveal(entity, RERunes.CURSE_OF_EXPLOSION);

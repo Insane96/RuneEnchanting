@@ -50,6 +50,12 @@ public class REAttachments {
                     .serialize(HealthyStoredHealth.CODEC)
                     .build());
 
+    ///Weapon that scheduled the explosion of the entity with the Explosive rune, credited for the entities it kills. Server only.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<ItemStack>> EXPLOSIVE_WEAPON =
+            REGISTRY.register("explosive_weapon", () -> AttachmentType.builder(() -> ItemStack.EMPTY)
+                    .serialize(ItemStack.OPTIONAL_CODEC)
+                    .build());
+
     /**
      * @param stored health lost by unequipping items with the Healthy rune
      * @param toRestore health taken from {@code stored} when an item with the rune was equipped, given back on the next

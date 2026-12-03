@@ -1,6 +1,7 @@
 package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.insanelib.util.KillCredit;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.entity.ShardProjectile;
 import insane96mcp.runeenchanting.mixin.AbstractArrowAccessor;
@@ -74,12 +75,12 @@ public class ShatterburstRune extends Rune {
             if (pierced == null || pierced.size() < arrow.getPierceLevel() + 1)
                 return;
         }
-        shatter(level, arrow, attacked);
+        shatter(level, arrow, attacked, stack);
     }
 
     /// Discards the arrow and shoots the shards on a horizontal ring around {@code attacked}, the first one following the arrow's horizontal direction.
     /// Shards are spawned outside the attacked entity's hitbox: it can still be invulnerable from the arrow's hit.
-    private static void shatter(ServerLevel level, AbstractArrow arrow, Entity attacked) {
+    private static void shatter(ServerLevel level, AbstractArrow arrow, Entity attacked, ItemStack weapon) {
         // Entity hits don't change the arrow's motion before the post attack effects
         Vec3 motion = arrow.getDeltaMovement();
         float shardSpeed = (float) (motion.length() * shardSpeedMultiplier);
@@ -96,6 +97,8 @@ public class ShatterburstRune extends Rune {
                 continue;
             ShardProjectile shard = new ShardProjectile(level, origin.x, origin.y, origin.z);
             shard.setOwner(arrow.getOwner());
+            // Only for the drops (e.g. Luck), the weapon has no effect on the shards' damage
+            KillCredit.setWeapon(shard, weapon);
             shard.shoot(direction.x, direction.y, direction.z, shardSpeed, shardInaccuracy.floatValue());
             level.addFreshEntity(shard);
         }
