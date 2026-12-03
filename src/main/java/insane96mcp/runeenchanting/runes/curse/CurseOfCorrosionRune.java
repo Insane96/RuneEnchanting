@@ -1,6 +1,7 @@
 package insane96mcp.runeenchanting.runes.curse;
 
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
@@ -30,7 +31,7 @@ public class CurseOfCorrosionRune extends Rune {
 
     @Override
     public String getDescription() {
-        return "Take damage when touching water";
+        return "Take damage while wet";
     }
 
     @Override
@@ -49,7 +50,7 @@ public class CurseOfCorrosionRune extends Rune {
     public void tickEffects(ServerLevel level, ItemStack stack, LivingEntity entity) {
         int slotOffset = RuneEnchanting.getEquipmentSlotForItem(stack).getIndex();
         if ((entity.tickCount + entity.getId() + slotOffset) % (secondsBetweenDamage * 20) != 0
-                || !entity.isInWaterRainOrBubble())
+                || !Wetness.isWet(entity))
             return;
 
         if (entity.hurt(entity.damageSources().drown(), damageAmount.floatValue()))
