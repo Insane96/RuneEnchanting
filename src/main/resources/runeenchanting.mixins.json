@@ -10,7 +10,6 @@
         "BrushableBlockEntityMixin",
         "ChiseledBookShelfBlockEntityMixin",
         "CrossbowItemMixin",
-        "EnchantedCountIncreaseFunctionMixin",
         "EnchantmentHelperMixin",
         "EnchantRandomlyFunctionMixin",
         "EnchantWithLevelsFunctionMixin",

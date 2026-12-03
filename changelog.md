@@ -1,3 +1,10 @@
+# 1.6.3.0
+* Runes that affect mob drops (Luck, Telekinesis, Part Breaker and Curse of the Void), and vanilla Looting, now depend on the weapon that killed the mob instead of what the killer is holding when the mob dies (e.g. shooting an arrow and then swapping to an item with Luck no longer works)
+  * Mobs that die without an attacker (e.g. fire, fall) use the weapon that hit them, if it happened in the last 5 seconds
+  * Shatterburst's shards and Explosive's explosions use the weapon with the rune
+  * Kills not caused by a weapon (e.g. snowballs, TNT, Thorns) are no longer affected by the item in hand
+* Curse of the Void no longer destroys the items dropped by killed players
+
 # 1.6.2.0
 * Decreased Enduring Rune bonus durability (+200% -> +150%)
 * Runes in the Runic Table now have the same tooltip in both lists, and their description is always shown without holding shift

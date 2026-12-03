@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import insane96mcp.insanelib.core.feature.Module;
 import insane96mcp.insanelib.module.base.items.ItemComponentsReloadListener;
 import insane96mcp.insanelib.setup.ILModConfig;
+import insane96mcp.insanelib.util.KillCredit;
 import insane96mcp.runeenchanting.compat.StaminaCompat;
 import insane96mcp.runeenchanting.data.EnchantmentToRuneReloadListener;
 import insane96mcp.runeenchanting.data.provider.*;
@@ -89,6 +90,8 @@ public class RuneEnchanting {
         RERecipes.REGISTRY.register(modEventBus);
         RECriteriaTriggers.REGISTRY.register(modEventBus);
         StaminaCompat.init();
+        // Drops (Looting included, which Luck mimics) depend on the weapon that killed the entity instead of what the killer is holding
+        KillCredit.enable();
         ItemComponentsReloadListener.PROGRAMMATIC_PROVIDERS.add(RuneFeature::addDefaultSockets);
         if (FMLLoader.getDist().isClient()) {
             modEventBus.addListener(ClientSetup::onClientSetup);

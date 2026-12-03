@@ -4,6 +4,7 @@ import insane96mcp.runeenchanting.setup.RESoundEvents;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -51,8 +52,8 @@ public class TelekinesisRune extends Rune {
     }
 
     @Override
-    public void onLivingDrops(LivingDropsEvent event, ItemStack stack) {
-        if (!(event.getSource().getEntity() instanceof Player player)) return;
+    public void onLivingDrops(LivingDropsEvent event, ItemStack stack, LivingEntity killer) {
+        if (!(killer instanceof Player player)) return;
         //Killed players' drops are their inventory, which must not be taken over (and grave mods must still find it)
         if (event.getEntity() instanceof Player) return;
         collectIntoInventory(player, event.getDrops());

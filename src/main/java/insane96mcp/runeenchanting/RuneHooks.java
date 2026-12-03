@@ -3,6 +3,7 @@ package insane96mcp.runeenchanting;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.event.HurtItemStackEvent;
+import insane96mcp.insanelib.util.KillCredit;
 import insane96mcp.runeenchanting.compat.SupplementariesCompat;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.runes.VibrationDetectionRune;
@@ -179,33 +180,18 @@ public class RuneHooks extends Feature {
     @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level)) return;
-        if (!(event.getSource().getEntity() instanceof LivingEntity killer)) return;
-        ItemStack weapon = getKillingWeapon(killer, event.getSource());
-        forRunes(weapon, rune -> rune.onKill(level, weapon, event.getEntity(), event.getSource()));
+        KillCredit credit = KillCredit.of(event.getEntity(), event.getSource());
+        if (credit == null) return;
+        forRunes(credit.weapon(), rune -> rune.onKill(level, credit.weapon(), event.getEntity(), credit.killer(), event.getSource()));
     }
 
     //LOWEST so that other mods can add or change drops before runes (e.g. Telekinesis) take them
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onLivingDrops(LivingDropsEvent event) {
-        if (!(event.getEntity().level() instanceof ServerLevel level)) return;
-        if (!(event.getSource().getEntity() instanceof LivingEntity killer)) return;
-        ItemStack weapon = getKillingWeapon(killer, event.getSource());
-        forRunes(weapon, rune -> rune.onLivingDrops(event, weapon));
-    }
-
-    /**
-     * Arrows and thrown tridents carry a copy of the item that fired/threw them (see {@link AbstractArrow#getWeaponItem()}),
-     * so projectile kills must resolve runes off that copy instead of the killer's current main hand,
-     * which may no longer hold the weapon responsible for the kill (swapped items, or a thrown trident).
-     */
-    public static ItemStack getKillingWeapon(LivingEntity killer, DamageSource source) {
-        if (source.getDirectEntity() instanceof AbstractArrow arrow) {
-            ItemStack weaponItem = arrow.getWeaponItem();
-            // Arrows not shot from a weapon (e.g. dispensers, other mods) have none
-            if (weaponItem != null && !weaponItem.isEmpty())
-                return weaponItem;
-        }
-        return killer.getMainHandItem();
+        if (!(event.getEntity().level() instanceof ServerLevel)) return;
+        KillCredit credit = KillCredit.of(event.getEntity(), event.getSource());
+        if (credit == null) return;
+        forRunes(credit.weapon(), rune -> rune.onLivingDrops(event, credit.weapon(), credit.killer()));
     }
 
     //LOWEST so that protections and claims can cancel the event before runes (e.g. Veining) break more blocks
