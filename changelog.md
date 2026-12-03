@@ -1,3 +1,9 @@
+# 1.6.4.1
+* Charged Jump
+  * Now charges 2 levels of jump boost per tick (same speed)
+  * Fixed charging from II instead of I
+  * Sound pitch and volume lowered
+
 # 1.6.4.0
 * Entities are now considered wet for a while (5 seconds by default, see InsaneLib's config) after touching water, rain, or being hit by a Splash or Lingering Water Bottle
   * Impaling deals its bonus damage to wet creatures, not only to the ones touching water or rain
