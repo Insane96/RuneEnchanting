@@ -1,6 +1,7 @@
 package insane96mcp.runeenchanting.runes.curse;
 
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.runes.Rune;
@@ -47,7 +48,7 @@ public class CurseOfUndeadRune extends Rune {
         if ((entity.tickCount + entity.getId()) % 20 != 0
                 || !level.isDay()
                 || level.isThundering()
-                || entity.isInWaterRainOrBubble()
+                || Wetness.isWet(entity)
                 || !level.canSeeSky(entity.blockPosition())
                 || entity.getRandom().nextInt(catchFireOdds) != 0)
             return;

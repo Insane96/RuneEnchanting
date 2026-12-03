@@ -1,3 +1,10 @@
+# 1.6.4.0
+* Entities are now considered wet for a while (5 seconds by default, see InsaneLib's config) after touching water, rain, or being hit by a Splash or Lingering Water Bottle
+  * Impaling deals its bonus damage to wet creatures, not only to the ones touching water or rain
+  * Curse of Corrosion keeps dealing damage until dry
+  * Curse of Undead doesn't set wet entities on fire
+* Now requires InsaneLib 2.5.6.0 or above
+
 # 1.6.3.0
 * Runes that affect mob drops (Luck, Telekinesis, Part Breaker and Curse of the Void), and vanilla Looting, now depend on the weapon that killed the mob instead of what the killer is holding when the mob dies (e.g. shooting an arrow and then swapping to an item with Luck no longer works)
   * Mobs that die without an attacker (e.g. fire, fall) use the weapon that hit them, if it happened in the last 5 seconds

@@ -1,6 +1,7 @@
 package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.util.REUtils;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -35,7 +36,7 @@ public class ImpalingRune extends Rune {
 
     @Override
     public String getDescription() {
-        return "Increases damage dealt to creatures touched by water or rain";
+        return "Increases damage dealt to wet creatures";
     }
 
     @Override
@@ -51,7 +52,7 @@ public class ImpalingRune extends Rune {
 
     @Override
     public float modifyEnchantmentDamage(LivingEntity attacker, Entity attacked, float damage, float originalDamage, DamageSource damageSource, ItemStack stack) {
-        if (!attacked.isInWaterOrRain())
+        if (!Wetness.isWet(attacked))
             return super.modifyEnchantmentDamage(attacker, attacked, damage, originalDamage, damageSource, stack);
         return (float) (damage + (originalDamage * (REUtils.isArrowHit(damageSource) ? arrowBonusDamage : bonusDamage)));
     }
