@@ -67,7 +67,7 @@ public class ChargedJumpRune extends Rune {
     }
 
     public static boolean isReadyToJump(ItemStack stack) {
-        return stack.getOrDefault(REDataComponents.CHARGED_JUMP, 0) >= timeToCharge;
+        return stack.getOrDefault(REDataComponents.CHARGED_JUMP, 0) >= timeToCharge * 2;
     }
 
     @Override
