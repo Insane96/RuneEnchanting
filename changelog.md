@@ -1,3 +1,6 @@
+# Upcoming
+* Lowered Magnetic strength and range
+
 # 1.6.4.2
 * Fixed charged jump charging twice as fast
 

@@ -19,9 +19,9 @@ import java.util.List;
 
 public class MagneticRune extends Rune {
     @Config
-    public static Double range = 4d;
+    public static Double range = 3.5d;
     @Config
-    public static Double strength = 0.05d;
+    public static Double strength = 0.04d;
 
     @Override
     public String getName() {
