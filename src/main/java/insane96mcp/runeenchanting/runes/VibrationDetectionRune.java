@@ -59,7 +59,7 @@ public class VibrationDetectionRune extends Rune {
 
         int durationTicks = (int) (glowDuration * 20d);
         for (LivingEntity watcher : level.getEntitiesOfClass(LivingEntity.class, source.getBoundingBox().inflate(range),
-                wearer -> RuneHelper.hasRuneOnArmor(wearer, RERunes.VIBRATION_DETECTION))) {
+                wearer -> RuneHelper.hasRuneOnArmor(wearer, RERunes.VIBRATION_DETECTION) && wearer != source)) {
             if (watcher instanceof ServerPlayer player)
                 ClientboundEntityGlowMessage.sync(player, source.getId(), durationTicks);
         }

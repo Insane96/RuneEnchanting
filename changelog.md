@@ -1,5 +1,6 @@
 # Upcoming
 * Lowered Magnetic strength and range
+* Vibration detection no longer glows the wearer
 
 # 1.6.4.2
 * Fixed charged jump charging twice as fast
