@@ -1,3 +1,6 @@
+# 1.6.4.2
+* Fixed charged jump charging twice as fast
+
 # 1.6.4.1
 * Charged Jump
   * Now charges 2 levels of jump boost per tick (same speed)
