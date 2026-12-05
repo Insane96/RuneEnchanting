@@ -109,7 +109,7 @@ All declared in `runeenchanting.mixins.json`. Server-side:
 - `MobMixin` — hooks `Mob` for mob-specific rune interactions.
 - `AbstractArrowMixin` — hooks arrows for projectile rune effects (Gravity Defying) and calls `RuneHooks.onEnchantmentDamage` on arrow hits, so melee damage runes work with bows/crossbows.
 - `BowItemMixin` — scales the bow draw time by the runes' charging time (Quick Charge, Curse of Slow Charge).
-- `ServerPlayerMixin` — wraps the sprinting on ground `causeFoodExhaustion` (ordinal 3) in `checkMovementStatistics` for Sprinty's extra hunger (skipped when Stamina is installed, which uses extra stamina instead).
+- `ServerPlayerMixin` — wraps the sprinting on ground `causeFoodExhaustion` (ordinal 3) in `checkMovementStatistics` for Sprinty's extra hunger (applied together with the extra stamina when Stamina is installed; with No Hunger, mod id `nohunger`, checked by `compat/NoHungerCompat`, it's still applied but hidden from the tooltip).
 - `ProjectileWeaponItemMixin` — hooks crossbow/bow firing for projectile rune effects.
 - `EnchantWithLevelsFunctionMixin` / `EnchantRandomlyFunctionMixin` — cancels loot-table enchant functions when `disableExperience` is active (replaced by rune loot modifiers).
 - `FishingHookAccessor` — accessor mixin exposing private fields.

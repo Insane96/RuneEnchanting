@@ -1,6 +1,9 @@
 # Upcoming
 * Increased Earthbend mining speed penalty
-* Increased Sprinty stamina consumption
+* Sprinty
+  * Increased stamina consumption
+  * Now also consumes more hunger when Stamina is installed
+  * The tooltip now shows the extra hunger and stamina consumption (hunger isn't shown when No Hunger is installed)
 * Other mods can now treat players as climbing for Double Jump: like on ladders, they can't double jump and their jumps are reset (used by ISO's ledge climbing)
 
 # 1.6.5.0

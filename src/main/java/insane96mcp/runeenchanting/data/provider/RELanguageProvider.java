@@ -1,6 +1,7 @@
 package insane96mcp.runeenchanting.data.provider;
 
 import insane96mcp.runeenchanting.RuneEnchanting;
+import insane96mcp.runeenchanting.runes.SprintyRune;
 import insane96mcp.runeenchanting.setup.REMobEffects;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.setup.RESoundEvents;
@@ -22,6 +23,9 @@ public class RELanguageProvider extends LanguageProvider {
             if (rune.getInfo() != null)
                 add(rune.getInfoTranslationKey(), rune.getInfo());
         }
+        add(RERunes.SPRINTY.get().getTiringDescriptionTranslationKey(), SprintyRune.TIRING_DESCRIPTION);
+        add(RERunes.SPRINTY.get().getHungerInfoTranslationKey(), SprintyRune.HUNGER_INFO);
+        add(RERunes.SPRINTY.get().getStaminaInfoTranslationKey(), SprintyRune.STAMINA_INFO);
 
         add("death.attack.runeenchanting.blood_fueled", "%1$s's was consumed by blood-fueled rune");
         add("death.attack.runeenchanting.blood_pact", "%1$s's was consumed by the blood pact");
