@@ -2,6 +2,7 @@ package insane96mcp.runeenchanting;
 
 import insane96mcp.runeenchanting.data.provider.REBlockTagProvider;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
+import insane96mcp.runeenchanting.runes.EarthbendRune;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.setup.REDataComponents;
 import insane96mcp.runeenchanting.setup.REItems;
@@ -74,7 +75,7 @@ public class RuneHelper {
     }
 
     /**
-     * Whether runes breaking extra blocks (Veining, Tunneling) can break the block with the tool: the tool must be the correct one, or the block must not require one and the tool must mine it faster than by hand.
+     * Whether runes breaking extra blocks (Veining, Tunneling) can break the block with the tool: the tool must be the correct one, or the block must not require one and the tool must mine it faster than by hand (also thanks to Earthbend).
      * Shears can also break the blocks in {@link REBlockTagProvider#EXTRA_BREAKABLE_WITH_SHEARS} (e.g. grass, which has no hardness so no tool mines it faster)
      */
     public static boolean canBreakExtraBlock(ItemStack stack, BlockState state) {
@@ -83,6 +84,7 @@ public class RuneHelper {
         if (state.requiresCorrectToolForDrops())
             return false;
         return stack.getDestroySpeed(state) > 1f
+                || EarthbendRune.isEffectiveOn(stack, state)
                 || (stack.is(Tags.Items.TOOLS_SHEAR) && state.is(REBlockTagProvider.EXTRA_BREAKABLE_WITH_SHEARS));
     }
 

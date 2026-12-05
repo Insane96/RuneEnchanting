@@ -50,7 +50,7 @@ public class SunlitRune extends Rune {
     @Override
     public float onMiningSpeed(Player player, ItemStack stack, BlockState state, @Nullable BlockPos pos, float original, float speed) {
         Tool tool = stack.get(DataComponents.TOOL);
-        if (tool == null || !stack.isCorrectToolForDrops(state))
+        if (tool == null || (!stack.isCorrectToolForDrops(state) && !EarthbendRune.isEffectiveOn(stack, state)))
             return speed;
 
         float toolSpeed = tool.rules().stream()
