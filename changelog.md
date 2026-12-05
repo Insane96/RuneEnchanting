@@ -1,4 +1,5 @@
 # Upcoming
+* Max Health Fix is no longer required: the fix is now in InsaneLib
 * Increased Earthbend mining speed penalty
 * Sprinty
   * Increased stamina consumption
