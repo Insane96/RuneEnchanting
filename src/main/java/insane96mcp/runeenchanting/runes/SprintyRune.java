@@ -4,6 +4,7 @@ import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanelib.util.MCUtils;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.RuneHelper;
+import insane96mcp.runeenchanting.compat.NoHungerCompat;
 import insane96mcp.runeenchanting.compat.StaminaCompat;
 import insane96mcp.runeenchanting.setup.RERunes;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -27,10 +28,14 @@ public class SprintyRune extends Rune {
 
     @Config(min = 0d, description = "Movement speed bonus while sprinting (not while swimming), applied multiplicatively on top of the sprint speed")
     public static Double bonusSprintSpeed = 0.2d;
-    @Config(min = 0d, description = "Extra hunger exhaustion while sprinting, as a percentage of the vanilla sprint exhaustion. Not applied if Stamina is installed")
+    @Config(min = 0d, description = "Extra hunger exhaustion while sprinting, as a percentage of the vanilla sprint exhaustion")
     public static Double extraExhaustion = 0.5d;
     @Config(min = 0d, description = "Extra stamina consumed while sprinting, as a percentage of the normal consumption. Only applied if Stamina is installed")
     public static Double extraStaminaConsumption = 0.5d;
+
+    public static final String TIRING_DESCRIPTION = ", but sprinting is more tiring";
+    public static final String HUNGER_INFO = ". Hunger consumption: +%s%%";
+    public static final String STAMINA_INFO = ". Stamina consumption: +%s%%";
 
     @Override
     public String getName() {
@@ -39,7 +44,17 @@ public class SprintyRune extends Rune {
 
     @Override
     public String getDescription() {
-        return "Faster sprinting, but sprinting is more tiring";
+        return "Faster sprinting";
+    }
+
+    public String getTiringDescriptionTranslationKey() { return getDescriptionTranslationKey() + ".tiring"; }
+
+    @Override
+    public MutableComponent getDescriptionComponent() {
+        MutableComponent description = super.getDescriptionComponent();
+        if (showsExtraHunger() || showsExtraStamina())
+            description.append(Component.translatable(getTiringDescriptionTranslationKey()));
+        return description;
     }
 
     @Override
@@ -47,9 +62,30 @@ public class SprintyRune extends Rune {
         return "Sprint speed: +%s%%";
     }
 
+    public String getHungerInfoTranslationKey() { return getInfoTranslationKey() + ".hunger"; }
+
+    public String getStaminaInfoTranslationKey() { return getInfoTranslationKey() + ".stamina"; }
+
     @Override
     public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(bonusSprintSpeed * 100f));
+        MutableComponent info = Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(bonusSprintSpeed * 100f));
+        if (showsExtraHunger())
+            info.append(Component.translatable(getHungerInfoTranslationKey(), IAttributeExtension.FORMAT.format(extraExhaustion * 100f)));
+        if (showsExtraStamina())
+            info.append(Component.translatable(getStaminaInfoTranslationKey(), IAttributeExtension.FORMAT.format(extraStaminaConsumption * 100f)));
+        return info;
+    }
+
+    /**
+     * The extra hunger is still applied with No Hunger (it drains the food health regeneration), but isn't shown as
+     * there's no hunger
+     */
+    private static boolean showsExtraHunger() {
+        return !NoHungerCompat.isLoaded() && extraExhaustion > 0d;
+    }
+
+    private static boolean showsExtraStamina() {
+        return StaminaCompat.isLoaded() && extraStaminaConsumption > 0d;
     }
 
     @Override
@@ -102,7 +138,7 @@ public class SprintyRune extends Rune {
      * sprinting on ground, not in water)
      */
     public static float modifySprintExhaustion(Player player, float exhaustion) {
-        if (StaminaCompat.isLoaded() || !RuneHelper.hasRuneOnArmor(player, RERunes.SPRINTY))
+        if (!RuneHelper.hasRuneOnArmor(player, RERunes.SPRINTY))
             return exhaustion;
         return exhaustion * (1f + extraExhaustion.floatValue());
     }
