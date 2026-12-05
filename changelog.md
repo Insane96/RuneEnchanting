@@ -1,6 +1,7 @@
 # Upcoming
 * Increased Earthbend mining speed penalty
 * Increased Sprinty stamina consumption
+* Other mods can now treat players as climbing for Double Jump: like on ladders, they can't double jump and their jumps are reset (used by ISO's ledge climbing)
 
 # 1.6.5.0
 * Reworked Earthbend
