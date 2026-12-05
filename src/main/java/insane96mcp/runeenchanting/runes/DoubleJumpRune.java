@@ -23,6 +23,9 @@ import net.neoforged.neoforge.common.CommonHooks;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 
 public class DoubleJumpRune extends Rune {
     @Config
@@ -31,6 +34,7 @@ public class DoubleJumpRune extends Rune {
     public static Integer durabilityConsumed = 4;
 
     private static final String DOUBLE_JUMPS_KEY = "runeenchanting:double_jumps";
+    private static final List<Predicate<Player>> CLIMBING_CONDITIONS = new CopyOnWriteArrayList<>();
 
     @Override
     public String getName() {
@@ -89,7 +93,23 @@ public class DoubleJumpRune extends Rune {
     }
 
     private static boolean canJumpNormally(Player player) {
-        return player.onGround() || player.onClimbable() || player.isInWaterOrBubble() || player.getVehicle() != null;
+        return player.onGround() || player.onClimbable() || player.isInWaterOrBubble() || player.getVehicle() != null || isClimbing(player);
+    }
+
+    /**
+     * Lets other mods mark players as climbing (e.g. ISO's ledge climbing): like on ladders, they can't double jump and their double jumps are reset.
+     * Checked on the client only, so the condition must work client side.
+     */
+    public static void registerClimbingCondition(Predicate<Player> condition) {
+        CLIMBING_CONDITIONS.add(condition);
+    }
+
+    private static boolean isClimbing(Player player) {
+        for (Predicate<Player> condition : CLIMBING_CONDITIONS) {
+            if (condition.test(player))
+                return true;
+        }
+        return false;
     }
 
     ///The jump counter lives on the client only, so it's reset every client tick instead of only when jump is pressed on the ground.
