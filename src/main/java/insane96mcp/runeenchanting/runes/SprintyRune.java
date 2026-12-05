@@ -30,7 +30,7 @@ public class SprintyRune extends Rune {
     @Config(min = 0d, description = "Extra hunger exhaustion while sprinting, as a percentage of the vanilla sprint exhaustion. Not applied if Stamina is installed")
     public static Double extraExhaustion = 0.5d;
     @Config(min = 0d, description = "Extra stamina consumed while sprinting, as a percentage of the normal consumption. Only applied if Stamina is installed")
-    public static Double extraStaminaConsumption = 0.3d;
+    public static Double extraStaminaConsumption = 0.5d;
 
     @Override
     public String getName() {

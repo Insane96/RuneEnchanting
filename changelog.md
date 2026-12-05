@@ -1,5 +1,6 @@
 # Upcoming
 * Increased Earthbend mining speed penalty
+* Increased Sprinty stamina consumption
 
 # 1.6.5.0
 * Reworked Earthbend
