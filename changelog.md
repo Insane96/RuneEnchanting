@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.5.0
 * Reworked Earthbend
   * The tool now mines all the blocks that don't require a tool as fast as if it was the right one (Efficiency included), instead of only getting 25% bonus mining speed
   * Mining speed is reduced by 50% on every block
