@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class EarthbendRune extends Rune {
     @Config(min = 0, max = 1, description = "Percentage mining speed reduction, applied to every block")
-    public static Double miningSpeedPenalty = 0.5d;
+    public static Double miningSpeedPenalty = 0.65d;
 
     public EarthbendRune() {
         //Run before Tunneling and Veining, as their penalties must apply to the tool's speed
