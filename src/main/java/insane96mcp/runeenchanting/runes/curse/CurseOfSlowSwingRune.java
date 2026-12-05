@@ -3,6 +3,7 @@ package insane96mcp.runeenchanting.runes.curse;
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
+import insane96mcp.runeenchanting.runes.EarthbendRune;
 import insane96mcp.runeenchanting.runes.Rune;
 import net.minecraft.core.BlockPos;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -74,7 +75,7 @@ public class CurseOfSlowSwingRune extends Rune {
 
     @Override
     public float onMiningSpeed(Player player, ItemStack stack, BlockState state, @Nullable BlockPos pos, float original, float speed) {
-        if (!stack.isCorrectToolForDrops(state))
+        if (!stack.isCorrectToolForDrops(state) && !EarthbendRune.isEffectiveOn(stack, state))
             return speed;
         return speed * (1f - miningSpeedReduction.floatValue());
     }

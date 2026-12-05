@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.RuneHelper;
 import insane96mcp.runeenchanting.RuneHooks;
+import insane96mcp.runeenchanting.runes.EarthbendRune;
 import insane96mcp.runeenchanting.setup.RERunes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -43,10 +44,10 @@ public class PlayerMixin {
         return RuneHooks.onMiningSpeed(f, player, player.getMainHandItem(), state, pos);
     }
 
-    // Vanilla adds the Mining Efficiency attribute only if the destroy speed is > 1 (the tool is effective on the block). Runes can raise the speed above 1 on blocks the tool isn't effective on, so check the speed before runes
+    // Vanilla adds the Mining Efficiency attribute only if the destroy speed is > 1 (the tool is effective on the block). Runes can raise the speed above 1 on blocks the tool isn't effective on, so check the speed before runes. Earthbend instead makes the tool effective
     @WrapOperation(method = "getDigSpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
-    public double runeenchanting$noMiningEfficiencyOnIneffectiveTool(Player player, Holder<Attribute> attribute, Operation<Double> original, @Share("vanillaDestroySpeed") LocalFloatRef vanillaDestroySpeed) {
-        if (attribute.is(Attributes.MINING_EFFICIENCY) && vanillaDestroySpeed.get() <= 1f)
+    public double runeenchanting$noMiningEfficiencyOnIneffectiveTool(Player player, Holder<Attribute> attribute, Operation<Double> original, @Local(argsOnly = true) BlockState state, @Share("vanillaDestroySpeed") LocalFloatRef vanillaDestroySpeed) {
+        if (attribute.is(Attributes.MINING_EFFICIENCY) && vanillaDestroySpeed.get() <= 1f && !EarthbendRune.isEffectiveOn(player.getMainHandItem(), state))
             return 0d;
         return original.call(player, attribute);
     }

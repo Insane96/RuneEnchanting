@@ -65,7 +65,7 @@ public class MomentumRune extends Rune {
 
     @Override
     public void onBlockBreak(BlockEvent.BreakEvent event, ItemStack stack) {
-        if (!stack.isCorrectToolForDrops(event.getState())
+        if ((!stack.isCorrectToolForDrops(event.getState()) && !EarthbendRune.isEffectiveOn(stack, event.getState()))
                 || event.getState().getDestroySpeed(event.getLevel(), event.getPos()) <= 0)
             return;
 

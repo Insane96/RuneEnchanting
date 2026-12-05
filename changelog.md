@@ -1,4 +1,9 @@
 # Upcoming
+* Reworked Earthbend
+  * The tool now mines all the blocks that don't require a tool as fast as if it was the right one (Efficiency included), instead of only getting 25% bonus mining speed
+  * Mining speed is reduced by 50% on every block
+  * Veining, Tunneling, Sunlit and Momentum now work on those blocks too
+  * No longer applicable to shears, as it had no effect
 * Lowered Magnetic strength and range
 * Vibration detection no longer glows the wearer
 
