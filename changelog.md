@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.7.0
 * Added mace runes, like the vanilla enchantments
   * Density: smash attacks deal +1 damage per block fallen
   * Breach: the target's armor is 40% less effective
