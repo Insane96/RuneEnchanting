@@ -67,6 +67,11 @@ public class RERunes {
     // Swords
     public static final DeferredHolder<Rune, SweepingEdgeRune> SWEEPING_EDGE = register("sweeping_edge", new SweepingEdgeRune());
 
+    // Mace
+    public static final DeferredHolder<Rune, DensityRune> DENSITY = register("density", new DensityRune());
+    public static final DeferredHolder<Rune, BreachRune> BREACH = register("breach", new BreachRune());
+    public static final DeferredHolder<Rune, WindBurstRune> WIND_BURST = register("wind_burst", new WindBurstRune());
+
     // Weapons, Bows and Crossbows
     public static final DeferredHolder<Rune, LifeStealRune> LIFE_STEAL = register("life_steal", new LifeStealRune());
     public static final DeferredHolder<Rune, TrueDamageRune> TRUE_DAMAGE = register("true_damage", new TrueDamageRune());

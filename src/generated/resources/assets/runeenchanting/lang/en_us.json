@@ -71,6 +71,9 @@
   "rune.runeenchanting.blood_fueled": "Blood-fueled",
   "rune.runeenchanting.blood_fueled.description": "Chance to not consume durability, at the cost of a chance to hurt yourself with enchantment-bypassing damage",
   "rune.runeenchanting.blood_fueled.info": "Chance to not consume durability: %s%%. Of those, chance to hurt yourself for 1 (bypasses enchantments): %s%%",
+  "rune.runeenchanting.breach": "Breach",
+  "rune.runeenchanting.breach.description": "Reduces the effectiveness of the target's armor",
+  "rune.runeenchanting.breach.info": "Armor effectiveness: -%s%%",
   "rune.runeenchanting.channeling": "Channeling",
   "rune.runeenchanting.channeling.description": "Summon a lightning bolt on entity or lightning rod hit",
   "rune.runeenchanting.charged_jump": "Charged Jump",
@@ -140,6 +143,9 @@
   "rune.runeenchanting.curse_of_unstable_motion.info": "Average speed change interval: %ss",
   "rune.runeenchanting.curse_of_vanishing": "Curse of Vanishing",
   "rune.runeenchanting.curse_of_vanishing.description": "Destroys the item on death",
+  "rune.runeenchanting.density": "Density",
+  "rune.runeenchanting.density.description": "Increases the damage of smash attacks for each block fallen",
+  "rune.runeenchanting.density.info": "Bonus damage: +%s per block fallen",
   "rune.runeenchanting.depth_strider": "Depth Strider",
   "rune.runeenchanting.depth_strider.description": "Reduces the movement speed reduction that occurs when in water",
   "rune.runeenchanting.depth_strider.info": "Water movement efficiency: +%s%%",
@@ -361,6 +367,9 @@
   "rune.runeenchanting.weak_spot": "Weak Spot",
   "rune.runeenchanting.weak_spot.description": "Increases damage dealt the higher the target's health",
   "rune.runeenchanting.weak_spot.info": "Bonus damage at full health: %s%% (Arrows: %s%%)",
+  "rune.runeenchanting.wind_burst": "Wind Burst",
+  "rune.runeenchanting.wind_burst.description": "Smash attacks release a burst of wind, launching you upwards",
+  "rune.runeenchanting.wind_burst.info": "Knockback: x%s",
   "rune.runeenchanting.zippy": "Zippy",
   "rune.runeenchanting.zippy.description": "Increased movement speed",
   "rune.runeenchanting.zippy.info": "Movement speed: +%s%%",
@@ -392,5 +401,6 @@
   "subtitles.runeenchanting.rune.lapis_fueled.run_out": "Lapis runs out",
   "subtitles.runeenchanting.rune.momentum": "Momentum increases",
   "subtitles.runeenchanting.rune.shatterburst": "Arrow shatters",
-  "subtitles.runeenchanting.rune.telekinesis": "Item pulled"
+  "subtitles.runeenchanting.rune.telekinesis": "Item pulled",
+  "subtitles.runeenchanting.rune.wind_burst": "Wind bursts"
 }

@@ -1,3 +1,10 @@
+# Upcoming
+* Added mace runes, like the vanilla enchantments
+  * Density: smash attacks deal +1 damage per block fallen
+  * Breach: the target's armor is 40% less effective
+  * Wind Burst: smash attacks release a burst of wind that launches you upwards
+* Maces now have 4 sockets and 1 curse socket (they had none, so runes couldn't be applied to them)
+
 # 1.6.6.0
 * Max Health Fix is no longer required: the fix is now in InsaneLib
 * Increased Earthbend mining speed penalty
