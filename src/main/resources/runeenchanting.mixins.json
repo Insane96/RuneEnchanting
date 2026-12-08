@@ -30,7 +30,8 @@
         "client.EntityGlowMixin",
         "client.ItemInHandRendererMixin",
         "client.LevelRendererAccessor",
-        "client.LightTextureMixin"
+        "client.LightTextureMixin",
+        "client.LocalPlayerMixin"
     ],
     "injectors": {
         "defaultRequire": 1
