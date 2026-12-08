@@ -45,10 +45,13 @@ public class PlayerMixin {
     }
 
     // Vanilla adds the Mining Efficiency attribute only if the destroy speed is > 1 (the tool is effective on the block). Runes can raise the speed above 1 on blocks the tool isn't effective on, so check the speed before runes. Earthbend instead makes the tool effective
+    // Block Break Speed multiplies the total speed (tool, runes, Mining Efficiency, effects): Earthbend reduces it on the blocks it makes the tool effective on
     @WrapOperation(method = "getDigSpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
     public double runeenchanting$noMiningEfficiencyOnIneffectiveTool(Player player, Holder<Attribute> attribute, Operation<Double> original, @Local(argsOnly = true) BlockState state, @Share("vanillaDestroySpeed") LocalFloatRef vanillaDestroySpeed) {
         if (attribute.is(Attributes.MINING_EFFICIENCY) && vanillaDestroySpeed.get() <= 1f && !EarthbendRune.isEffectiveOn(player.getMainHandItem(), state))
             return 0d;
+        if (attribute.is(Attributes.BLOCK_BREAK_SPEED))
+            return original.call(player, attribute) * EarthbendRune.getTotalSpeedMultiplier(player.getMainHandItem(), state);
         return original.call(player, attribute);
     }
 
