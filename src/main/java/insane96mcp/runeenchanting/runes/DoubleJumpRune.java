@@ -1,16 +1,19 @@
 package insane96mcp.runeenchanting.runes;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import insane96mcp.insanelib.core.feature.config.Config;
+import insane96mcp.runeenchanting.RuneEnchanting;
+import insane96mcp.runeenchanting.RuneHelper;
 import insane96mcp.runeenchanting.network.message.ServerboundDoubleJumpMessage;
+import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.setup.RESoundEvents;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -18,9 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.common.CommonHooks;
-import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -56,16 +57,11 @@ public class DoubleJumpRune extends Rune {
         appender.addTag(ItemTags.FOOT_ARMOR_ENCHANTABLE);
     }
 
-    @Override
+    /// Called by LocalPlayerMixin when jump starts being pressed (from the movement input, so it works with keyboard and controllers alike)
     @OnlyIn(Dist.CLIENT)
-    public void onKeyInput(InputEvent.Key event, ItemStack stack) {
-        if (event.getAction() != GLFW.GLFW_PRESS)
-            return;
-        Minecraft mc = Minecraft.getInstance();
-        if (!mc.options.keyJump.isActiveAndMatches(InputConstants.getKey(event.getKey(), event.getScanCode())))
-            return;
-        Player player = mc.player;
-        if (player == null)
+    public static void tryDoubleJump(LocalPlayer player) {
+        ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
+        if (RuneEnchanting.getEquipmentSlotForItem(boots) != EquipmentSlot.FEET || !RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
             return;
         if (canJumpNormally(player))
             return;
@@ -93,7 +89,7 @@ public class DoubleJumpRune extends Rune {
     }
 
     private static boolean canJumpNormally(Player player) {
-        return player.onGround() || player.onClimbable() || player.isInWaterOrBubble() || player.getVehicle() != null || isClimbing(player);
+        return player.onGround() || player.getAbilities().flying || player.onClimbable() || player.isInWaterOrBubble() || player.getVehicle() != null || isClimbing(player);
     }
 
     /**

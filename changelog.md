@@ -7,6 +7,7 @@
 * Earthbend
   * The tool now mines the blocks that don't require a tool at 60% of its speed, instead of as fast as if it was the right one
   * Mining speed penalty lowered from 65% to 60%
+* Double Jump now works with controllers (Controlify) and no longer triggers when pressing jump in a screen or while flying
 
 # 1.6.6.0
 * Max Health Fix is no longer required: the fix is now in InsaneLib

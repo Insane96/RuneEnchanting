@@ -118,6 +118,7 @@ Client-side (in `mixin/client/`):
 - `AbstractClientPlayerMixin` — makes the bow FOV zoom follow the bow's charging time (the bow `pull` item property is re-registered in `ClientSetup.onClientSetup`).
 - `ItemInHandRendererMixin` — makes the first person bow drawing animation (bow moving towards the camera) follow the bow's charging time.
 - `LightTextureMixin` — client light texture hook (used by a rune effect).
+- `LocalPlayerMixin` — triggers Double Jump (`DoubleJumpRune.tryDoubleJump`) when `input.jumping` starts being true in `aiStep`, right after the movement input update. Reads the movement input instead of key events so it works with controllers (Controlify) too.
 - `LevelRendererAccessor` — accessor for level renderer internals.
 
 Use MixinExtras injectors (`@ModifyExpressionValue`, `@WrapOperation`, `@WrapWithCondition`, `@ModifyReturnValue`, `@Local`, ...) wherever possible instead of plain Mixin ones (`@Redirect`, `@ModifyVariable`, `@Inject` with `cancellable`, `@Overwrite`), as they're compatible with other mods' mixins on the same target.
