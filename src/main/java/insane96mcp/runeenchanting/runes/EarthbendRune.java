@@ -25,7 +25,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class EarthbendRune extends Rune {
     @Config(min = 0, max = 1, description = "Percentage mining speed reduction, applied to every block")
-    public static Double miningSpeedPenalty = 0.65d;
+    public static Double miningSpeedPenalty = 0.6d;
+    @Config(min = 0, max = 1, description = "Percentage of the tool's total mining speed applied to the blocks that don't require a tool (the mining speed penalty applies too)")
+    public static Double otherBlocksSpeedMultiplier = 0.6d;
 
     public EarthbendRune() {
         //Run before Tunneling and Veining, as their penalties must apply to the tool's speed
@@ -39,12 +41,12 @@ public class EarthbendRune extends Rune {
 
     @Override
     public String getDescription() {
-        return "The tool is effective on all the blocks that don't require a tool, but mines slower";
+        return "The tool is effective on all the blocks that don't require a tool, at reduced speed, but mines slower";
     }
 
     @Override
     public @Nullable String getInfo() {
-        return "Mining speed: -%s%%";
+        return "Mining speed: -%s%%. Speed on blocks that don't require a tool: %s%%";
     }
 
     @Override
@@ -65,6 +67,13 @@ public class EarthbendRune extends Rune {
                 && !stack.isCorrectToolForDrops(state)
                 && state.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) > 0f
                 && RuneHelper.hasRune(stack, RERunes.EARTHBEND);
+    }
+
+    /**
+     * Multiplier to the player's total mining speed (tool, runes, Mining Efficiency, effects) on the blocks that only Earthbend makes the tool effective on
+     */
+    public static float getTotalSpeedMultiplier(ItemStack stack, BlockState state) {
+        return isEffectiveOn(stack, state) ? otherBlocksSpeedMultiplier.floatValue() : 1f;
     }
 
     @Override
@@ -92,6 +101,6 @@ public class EarthbendRune extends Rune {
 
     @Override
     public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), RuneEnchanting.NO_DECIMAL_FORMATTER.format(miningSpeedPenalty * 100));
+        return Component.translatable(getInfoTranslationKey(), RuneEnchanting.NO_DECIMAL_FORMATTER.format(miningSpeedPenalty * 100), RuneEnchanting.NO_DECIMAL_FORMATTER.format(otherBlocksSpeedMultiplier * 100));
     }
 }

@@ -1,0 +1,7 @@
+{
+    "item": "minecraft:mace",
+    "components": {
+        "runeenchanting:sockets": 4,
+        "runeenchanting:curse_sockets": 1
+    }
+}

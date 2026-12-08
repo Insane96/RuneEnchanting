@@ -4,6 +4,9 @@
   * Breach: the target's armor is 40% less effective
   * Wind Burst: smash attacks release a burst of wind that launches you upwards
 * Maces now have 4 sockets and 1 curse socket (they had none, so runes couldn't be applied to them)
+* Earthbend
+  * The tool now mines the blocks that don't require a tool at 60% of its speed, instead of as fast as if it was the right one
+  * Mining speed penalty lowered from 65% to 60%
 
 # 1.6.6.0
 * Max Health Fix is no longer required: the fix is now in InsaneLib
