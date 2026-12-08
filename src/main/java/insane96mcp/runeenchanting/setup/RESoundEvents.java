@@ -35,6 +35,7 @@ public class RESoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> LAPIS_FUELED_RUN_OUT = register("rune.lapis_fueled.run_out", SoundEvents.BEACON_DEACTIVATE, "Lapis runs out");
     public static final DeferredHolder<SoundEvent, SoundEvent> MOMENTUM = register("rune.momentum", SoundEvents.PLAYER_LEVELUP, "Momentum increases");
     public static final DeferredHolder<SoundEvent, SoundEvent> SHATTERBURST = register("rune.shatterburst", SoundEvents.SHIELD_BREAK, "Arrow shatters");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_BURST = register("rune.wind_burst", SoundEvents.WIND_CHARGE_BURST.value(), "Wind bursts");
     public static final DeferredHolder<SoundEvent, SoundEvent> TELEKINESIS = register("rune.telekinesis", SoundEvents.ITEM_PICKUP, "Item pulled");
     public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_OF_ENDER = register("rune.curse_of_ender", SoundEvents.CHORUS_FRUIT_TELEPORT, "Cursed entity teleports");
     public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_OF_SLIPPERINESS = register("rune.curse_of_slipperiness", SoundEvents.ALLAY_HURT, "Item slips");

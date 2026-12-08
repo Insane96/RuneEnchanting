@@ -71,7 +71,7 @@ public class REItemTagProvider extends ItemTagsProvider {
                 .addTag(Tags.Items.ARMORS);
         //Vanilla items that have no sockets
         tag(NO_DEFAULT_SOCKETS)
-                .add(Items.SHIELD, Items.ELYTRA, Items.MACE, Items.FLINT_AND_STEEL, Items.CARROT_ON_A_STICK, Items.WARPED_FUNGUS_ON_A_STICK);
+                .add(Items.SHIELD, Items.ELYTRA, Items.FLINT_AND_STEEL, Items.CARROT_ON_A_STICK, Items.WARPED_FUNGUS_ON_A_STICK);
         tag(ItemTags.BOOKSHELF_BOOKS).add(REItems.RUNE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(Tags.Items.TOOLS_SHEAR);
         tag(ItemTags.MINING_ENCHANTABLE).addTag(Tags.Items.TOOLS_SHEAR);

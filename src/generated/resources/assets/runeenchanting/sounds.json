@@ -151,5 +151,14 @@
       }
     ],
     "subtitle": "subtitles.runeenchanting.rune.telekinesis"
+  },
+  "rune.wind_burst": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.wind_charge.wind_burst"
+      }
+    ],
+    "subtitle": "subtitles.runeenchanting.rune.wind_burst"
   }
 }
