@@ -1,3 +1,18 @@
+# Upcoming
+* Runes found in some places are now picked 75% of the times from the place's runes, and from any rune the other 25%
+  * Mineshafts: mining runes (before always)
+  * Ancient Cities: Swift Sneak and leggings runes (before always)
+  * Bastions: boots runes, instead of mostly Soul Speed
+  * Piglin Bartering: boots runes (before any rune)
+  * Ominous Trial Chambers vaults: Wind Burst, Breach and Density (before any rune)
+  * Pillager Outposts: Multishot, Piercing and Quick Charge
+  * End Cities: Double Jump, Feather Falling and Gravity Defying
+  * Shipwrecks, Underwater Ruins and fishing: water and fishing runes (Respiration, Aqua Affinity, Depth Strider, Impaling, Channeling, Loyalty, Riptide, Lure, Juicy Bait)
+  * Experience Bottles found in these places now turn into the place's runes too, instead of any rune
+* Experience Bottles found in loot now always turn into runes (40% -> 100%)
+* Removed the Igloo's Frost Walker rune loot, as Igloo chests have no enchanted books or items
+* The `loot/bastion_other_specific` rune tag was renamed to `loot/bastion_other`, and `loot/igloo_chest` was removed. Added `loot/piglin_bartering`, `loot/pillager_outpost`, `loot/end_city_treasure`, `loot/shipwreck_supply`, `loot/shipwreck_treasure`, `loot/underwater_ruin_big`, `loot/underwater_ruin_small` and `loot/fishing`, and the `aquatic` rune tag they use for water places
+
 # 1.6.7.0
 * Added mace runes, like the vanilla enchantments
   * Density: smash attacks deal +1 damage per block fallen

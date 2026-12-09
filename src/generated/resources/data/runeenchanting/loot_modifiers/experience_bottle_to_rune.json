@@ -1,6 +1,6 @@
 {
   "type": "runeenchanting:item_to_rune",
-  "chance": 0.4,
+  "chance": 1.0,
   "conditions": [],
   "item": "minecraft:experience_bottle"
 }

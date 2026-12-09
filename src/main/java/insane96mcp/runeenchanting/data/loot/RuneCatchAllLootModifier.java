@@ -31,10 +31,8 @@ public class RuneCatchAllLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        List<? extends Holder<Rune>> allRunes = context.getLevel().registryAccess()
-                .registryOrThrow(RERunes.REGISTRY_KEY)
-                .holders()
-                .toList();
+        var runeRegistry = context.getLevel().registryAccess().registryOrThrow(RERunes.REGISTRY_KEY);
+        List<? extends Holder<Rune>> allRunes = runeRegistry.holders().toList();
 
         List<ItemStack> toAdd = new ArrayList<>();
         List<ItemStack> toRemove = new ArrayList<>();
@@ -47,7 +45,9 @@ public class RuneCatchAllLootModifier extends LootModifier {
             if (enchantments != null && !enchantments.isEmpty()) {
                 if (RuneFeature.disableExperience)
                     stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-                List<? extends Holder<Rune>> compatibleRunes = allRunes.stream()
+                // Location pool if a rune_loot modifier for this loot table ran before (e.g. items added by other modifiers after it)
+                List<? extends Holder<Rune>> pool = RuneLootModifier.resolveContextPool(context, stack, runeRegistry, allRunes);
+                List<? extends Holder<Rune>> compatibleRunes = pool.stream()
                         .filter(h -> Rune.isEnabled(h) && h.value().canBeAppliedTo(stack))
                         .toList();
                 RuneHelper.addRandomRunes(stack, enchantments.size(), context.getRandom(), compatibleRunes.isEmpty() ? allRunes : compatibleRunes);
@@ -55,7 +55,7 @@ public class RuneCatchAllLootModifier extends LootModifier {
             else if (stack.is(Items.ENCHANTED_BOOK)) {
                 var stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
                 if (stored != null && !stored.isEmpty()) {
-                    ItemStack runeItem = RuneHelper.createRandomRuneItem(context.getRandom(), allRunes);
+                    ItemStack runeItem = RuneHelper.createRandomRuneItem(context.getRandom(), RuneLootModifier.resolveContextPool(context, null, runeRegistry, allRunes));
                     if (!runeItem.isEmpty())
                         toAdd.add(runeItem);
                     if (RuneFeature.disableExperience)

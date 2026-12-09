@@ -9,6 +9,9 @@
   "rune_tags": [
     {
       "tag": "runeenchanting:loot/abandoned_mineshaft",
+      "weight": 3
+    },
+    {
       "weight": 1
     }
   ]
