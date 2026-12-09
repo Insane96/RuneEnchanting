@@ -23,12 +23,21 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
     public static final TagKey<Rune> ARMOR_LEGS_ONLY = TagKey.create(RERunes.REGISTRY_KEY, RuneEnchanting.id("armor_legs_only"));
     public static final TagKey<Rune> ARMOR_FEET_ONLY = TagKey.create(RERunes.REGISTRY_KEY, RuneEnchanting.id("armor_feet_only"));
     public static final TagKey<Rune> ARMOR_ONLY = TagKey.create(RERunes.REGISTRY_KEY, RuneEnchanting.id("armor_only"));
+    /// Runes tied to water and fishing, used by the loot pools of oceans and fishing
+    public static final TagKey<Rune> AQUATIC = TagKey.create(RERunes.REGISTRY_KEY, RuneEnchanting.id("aquatic"));
     public static final TagKey<Rune> LOOT_ABANDONED_MINESHAFT = TagKey.create(RERunes.REGISTRY_KEY, loot("abandoned_mineshaft"));
-    public static final TagKey<Rune> LOOT_IGLOO_CHEST = TagKey.create(RERunes.REGISTRY_KEY, loot("igloo_chest"));
     public static final TagKey<Rune> LOOT_ANCIENT_CITY_SPECIFIC = TagKey.create(RERunes.REGISTRY_KEY, loot("ancient_city_specific"));
     public static final TagKey<Rune> LOOT_ANCIENT_CITY = TagKey.create(RERunes.REGISTRY_KEY, loot("ancient_city"));
-    public static final TagKey<Rune> LOOT_BASTION_OTHER_SPECIFIC = TagKey.create(RERunes.REGISTRY_KEY, loot("bastion_other_specific"));
+    public static final TagKey<Rune> LOOT_BASTION_OTHER = TagKey.create(RERunes.REGISTRY_KEY, loot("bastion_other"));
+    public static final TagKey<Rune> LOOT_END_CITY_TREASURE = TagKey.create(RERunes.REGISTRY_KEY, loot("end_city_treasure"));
+    public static final TagKey<Rune> LOOT_FISHING = TagKey.create(RERunes.REGISTRY_KEY, loot("fishing"));
+    public static final TagKey<Rune> LOOT_PIGLIN_BARTERING = TagKey.create(RERunes.REGISTRY_KEY, loot("piglin_bartering"));
+    public static final TagKey<Rune> LOOT_PILLAGER_OUTPOST = TagKey.create(RERunes.REGISTRY_KEY, loot("pillager_outpost"));
+    public static final TagKey<Rune> LOOT_SHIPWRECK_SUPPLY = TagKey.create(RERunes.REGISTRY_KEY, loot("shipwreck_supply"));
+    public static final TagKey<Rune> LOOT_SHIPWRECK_TREASURE = TagKey.create(RERunes.REGISTRY_KEY, loot("shipwreck_treasure"));
     public static final TagKey<Rune> LOOT_TRIAL_CHAMBERS_REWARD_OMINOUS_RARE = TagKey.create(RERunes.REGISTRY_KEY, loot("trial_chambers/reward_ominous_rare"));
+    public static final TagKey<Rune> LOOT_UNDERWATER_RUIN_BIG = TagKey.create(RERunes.REGISTRY_KEY, loot("underwater_ruin_big"));
+    public static final TagKey<Rune> LOOT_UNDERWATER_RUIN_SMALL = TagKey.create(RERunes.REGISTRY_KEY, loot("underwater_ruin_small"));
 
     public RERuneTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, RERunes.REGISTRY_KEY, lookupProvider, modId, existingFileHelper);
@@ -115,6 +124,17 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
                 .addTag(ARMOR_LEGS_ONLY)
                 .addTag(ARMOR_FEET_ONLY);
 
+        add(AQUATIC,
+                RERunes.RESPIRATION,
+                RERunes.AQUA_AFFINITY,
+                RERunes.DEPTH_STRIDER,
+                RERunes.IMPALING,
+                RERunes.CHANNELING,
+                RERunes.LOYALTY,
+                RERunes.RIPTIDE,
+                RERunes.LURE,
+                RERunes.JUICY_BAIT);
+
         add(LOOT_ABANDONED_MINESHAFT,
                 RERunes.EFFICIENCY,
                 RERunes.BLASTING,
@@ -123,20 +143,38 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
                 RERunes.DWARFING,
                 RERunes.LUCK);
 
-        add(LOOT_IGLOO_CHEST,
-                RERunes.FROST_WALKER);
-
         add(LOOT_ANCIENT_CITY_SPECIFIC,
                 RERunes.SWIFT_SNEAK);
         add(LOOT_ANCIENT_CITY)
                 .addTag(ARMOR_LEGS_ONLY);
 
-        add(LOOT_BASTION_OTHER_SPECIFIC,
-                RERunes.SOUL_SPEED);
-        /*add(LOOT_TRIAL_CHAMBERS_REWARD_OMINOUS_RARE,
+        add(LOOT_BASTION_OTHER)
+                .addTag(ARMOR_FEET_ONLY);
+        add(LOOT_PIGLIN_BARTERING)
+                .addTag(ARMOR_FEET_ONLY);
+        add(LOOT_END_CITY_TREASURE,
+                RERunes.DOUBLE_JUMP,
+                RERunes.FEATHER_FALLING,
+                RERunes.GRAVITY_DEFYING);
+        add(LOOT_PILLAGER_OUTPOST,
+                RERunes.MULTISHOT,
+                RERunes.PIERCING,
+                RERunes.QUICK_CHARGE);
+        add(LOOT_TRIAL_CHAMBERS_REWARD_OMINOUS_RARE,
                 RERunes.WIND_BURST,
                 RERunes.BREACH,
-                RERunes.DENSITY);*/
+                RERunes.DENSITY);
+
+        add(LOOT_FISHING)
+                .addTag(AQUATIC);
+        add(LOOT_SHIPWRECK_SUPPLY)
+                .addTag(AQUATIC);
+        add(LOOT_SHIPWRECK_TREASURE)
+                .addTag(AQUATIC);
+        add(LOOT_UNDERWATER_RUIN_BIG)
+                .addTag(AQUATIC);
+        add(LOOT_UNDERWATER_RUIN_SMALL)
+                .addTag(AQUATIC);
     }
 
     @Override

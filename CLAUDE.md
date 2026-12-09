@@ -136,9 +136,9 @@ Use MixinExtras injectors (`@ModifyExpressionValue`, `@WrapOperation`, `@WrapWit
 ### Loot System
 
 Global loot modifiers in `data/loot/`:
-- `RuneLootModifier` — converts enchanted items/books in loot into rune-socketed items. Supports weighted rune tag pools.
-- `RuneCatchAllLootModifier` — fallback modifier ensuring loot tables always have a chance to drop runes.
-- `ItemToRuneLootModifier` — replaces a given item in loot (e.g. experience bottles) with random rune items.
+- `RuneLootModifier` — converts enchanted items/books in loot into rune-socketed items. Supports weighted rune tag pools (the mod's location pools are 3 for the location's tags, 1 for any rune, i.e. 75% / 25%). It also stores its pool for the `LootContext` being generated (`CONTEXT_POOLS`, weak and identity based: every modifier of the same loot generation receives the same context), and `resolveContextPool` lets the modifiers that run after it use the same pool.
+- `RuneCatchAllLootModifier` — fallback modifier ensuring loot tables always have a chance to drop runes. Uses the location pool if a `rune_loot` modifier ran before it.
+- `ItemToRuneLootModifier` — replaces a given item in loot (e.g. experience bottles) with rune items, from the location pool if a `rune_loot` modifier ran before it, otherwise random. Modifiers run in the order of the `global_loot_modifiers.json` lists (InsaneLib fixes NeoForge losing that order), so data packs adding `rune_loot` modifiers must list `runeenchanting:experience_bottle_to_rune` and `runeenchanting:catch_all` again after theirs, which moves them last.
 - `VoidCurseLootModifier` — handles `CurseOfTheVoid` item deletion on death.
 - `SetRandomRuneLootFunction` — loot function that applies a random rune to an item (used in data-driven loot tables, e.g. spawner drops).
 

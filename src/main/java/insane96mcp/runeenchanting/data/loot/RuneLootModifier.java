@@ -25,6 +25,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
 public class RuneLootModifier extends LootModifier {
@@ -47,6 +48,11 @@ public class RuneLootModifier extends LootModifier {
     /// the next modifiers (e.g. catch all) from generating another rune. Identity based and weak, as ItemStack doesn't override equals
     static final Set<ItemStack> PROCESSED_BOOKS = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
+    /// The location pool of the loot being generated. Every global loot modifier of the same loot generation receives the
+    /// same LootContext, so the modifiers that run after this one (experience bottles to runes, catch all) pick their runes
+    /// from the same pool. Identity based and weak, as LootContext doesn't override equals
+    private static final Map<LootContext, List<WeightedTag>> CONTEXT_POOLS = Collections.synchronizedMap(new WeakHashMap<>());
+
     public RuneLootModifier(LootItemCondition[] conditions, List<WeightedTag> runeTags) {
         super(conditions);
         this.runeTags = runeTags;
@@ -54,6 +60,8 @@ public class RuneLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
+        if (!this.runeTags.isEmpty())
+            CONTEXT_POOLS.put(context, this.runeTags);
         var runeRegistry = context.getLevel().registryAccess().registryOrThrow(RERunes.REGISTRY_KEY);
         List<? extends Holder<Rune>> allRunes = runeRegistry.holders().toList();
 
@@ -68,13 +76,13 @@ public class RuneLootModifier extends LootModifier {
             if (enchantments != null && !enchantments.isEmpty()) {
                 if (RuneFeature.disableExperience)
                     stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-                List<? extends Holder<Rune>> pool = resolvePool(stack, runeRegistry, allRunes, context.getRandom(), false);
+                List<? extends Holder<Rune>> pool = resolvePool(this.runeTags, stack, runeRegistry, allRunes, context.getRandom());
                 RuneHelper.addRandomRunes(stack, enchantments.size(), context.getRandom(), pool);
             }
             else if (stack.is(Items.ENCHANTED_BOOK)) {
                 var stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
                 if (stored != null && !stored.isEmpty()) {
-                    List<? extends Holder<Rune>> pool = resolvePool(stack, runeRegistry, allRunes, context.getRandom(), true);
+                    List<? extends Holder<Rune>> pool = resolvePool(this.runeTags, null, runeRegistry, allRunes, context.getRandom());
                     ItemStack runeItem = RuneHelper.createRandomRuneItem(context.getRandom(), pool);
                     if (!runeItem.isEmpty())
                         toAdd.add(runeItem);
@@ -91,7 +99,18 @@ public class RuneLootModifier extends LootModifier {
         return generatedLoot;
     }
 
-    private List<? extends Holder<Rune>> resolvePool(ItemStack stack, Registry<Rune> runeRegistry, List<? extends Holder<Rune>> allRunes, RandomSource random, boolean isBook) {
+    /// The pool to pick runes from for the loot being generated: the location pool set by a rune_loot modifier of the same
+    /// loot generation, or every rune if no rune_loot modifier applied. Resolved again for each rune, so each one rolls
+    /// the location's weights on its own
+    public static List<? extends Holder<Rune>> resolveContextPool(LootContext context, @Nullable ItemStack stack, Registry<Rune> runeRegistry, List<? extends Holder<Rune>> allRunes) {
+        List<WeightedTag> runeTags = CONTEXT_POOLS.get(context);
+        if (runeTags == null) return allRunes;
+        return resolvePool(runeTags, stack, runeRegistry, allRunes, context.getRandom());
+    }
+
+    /// Picks one of the weighted tags. With an item, tags with no rune applicable to it are skipped; without (rune items),
+    /// every tag with an enabled rune can be picked. Falls back to every rune
+    private static List<? extends Holder<Rune>> resolvePool(List<WeightedTag> runeTags, @Nullable ItemStack stack, Registry<Rune> runeRegistry, List<? extends Holder<Rune>> allRunes, RandomSource random) {
         if (runeTags.isEmpty()) return allRunes;
 
         List<WeightedTag> eligible = runeTags.stream()
@@ -103,7 +122,7 @@ public class RuneLootModifier extends LootModifier {
                             .flatMap(HolderSet.ListBacked::stream)
                             .anyMatch(h -> {
                                 if (!Rune.isEnabled(h)) return false;
-                                if (isBook) return true;
+                                if (stack == null) return true;
                                 return stack.is(TagKey.create(Registries.ITEM, h.value().getApplicableToItemTag()));
                             });
                 })

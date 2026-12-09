@@ -37,10 +37,8 @@ public class ItemToRuneLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        List<? extends Holder<Rune>> allRunes = context.getLevel().registryAccess()
-                .registryOrThrow(RERunes.REGISTRY_KEY)
-                .holders()
-                .toList();
+        var runeRegistry = context.getLevel().registryAccess().registryOrThrow(RERunes.REGISTRY_KEY);
+        List<? extends Holder<Rune>> allRunes = runeRegistry.holders().toList();
 
         for (int i = generatedLoot.size() - 1; i >= 0; i--) {
             ItemStack stack = generatedLoot.get(i);
@@ -49,7 +47,9 @@ public class ItemToRuneLootModifier extends LootModifier {
             generatedLoot.remove(i);
             int runeCount = MathHelper.getAmountWithDecimalChance(context.getRandom(), this.chance * stack.getCount());
             for (int j = 0; j < runeCount; j++) {
-                ItemStack runeItem = RuneHelper.createRandomRuneItem(context.getRandom(), allRunes);
+                // Follows the location pool if a rune_loot modifier for this loot table ran before this one
+                List<? extends Holder<Rune>> pool = RuneLootModifier.resolveContextPool(context, null, runeRegistry, allRunes);
+                ItemStack runeItem = RuneHelper.createRandomRuneItem(context.getRandom(), pool);
                 if (!runeItem.isEmpty())
                     generatedLoot.add(runeItem);
             }

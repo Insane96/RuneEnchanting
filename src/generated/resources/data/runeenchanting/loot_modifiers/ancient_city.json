@@ -9,10 +9,13 @@
   "rune_tags": [
     {
       "tag": "runeenchanting:loot/ancient_city_specific",
-      "weight": 3
+      "weight": 2
     },
     {
       "tag": "runeenchanting:loot/ancient_city",
+      "weight": 1
+    },
+    {
       "weight": 1
     }
   ]
