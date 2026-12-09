@@ -1,0 +1,18 @@
+{
+  "type": "runeenchanting:rune_loot",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/shipwreck_treasure"
+    }
+  ],
+  "rune_tags": [
+    {
+      "tag": "runeenchanting:loot/shipwreck_treasure",
+      "weight": 3
+    },
+    {
+      "weight": 1
+    }
+  ]
+}

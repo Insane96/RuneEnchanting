@@ -1,0 +1,18 @@
+{
+  "type": "runeenchanting:rune_loot",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/pillager_outpost"
+    }
+  ],
+  "rune_tags": [
+    {
+      "tag": "runeenchanting:loot/pillager_outpost",
+      "weight": 3
+    },
+    {
+      "weight": 1
+    }
+  ]
+}
