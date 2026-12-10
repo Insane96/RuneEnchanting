@@ -25,6 +25,14 @@ public class REItemTagProvider extends ItemTagsProvider {
     public static final TagKey<Item> HORSE_ARMOR = TagKey.create(Registries.ITEM, RuneEnchanting.id("horse_armor"));
     public static final TagKey<Item> WOLF_ARMOR = TagKey.create(Registries.ITEM, RuneEnchanting.id("wolf_armor"));
     /**
+     * Items that can have the chestplate runes: chestplates and elytras
+     */
+    public static final TagKey<Item> CHEST_ARMOR = TagKey.create(Registries.ITEM, RuneEnchanting.id("chest_armor"));
+    /**
+     * Items that can have the runes for any armor piece: armor and elytras
+     */
+    public static final TagKey<Item> ARMOR = TagKey.create(Registries.ITEM, RuneEnchanting.id("armor"));
+    /**
      * Curated set of representative items used to show which items a rune is compatible with in its tooltip.
      */
     public static final TagKey<Item> DISPLAY_ON_RUNE = TagKey.create(Registries.ITEM, RuneEnchanting.id("display_on_rune"));
@@ -53,6 +61,12 @@ public class REItemTagProvider extends ItemTagsProvider {
                 .add(Items.LEATHER_HORSE_ARMOR, Items.IRON_HORSE_ARMOR, Items.GOLDEN_HORSE_ARMOR, Items.DIAMOND_HORSE_ARMOR);
         tag(WOLF_ARMOR)
                 .add(Items.WOLF_ARMOR);
+        tag(CHEST_ARMOR)
+                .addTag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
+                .add(Items.ELYTRA);
+        tag(ARMOR)
+                .addTag(ItemTags.ARMOR_ENCHANTABLE)
+                .addTag(CHEST_ARMOR);
         tag(DISPLAY_ON_RUNE)
                 .add(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.DIAMOND_AXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE)
                 .add(Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)
@@ -69,9 +83,8 @@ public class REItemTagProvider extends ItemTagsProvider {
                 .addTag(ItemTags.FISHING_ENCHANTABLE)
                 .addTag(Tags.Items.TOOLS)
                 .addTag(Tags.Items.ARMORS);
-        //Vanilla items that have no sockets
-        tag(NO_DEFAULT_SOCKETS)
-                .add(Items.SHIELD, Items.ELYTRA, Items.FLINT_AND_STEEL, Items.CARROT_ON_A_STICK, Items.WARPED_FUNGUS_ON_A_STICK);
+        //Empty by default, for data packs
+        tag(NO_DEFAULT_SOCKETS);
         tag(ItemTags.BOOKSHELF_BOOKS).add(REItems.RUNE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(Tags.Items.TOOLS_SHEAR);
         tag(ItemTags.MINING_ENCHANTABLE).addTag(Tags.Items.TOOLS_SHEAR);

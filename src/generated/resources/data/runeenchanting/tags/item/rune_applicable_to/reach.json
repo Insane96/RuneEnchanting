@@ -1,7 +1,7 @@
 {
   "values": [
     "#runeenchanting:weapons",
-    "#minecraft:enchantable/chest_armor",
+    "#runeenchanting:chest_armor",
     "minecraft:brush"
   ]
 }

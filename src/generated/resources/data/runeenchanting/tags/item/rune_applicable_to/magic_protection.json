@@ -1,6 +1,6 @@
 {
   "values": [
-    "#minecraft:enchantable/armor",
+    "#runeenchanting:armor",
     "#runeenchanting:horse_armor",
     "#runeenchanting:wolf_armor"
   ]

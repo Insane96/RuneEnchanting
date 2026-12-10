@@ -4,6 +4,7 @@ import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.RuneEnchanting;
+import insane96mcp.runeenchanting.RuneHelper;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.setup.RERunes;
@@ -11,7 +12,6 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +41,7 @@ public class CurseOfCorrosionRune extends Rune {
 
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
-        appender.addTag(ItemTags.ARMOR_ENCHANTABLE)
+        appender.addTag(REItemTagProvider.ARMOR)
                 .addTag(REItemTagProvider.HORSE_ARMOR)
                 .addTag(REItemTagProvider.WOLF_ARMOR);
     }
@@ -55,7 +55,7 @@ public class CurseOfCorrosionRune extends Rune {
 
         if (entity.hurt(entity.damageSources().drown(), damageAmount.floatValue()))
             CurseKnowledge.reveal(entity, RERunes.CURSE_OF_CORROSION);
-        stack.hurtAndBreak(armorDamage, entity, RuneEnchanting.getEquipmentSlotForItem(stack));
+        RuneHelper.hurtEquipment(stack, armorDamage, entity, RuneEnchanting.getEquipmentSlotForItem(stack));
     }
 
     @Override

@@ -97,7 +97,7 @@ public class RuneFeature extends Feature {
     @Config
     public static Double equipmentRuneConversionRatio = 0.5d;
     @Config(description = "Sockets given to the items in the runeenchanting:default_sockets item tag (e.g. other mods' tools, weapons and armor) that don't get them from data packs. Items in runeenchanting:no_default_sockets are excluded. 0 disables.")
-    public static Integer defaultSockets = 4;
+    public static Integer defaultSockets = 3;
 
     public static Boolean disableExperience = true;
 

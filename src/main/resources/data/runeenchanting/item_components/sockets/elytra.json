@@ -1,0 +1,7 @@
+{
+    "item": "minecraft:elytra",
+    "components": {
+        "runeenchanting:sockets": 4,
+        "runeenchanting:curse_sockets": 1
+    }
+}

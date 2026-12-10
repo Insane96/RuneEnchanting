@@ -1,0 +1,7 @@
+{
+    "item": "minecraft:flint_and_steel",
+    "components": {
+        "runeenchanting:sockets": 1,
+        "runeenchanting:curse_sockets": 1
+    }
+}
