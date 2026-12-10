@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.8.0
 * Diamond and netherite equipment and diamond horse armor now have 3 sockets (from 4): stronger materials trade runes for stats
   * Items that already have 4 runes and no curses become overloaded (their runes stop working) until a rune is removed in the Runic Table
 * Other mods' tools, weapons and armor now get 3 sockets by default (from 4)
