@@ -11,7 +11,6 @@ build/
 *.ipr
 out/
 !**/src/**/out/
-.run/Claude Commit.run.xml
 
 ### Eclipse ###
 .apt_generated
