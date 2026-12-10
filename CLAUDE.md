@@ -89,7 +89,7 @@ A block (`setup/REBlocks`, `REBlockEntities`, `REMenus`; classes in `block/`, `m
 
 ### Data Generation
 
-- `REItemTagProvider.java` — generates `rune_applicable_to/<rune>` item tags per rune.
+- `REItemTagProvider.java` — generates `rune_applicable_to/<rune>` item tags per rune. Chestplate and any-armor runes use the mod's `chest_armor` / `armor` tags (vanilla ones + elytra) instead of `ItemTags.CHEST_ARMOR_ENCHANTABLE` / `ARMOR_ENCHANTABLE`; runes damaging worn items use `RuneHelper.hurtEquipment`, which stops elytras at 1 durability instead of destroying them.
 - `REEntityTypeTagProvider.java` — generates entity type tags used by runes.
 - `RELanguageProvider.java` — generates language entries for rune names/descriptions.
 - `REEnchantmentTagProvider.java` — generates enchantment tags used by the loot/conversion system.

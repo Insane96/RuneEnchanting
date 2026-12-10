@@ -1,0 +1,7 @@
+{
+    "item": "minecraft:carrot_on_a_stick",
+    "components": {
+        "runeenchanting:sockets": 1,
+        "runeenchanting:curse_sockets": 1
+    }
+}

@@ -1,4 +1,11 @@
 # Upcoming
+* Diamond and netherite equipment and diamond horse armor now have 3 sockets (from 4): stronger materials trade runes for stats
+  * Items that already have 4 runes and no curses become overloaded (their runes stop working) until a rune is removed in the Runic Table
+* Other mods' tools, weapons and armor now get 3 sockets by default (from 4)
+* Shields, flint and steel, carrots and warped fungi on a stick now have 1 socket and 1 curse socket (they had none)
+* Elytras now have 4 sockets and 1 curse socket, and can have the chestplate runes and the ones for any armor piece (curses included)
+  * Absorbing and Curse of Corrosion can't destroy elytras: like when flying, they stop at 1 durability. Absorbing no longer triggers on broken elytras
+* Added the `chest_armor` and `armor` item tags, used by the chestplate runes and the ones for any armor piece instead of the vanilla tags
 * Runes found in some places are now picked 75% of the times from the place's runes, and from any rune the other 25%
   * Mineshafts: mining runes (before always)
   * Ancient Cities: Swift Sneak and leggings runes (before always)

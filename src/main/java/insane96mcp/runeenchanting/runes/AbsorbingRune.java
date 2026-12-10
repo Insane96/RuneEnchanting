@@ -2,11 +2,12 @@ package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.RuneEnchanting;
+import insane96mcp.runeenchanting.RuneHelper;
+import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +33,7 @@ public class AbsorbingRune extends Rune {
 
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
-        appender.addTag(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+        appender.addTag(REItemTagProvider.CHEST_ARMOR);
     }
 
     @Override
@@ -53,12 +54,13 @@ public class AbsorbingRune extends Rune {
     public void onLivingIncomingDamage(LivingIncomingDamageEvent event, ItemStack stack, EnchantmentTarget target) {
         if (!shouldApply(event.getSource())
                 || event.getAmount() <= 0
-                || target != EnchantmentTarget.VICTIM)
+                || target != EnchantmentTarget.VICTIM
+                || !RuneHelper.canHurtEquipment(stack))
             return;
 
         if (Math.random() < absorbingChance) {
             float damage = event.getAmount();
-            stack.hurtAndBreak((int) (damage * damageToArmor), event.getEntity(), RuneEnchanting.getEquipmentSlotForItem(stack));
+            RuneHelper.hurtEquipment(stack, (int) (damage * damageToArmor), event.getEntity(), RuneEnchanting.getEquipmentSlotForItem(stack));
             event.setCanceled(true);
         }
     }

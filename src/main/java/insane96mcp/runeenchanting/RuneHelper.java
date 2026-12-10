@@ -18,8 +18,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -282,6 +284,24 @@ public class RuneHelper {
     @Nullable
     public static List<Holder<Rune>> getRunesByPriority(ItemStack stack) {
         return getRunesByPriority(stack, true);
+    }
+
+    /**
+     * Damages the worn item like {@link ItemStack#hurtAndBreak}, but elytras stop at 1 durability (broken, like when flying)
+     * instead of being destroyed.
+     */
+    public static void hurtEquipment(ItemStack stack, int amount, LivingEntity entity, EquipmentSlot slot) {
+        if (stack.getItem() instanceof ElytraItem)
+            amount = Math.min(amount, stack.getMaxDamage() - 1 - stack.getDamageValue());
+        if (amount > 0)
+            stack.hurtAndBreak(amount, entity, slot);
+    }
+
+    /**
+     * False if the item can't lose durability from {@link #hurtEquipment}, i.e. a broken elytra.
+     */
+    public static boolean canHurtEquipment(ItemStack stack) {
+        return !(stack.getItem() instanceof ElytraItem) || ElytraItem.isFlyEnabled(stack);
     }
 
     public static int getSockets(ItemStack stack) {

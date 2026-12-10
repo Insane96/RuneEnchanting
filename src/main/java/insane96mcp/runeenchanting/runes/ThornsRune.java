@@ -7,7 +7,6 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -42,7 +41,7 @@ public class ThornsRune extends Rune {
 
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
-        appender.addTag(ItemTags.ARMOR_ENCHANTABLE)
+        appender.addTag(REItemTagProvider.ARMOR)
                 .addTag(REItemTagProvider.HORSE_ARMOR)
                 .addTag(REItemTagProvider.WOLF_ARMOR);
     }

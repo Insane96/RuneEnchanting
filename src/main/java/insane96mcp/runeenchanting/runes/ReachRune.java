@@ -6,7 +6,6 @@ import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -44,7 +43,7 @@ public class ReachRune extends Rune {
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
         appender.addTag(REItemTagProvider.WEAPONS)
-                .addTag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
+                .addTag(REItemTagProvider.CHEST_ARMOR)
                 .add(Items.BRUSH);
     }
 
