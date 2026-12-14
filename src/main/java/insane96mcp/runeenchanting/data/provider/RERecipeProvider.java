@@ -22,11 +22,10 @@ public class RERecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, REItems.ENCASED_RUNE.get())
-                .requires(REItems.RUNE.get(), 2)
-                .requires(Items.LAPIS_BLOCK, 5)
-                .requires(Items.GOLD_BLOCK, 2)
-                .unlockedBy("has_lapis_lazuli", has(Items.LAPIS_LAZULI))
-                .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
+                .requires(REItems.RUNE.get())
+                .requires(Items.LAPIS_BLOCK, 3)
+                .requires(Items.DIAMOND)
+                .unlockedBy("has_rune", has(REItems.RUNE.get()))
                 .save(recipeOutput);
 
         SimpleCookingRecipeBuilder.generic(

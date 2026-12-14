@@ -6,9 +6,6 @@
       "item": "runeenchanting:rune"
     },
     {
-      "item": "runeenchanting:rune"
-    },
-    {
       "item": "minecraft:lapis_block"
     },
     {
@@ -18,16 +15,7 @@
       "item": "minecraft:lapis_block"
     },
     {
-      "item": "minecraft:lapis_block"
-    },
-    {
-      "item": "minecraft:lapis_block"
-    },
-    {
-      "item": "minecraft:gold_block"
-    },
-    {
-      "item": "minecraft:gold_block"
+      "item": "minecraft:diamond"
     }
   ],
   "result": {

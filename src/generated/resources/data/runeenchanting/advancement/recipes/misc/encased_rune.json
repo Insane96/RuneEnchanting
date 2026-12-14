@@ -1,21 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_gold_ingot": {
+    "has_rune": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:gold_ingot"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "has_lapis_lazuli": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:lapis_lazuli"
+            "items": "runeenchanting:rune"
           }
         ]
       },
@@ -31,8 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_lapis_lazuli",
-      "has_gold_ingot"
+      "has_rune"
     ]
   ],
   "rewards": {
