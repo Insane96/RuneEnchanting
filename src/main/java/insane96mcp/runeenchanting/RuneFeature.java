@@ -358,14 +358,20 @@ public class RuneFeature extends Feature {
             Player player = event.getEntity();
             for (Holder<Rune> holder : runes) {
                 boolean isCurse = Rune.isCurse(holder);
-                ChatFormatting color = isCurse ? ChatFormatting.RED : inactive ? ChatFormatting.DARK_GRAY : ChatFormatting.LIGHT_PURPLE;
+                boolean notApplicable = !stack.is(REItems.RUNE) && RuneHelper.isNotApplicable(stack, holder);
+                ChatFormatting color = notApplicable ? ChatFormatting.DARK_GRAY : isCurse ? ChatFormatting.RED : inactive ? ChatFormatting.DARK_GRAY : ChatFormatting.LIGHT_PURPLE;
                 if (isCurse && mustLearnCurses && !CurseKnowledge.isLearned(player, holder)) {
                     event.getToolTip().add(CommonComponents.space().append(getTooltipName(holder, Component.translatable(RuneEnchanting.lang("unknown_curse")), color)));
+                    if (notApplicable)
+                        event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("not_applicable_rune"))).withStyle(ChatFormatting.RED));
                     if (showExtraInfos(event.getFlags()))
                         event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("unknown_curse.description"))).withStyle(ChatFormatting.GRAY));
                     continue;
                 }
                 event.getToolTip().add(CommonComponents.space().append(getTooltipName(holder, holder.value().getNameComponent(), color)));
+                //Always shown, as it tells why the rune has no effect
+                if (notApplicable)
+                    event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("not_applicable_rune"))).withStyle(ChatFormatting.RED));
                 if (showExtraInfos(event.getFlags())) {
                     event.getToolTip().add(CommonComponents.space().append(holder.value().getDescriptionComponent()).withStyle(ChatFormatting.GRAY));
                     if (isCurse)

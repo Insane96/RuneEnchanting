@@ -98,7 +98,7 @@ public class RuneHelper {
         if (!Rune.isEnabled(rune))
             return false;
         List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
-        return runes != null && runes.contains(rune) && (Rune.isCurse(rune) || !areRunesInactive(stack));
+        return runes != null && runes.contains(rune) && (Rune.isCurse(rune) || !areRunesInactive(stack)) && !isNotApplicable(stack, rune);
     }
 
     public static boolean hasRuneOnArmor(LivingEntity entity, Holder<Rune> rune) {
@@ -108,7 +108,7 @@ public class RuneHelper {
             List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
             if (runes == null)
                 continue;
-            if (runes.contains(rune) && (Rune.isCurse(rune) || !areRunesInactive(stack)))
+            if (runes.contains(rune) && (Rune.isCurse(rune) || !areRunesInactive(stack)) && !isNotApplicable(stack, rune))
                 return true;
         }
         return false;
@@ -122,7 +122,8 @@ public class RuneHelper {
         List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
         if (runes == null)
             return 0;
-        runes = runes.stream().filter(rune -> Rune.isEnabled(rune) && (!Rune.isCurse(rune) || !ignoreCurses)).toList();
+        //Disabled and no longer applicable runes don't take sockets
+        runes = runes.stream().filter(rune -> Rune.isEnabled(rune) && !isNotApplicable(stack, rune) && (!Rune.isCurse(rune) || !ignoreCurses)).toList();
         return runes.size();
     }
 
@@ -130,7 +131,8 @@ public class RuneHelper {
         List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
         if (runes == null)
             return 0;
-        return (int) runes.stream().filter(rune -> Rune.isEnabled(rune) && Rune.isCurse(rune)).count();
+        //Disabled and no longer applicable curses don't take curse sockets nor grant sockets
+        return (int) runes.stream().filter(rune -> Rune.isEnabled(rune) && Rune.isCurse(rune) && !isNotApplicable(stack, rune)).count();
     }
 
     /**
@@ -191,11 +193,11 @@ public class RuneHelper {
         return ApplyCheck.OK;
     }
 
-    ///Whether a player can remove the rune from the item. Curses need extractCurses, unless they're disabled (removing one can leave the item overloaded, since curses can grant sockets)
+    ///Whether a player can remove the rune from the item. Curses need extractCurses, unless they're disabled or can no longer be applied to the item (removing one can leave the item overloaded, since curses can grant sockets)
     public static RemoveCheck canRemoveRune(ItemStack stack, Holder<Rune> rune) {
         if (!stack.getOrDefault(REDataComponents.RUNES, List.of()).contains(rune))
             return RemoveCheck.NOT_PRESENT;
-        if (Rune.isCurse(rune) && Rune.isEnabled(rune) && !RuneFeature.extractCurses)
+        if (Rune.isCurse(rune) && Rune.isEnabled(rune) && !isNotApplicable(stack, rune) && !RuneFeature.extractCurses)
             return RemoveCheck.CURSE_LOCKED;
         return RemoveCheck.OK;
     }
@@ -215,11 +217,11 @@ public class RuneHelper {
 
     /**
      * Removes the runes from the item and returns the removed ones
-     * @param clearCurses if false, curses are kept, unless they're disabled
+     * @param clearCurses if false, curses are kept, unless they're disabled or can no longer be applied to the item
      */
     public static List<Holder<Rune>> clearRunes(ItemStack stack, boolean clearCurses) {
         List<Holder<Rune>> runes = new ArrayList<>(stack.getOrDefault(REDataComponents.RUNES, List.of()));
-        List<Holder<Rune>> kept = clearCurses ? List.of() : runes.stream().filter(rune -> Rune.isCurse(rune) && Rune.isEnabled(rune)).toList();
+        List<Holder<Rune>> kept = clearCurses ? List.of() : runes.stream().filter(rune -> Rune.isCurse(rune) && Rune.isEnabled(rune) && !isNotApplicable(stack, rune)).toList();
         if (kept.isEmpty()) {
             //Removed instead of set to false, so items with vanilla enchantments keep their glint
             stack.remove(REDataComponents.RUNES);
@@ -358,6 +360,15 @@ public class RuneHelper {
         return isOverloaded(stack) || getInactiveConditionTooltip(stack) != null;
     }
 
+    /**
+     * True if the rune is on an item it can't be applied to, e.g. because the items it can be applied to
+     * have changed after it was applied. Such runes (curses included) are disabled on the item, like disabled runes:
+     * no effect, they don't take sockets, curses don't grant sockets, and they can always be removed.
+     */
+    public static boolean isNotApplicable(ItemStack stack, Holder<Rune> rune) {
+        return !rune.value().canBeAppliedTo(stack);
+    }
+
     private record InactiveCondition(Predicate<ItemStack> condition, Component tooltip) {}
 
     //TODO Just return an empty list if no component is present
@@ -367,7 +378,7 @@ public class RuneHelper {
     }
 
     /**
-     * @param includeInactive if true, inactive runes (see {@link #areRunesInactive(ItemStack)}) are returned too (e.g. for tooltips)
+     * @param includeInactive if true, inactive runes (see {@link #areRunesInactive(ItemStack)} and {@link #isNotApplicable(ItemStack, Holder)}) are returned too (e.g. for tooltips)
      */
     @Nullable
     public static List<Holder<Rune>> getRunesByPriority(ItemStack stack, boolean ignoreStoredRune, boolean includeInactive) {
@@ -375,7 +386,7 @@ public class RuneHelper {
     }
 
     /**
-     * @param includeInactive if true, inactive runes (see {@link #areRunesInactive(ItemStack)}) are returned too (e.g. for tooltips)
+     * @param includeInactive if true, inactive runes (see {@link #areRunesInactive(ItemStack)} and {@link #isNotApplicable(ItemStack, Holder)}) are returned too (e.g. for tooltips)
      * @param checkInactiveConditions if false, only overloading makes runes inactive, the conditions registered with
      *                                {@link #registerInactiveCondition(Predicate, Component)} are ignored. Used when computing
      *                                the max durability, as conditions may depend on it (infinite recursion otherwise)
@@ -383,18 +394,23 @@ public class RuneHelper {
     @Nullable
     public static List<Holder<Rune>> getRunesByPriority(ItemStack stack, boolean ignoreStoredRune, boolean includeInactive, boolean checkInactiveConditions) {
         List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);
+        //The rune stored in a rune item isn't applied to it, so it's not checked for being applicable
+        boolean storedRune = false;
         if (runes == null) {
             if (ignoreStoredRune)
                 return null;
-            Holder<Rune> storedRune = stack.get(REDataComponents.STORED_RUNE);
-            if (storedRune == null)
+            Holder<Rune> stored = stack.get(REDataComponents.STORED_RUNE);
+            if (stored == null)
                 return null;
-            runes = List.of(storedRune);
+            runes = List.of(stored);
+            storedRune = true;
         }
         boolean inactive = !includeInactive && (checkInactiveConditions ? areRunesInactive(stack) : isOverloaded(stack));
+        boolean checkApplicable = !includeInactive && !storedRune;
         runes = runes.stream()
                 .filter(Rune::isEnabled)
                 .filter(rune -> !inactive || Rune.isCurse(rune))
+                .filter(rune -> !checkApplicable || !isNotApplicable(stack, rune))
                 .sorted(Comparator.comparingInt(holder -> holder.value().getPriority()))
                 .toList();
         return runes;

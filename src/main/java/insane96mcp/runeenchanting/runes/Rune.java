@@ -55,6 +55,8 @@ public abstract class Rune {
     private final int priority;
     @Nullable
     private String descriptionId;
+    @Nullable
+    private TagKey<Item> applicableToItemTag;
     private final Map<Field, ModConfigSpec.ConfigValue<?>> configValues = new LinkedHashMap<>();
 
     private boolean enabled = true;
@@ -112,8 +114,10 @@ public abstract class Rune {
     }
 
     public boolean canBeAppliedTo(ItemStack stack) {
-        TagKey<Item> tag = TagKey.create(Registries.ITEM, getApplicableToItemTag());
-        return stack.is(tag);
+        //Cached, as it's checked every time the item's active runes are read
+        if (this.applicableToItemTag == null)
+            this.applicableToItemTag = TagKey.create(Registries.ITEM, getApplicableToItemTag());
+        return stack.is(this.applicableToItemTag);
     }
 
     public abstract void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender);

@@ -69,6 +69,7 @@ public class RELanguageProvider extends LanguageProvider {
         add(RuneEnchanting.lang("unknown_curse"), "Unknown Curse");
         add(RuneEnchanting.lang("unknown_curse.description"), "Use or trigger this curse to discover it");
         add(RuneEnchanting.lang("disabled_rune"), "Disabled Rune");
+        add(RuneEnchanting.lang("not_applicable_rune"), "Inactive: this rune doesn't work on this item");
         add(RuneEnchanting.lang("disabled_rune.on_item"), "Please remove it");
         add(RuneEnchanting.lang("disabled_rune.rune_item"), "Right click to reroll it");
         add(RuneEnchanting.lang("disabled_rune.stored"), "Take it out of the table");
