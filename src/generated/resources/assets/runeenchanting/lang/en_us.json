@@ -381,7 +381,7 @@
   "runeenchanting.disabled_rune.stored": "Take it out of the table",
   "runeenchanting.encased_rune.tooltip": "Smelt to get a random rune",
   "runeenchanting.not_applicable_rune": "Inactive: this rune doesn't work on this item",
-  "runeenchanting.overloaded_runes": "Too many runes: runes are inactive. Remove them with a grindstone.",
+  "runeenchanting.overloaded_runes": "Too many runes: runes are inactive. Remove some in a Runic Table or with a grindstone.",
   "runeenchanting.sockets": "Sockets: %d/%d",
   "runeenchanting.sockets_with_curses": "Sockets: %d/%d (Curses: %d/%d)",
   "runeenchanting.unknown_curse": "Unknown Curse",

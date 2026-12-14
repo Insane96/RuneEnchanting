@@ -11,6 +11,7 @@
 * Lapis-fueled chance to not consume durability lowered (66.7% -> 60%), items last 2.5 times longer like with Enduring
 * Blood-fueled has been disabled: on items it's shown as a Disabled Rune, that can be removed, and rune items with it can be used to turn them into another rune
 * Runes and curses on items they can no longer be applied to (e.g. Magnetic on boots) are now disabled on that item and shown greyed out: they have no effect, don't take sockets (curses don't grant one) and can always be removed in a Runic Table or with a grindstone
+* The overloaded items tooltip now mentions the Runic Table too
 * Items with runes found in loot now roll the place's runes (75%) or any rune (25%) for each rune, instead of once for the whole item, so they can mix the two
   * Items no longer get fewer runes when the place has fewer runes for them than their enchantments
 * End Cities' runes now also include Hoppy, Momentum and Zippy

@@ -65,7 +65,7 @@ public class RELanguageProvider extends LanguageProvider {
         add(RuneEnchanting.lang("encased_rune.tooltip"), "Smelt to get a random rune");
         add(RuneEnchanting.lang("sockets"), "Sockets: %d/%d");
         add(RuneEnchanting.lang("sockets_with_curses"), "Sockets: %d/%d (Curses: %d/%d)");
-        add(RuneEnchanting.lang("overloaded_runes"), "Too many runes: runes are inactive. Remove them with a grindstone.");
+        add(RuneEnchanting.lang("overloaded_runes"), "Too many runes: runes are inactive. Remove some in a Runic Table or with a grindstone.");
         add(RuneEnchanting.lang("unknown_curse"), "Unknown Curse");
         add(RuneEnchanting.lang("unknown_curse.description"), "Use or trigger this curse to discover it");
         add(RuneEnchanting.lang("disabled_rune"), "Disabled Rune");
