@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:drown",
+    "minecraft:in_wall",
+    "minecraft:cramming",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:freeze",
+    "minecraft:lightning_bolt",
+    "minecraft:falling_anvil",
+    "minecraft:falling_stalactite",
+    "minecraft:falling_block",
+    "minecraft:fly_into_wall"
+  ]
+}

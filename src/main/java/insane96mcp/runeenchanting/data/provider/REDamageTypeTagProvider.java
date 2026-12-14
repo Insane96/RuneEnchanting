@@ -34,9 +34,11 @@ public class REDamageTypeTagProvider extends DamageTypeTagsProvider {
         this.tag(DamageTypeTags.NO_KNOCKBACK)
                 .add(BloodFueledRune.DAMAGE_TYPE, CurseOfBloodPactRune.DAMAGE_TYPE, ElectrocutionRune.DAMAGE_TYPE);
 
-        //Damage types protected by protection runes (Protection uses a blacklist instead)
-        this.tag(RERunes.PROTECTION.get().getDamageTypeTag())
-                .addTags(Tags.DamageTypes.IS_POISON, Tags.DamageTypes.IS_WITHER);
+        //Damage types protected by protection runes
+        this.tag(RERunes.ENVIRONMENTAL_PROTECTION.get().getDamageTypeTag())
+                .add(DamageTypes.DROWN, DamageTypes.IN_WALL, DamageTypes.CRAMMING, DamageTypes.CACTUS, DamageTypes.SWEET_BERRY_BUSH,
+                        DamageTypes.FREEZE, DamageTypes.LIGHTNING_BOLT, DamageTypes.FALLING_ANVIL, DamageTypes.FALLING_STALACTITE,
+                        DamageTypes.FALLING_BLOCK, DamageTypes.FLY_INTO_WALL);
         this.tag(RERunes.FIRE_PROTECTION.get().getDamageTypeTag())
                 .addTag(DamageTypeTags.IS_FIRE);
         this.tag(RERunes.BLAST_PROTECTION.get().getDamageTypeTag())

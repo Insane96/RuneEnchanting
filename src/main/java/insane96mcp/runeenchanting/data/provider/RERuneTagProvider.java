@@ -110,7 +110,7 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
                 RERunes.STEADY_FALL);
 
         add(ARMOR_ONLY,
-                RERunes.PROTECTION,
+                RERunes.ENVIRONMENTAL_PROTECTION,
                 RERunes.BLAST_PROTECTION,
                 RERunes.FIRE_PROTECTION,
                 RERunes.PROJECTILE_PROTECTION,

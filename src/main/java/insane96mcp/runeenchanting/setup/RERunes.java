@@ -91,7 +91,7 @@ public class RERunes {
     public static final DeferredHolder<Rune, ShatterburstRune> SHATTERBURST = register("shatterburst", new ShatterburstRune());
 
     // Armor
-    public static final DeferredHolder<Rune, ProtectionRune> PROTECTION = register("protection", new ProtectionRune());
+    public static final DeferredHolder<Rune, EnvironmentalProtectionRune> ENVIRONMENTAL_PROTECTION = register("environmental_protection", new EnvironmentalProtectionRune());
     public static final DeferredHolder<Rune, BlastProtectionRune> BLAST_PROTECTION = register("blast_protection", new BlastProtectionRune());
     public static final DeferredHolder<Rune, FireProtectionRune> FIRE_PROTECTION = register("fire_protection", new FireProtectionRune());
     public static final DeferredHolder<Rune, ProjectileProtectionRune> PROJECTILE_PROTECTION = register("projectile_protection", new ProjectileProtectionRune());
@@ -192,6 +192,8 @@ public class RERunes {
         //Curse of Inefficiency and Curse of Slow Strike have been merged into Curse of Slow Swing
         RUNES.addAlias(RuneEnchanting.id("curse_of_inefficiency"), RuneEnchanting.id("curse_of_slow_swing"));
         RUNES.addAlias(RuneEnchanting.id("curse_of_slow_strike"), RuneEnchanting.id("curse_of_slow_swing"));
+        //Protection has been replaced by Environmental Protection, items with Protection are loaded with Environmental Protection
+        RUNES.addAlias(RuneEnchanting.id("protection"), RuneEnchanting.id("environmental_protection"));
     }
 
     private static <T extends Rune> DeferredHolder<Rune, T> register(String id, T instance) {
