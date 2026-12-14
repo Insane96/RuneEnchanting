@@ -1,5 +1,6 @@
 # Upcoming
 * Encased Runes now need 1 rune, 3 lapis blocks and a diamond (from 2 runes, 5 lapis blocks and 2 gold blocks), so a rune is rerolled 1:1
+  * Also updated texture
 * Protection has been replaced by Environmental Protection: -30% damage from drowning, suffocation, cramming, cactus and sweet berry bushes, freezing, lightning, falling blocks (anvils, stalactites, ...) and flying into walls with an elytra
   * Items with Protection now have Environmental Protection
   * Other mods' damage types can be added to the `protected_by/environmental_protection` damage type tag
