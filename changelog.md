@@ -8,6 +8,7 @@
 * Magnetic can now only be applied to helmets, horse armor and wolf armor
 * Enduring now gives a 60% chance to not consume durability (items last 2.5 times longer), instead of +150% +80 durability
   * Items with Enduring lose the bonus durability: those that have already used more durability than they have without it break the next time they're used
+* Lapis-fueled chance to not consume durability lowered (66.7% -> 60%), items last 2.5 times longer like with Enduring
 * Items with runes found in loot now roll the place's runes (75%) or any rune (25%) for each rune, instead of once for the whole item, so they can mix the two
   * Items no longer get fewer runes when the place has fewer runes for them than their enchantments
 * End Cities' runes now also include Hoppy, Momentum and Zippy

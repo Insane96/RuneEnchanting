@@ -29,8 +29,8 @@ import java.util.function.Predicate;
 public class LapisFueledRune extends Rune {
     private static final Predicate<ItemStack> IS_LAPIS = stack -> stack.is(Items.LAPIS_LAZULI);
 
-    @Config(min = 0d, max = 1d, description = "Chance to not consume durability")
-    public static Double saveChance = 0.667d;
+    @Config(min = 0d, max = 1d, description = "Chance to not consume durability. 0.6 makes the item last 2.5 times longer")
+    public static Double saveChance = 0.6d;
     @Config(min = 0d, max = 1d, description = "Chance to consume a lapis lazuli when durability is saved")
     public static Double lapisConsumeChance = 0.1d;
     @Config(description = "If true, lapis lazuli inside shulker boxes and bundles in the inventory is used too. Lapis in the inventory is always consumed first")
