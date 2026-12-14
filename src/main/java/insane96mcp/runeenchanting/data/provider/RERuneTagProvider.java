@@ -155,7 +155,10 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
         add(LOOT_END_CITY_TREASURE,
                 RERunes.DOUBLE_JUMP,
                 RERunes.FEATHER_FALLING,
-                RERunes.GRAVITY_DEFYING);
+                RERunes.GRAVITY_DEFYING,
+                RERunes.HOPPY,
+                RERunes.MOMENTUM,
+                RERunes.ZIPPY);
         add(LOOT_PILLAGER_OUTPOST,
                 RERunes.MULTISHOT,
                 RERunes.PIERCING,

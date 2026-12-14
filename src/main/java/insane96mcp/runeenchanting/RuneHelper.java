@@ -236,8 +236,10 @@ public class RuneHelper {
     public static void addRandomRunes(ItemStack stack, int amount, RandomSource random, List<? extends Holder<Rune>> runePool) {
         if (amount <= 0) return;
 
+        List<Holder<Rune>> present = stack.getOrDefault(REDataComponents.RUNES, List.of());
         List<Holder<Rune>> eligible = runePool.stream()
                 .filter(holder -> Rune.isEnabled(holder)
+                        && !present.contains(holder)
                         && stack.is(TagKey.create(Registries.ITEM, holder.value().getApplicableToItemTag())))
                 .collect(Collectors.toCollection(ArrayList::new));
 

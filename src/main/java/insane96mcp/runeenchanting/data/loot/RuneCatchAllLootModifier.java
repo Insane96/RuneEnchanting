@@ -46,11 +46,7 @@ public class RuneCatchAllLootModifier extends LootModifier {
                 if (RuneFeature.disableExperience)
                     stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
                 // Location pool if a rune_loot modifier for this loot table ran before (e.g. items added by other modifiers after it)
-                List<? extends Holder<Rune>> pool = RuneLootModifier.resolveContextPool(context, stack, runeRegistry, allRunes);
-                List<? extends Holder<Rune>> compatibleRunes = pool.stream()
-                        .filter(h -> Rune.isEnabled(h) && h.value().canBeAppliedTo(stack))
-                        .toList();
-                RuneHelper.addRandomRunes(stack, enchantments.size(), context.getRandom(), compatibleRunes.isEmpty() ? allRunes : compatibleRunes);
+                RuneLootModifier.addRandomRunes(context, stack, enchantments.size(), runeRegistry, allRunes);
             }
             else if (stack.is(Items.ENCHANTED_BOOK)) {
                 var stored = stack.get(DataComponents.STORED_ENCHANTMENTS);

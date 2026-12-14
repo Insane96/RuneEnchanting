@@ -1,3 +1,8 @@
+# Upcoming
+* Items with runes found in loot now roll the place's runes (75%) or any rune (25%) for each rune, instead of once for the whole item, so they can mix the two
+  * Items no longer get fewer runes when the place has fewer runes for them than their enchantments
+* End Cities' runes now also include Hoppy, Momentum and Zippy
+
 # 1.6.8.0
 * Diamond and netherite equipment and diamond horse armor now have 3 sockets (from 4): stronger materials trade runes for stats
   * Items that already have 4 runes and no curses become overloaded (their runes stop working) until a rune is removed in the Runic Table
