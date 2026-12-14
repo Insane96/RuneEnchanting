@@ -3,6 +3,7 @@ package insane96mcp.runeenchanting.data.provider;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.runes.BloodFueledRune;
 import insane96mcp.runeenchanting.runes.ElectrocutionRune;
+import insane96mcp.runeenchanting.runes.ThornsRune;
 import insane96mcp.runeenchanting.runes.curse.CurseOfBloodPactRune;
 import insane96mcp.runeenchanting.setup.RERunes;
 import net.minecraft.core.HolderLookup;
@@ -53,6 +54,9 @@ public class REDamageTypeTagProvider extends DamageTypeTagsProvider {
                 .remove(Tags.DamageTypes.IS_WITHER);
         this.tag(RERunes.MELEE_PROTECTION.get().getDamageTypeTag())
                 .add(DamageTypes.PLAYER_ATTACK, DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO, DamageTypes.STING);
+        //Thorns reflects the same damage types Melee Protection reduces
+        this.tag(ThornsRune.REFLECTED_DAMAGE_TYPES)
+                .addTag(RERunes.MELEE_PROTECTION.get().getDamageTypeTag());
     }
 
     public String getName() {
