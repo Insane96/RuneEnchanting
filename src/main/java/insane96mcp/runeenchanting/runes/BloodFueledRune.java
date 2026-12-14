@@ -24,6 +24,12 @@ public class BloodFueledRune extends Rune {
     @Config(min = 0d, max = 1d, description = "Chance to hurt the player when durability is saved, bypassing enchantments (e.g. protection)")
     public static Double selfDamageChance = 0.1d;
 
+    public BloodFueledRune() {
+        super();
+        //Disabled: items with it show it as a Disabled Rune, that can be removed or rerolled
+        this.setEnabled(false);
+    }
+
     @Override
     public String getName() {
         return "Blood-fueled";
