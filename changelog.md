@@ -5,6 +5,7 @@
   * Other mods' damage types can be added to the `protected_by/environmental_protection` damage type tag
 * Thorns now always deals back 30% of the damage taken (before armor) to melee attackers, instead of a 35% chance to deal 1-2 damage. It can now only be applied to chestplates, elytras, horse armor and wolf armor
   * The damage types it reflects are in the new `reflected_by/thorns` damage type tag
+* Magnetic can now only be applied to helmets, horse armor and wolf armor
 * Items with runes found in loot now roll the place's runes (75%) or any rune (25%) for each rune, instead of once for the whole item, so they can mix the two
   * Items no longer get fewer runes when the place has fewer runes for them than their enchantments
 * End Cities' runes now also include Hoppy, Momentum and Zippy

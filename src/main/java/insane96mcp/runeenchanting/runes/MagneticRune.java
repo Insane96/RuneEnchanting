@@ -5,6 +5,7 @@ import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -39,7 +40,7 @@ public class MagneticRune extends Rune {
 
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
-        appender.addTag(REItemTagProvider.ARMOR)
+        appender.addTag(ItemTags.HEAD_ARMOR_ENCHANTABLE)
                 .addTag(REItemTagProvider.HORSE_ARMOR)
                 .addTag(REItemTagProvider.WOLF_ARMOR);
     }
