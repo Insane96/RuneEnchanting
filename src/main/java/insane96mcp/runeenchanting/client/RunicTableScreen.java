@@ -196,8 +196,8 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
             int buttonX = x + TOOL_LIST_WIDTH - REMOVE_BUTTON_WIDTH;
             if (hoveredRow == index)
                 blitTranslucentSprite(guiGraphics, ROW_HIGHLIGHTED_SPRITE, x, rowY, buttonX - x, ROW_HEIGHT);
-            //Runes that can no longer be applied to the tool are inactive, shown like the unavailable ones
-            int color = !Rune.isEnabled(rune) ? TEXT_DISABLED : RuneHelper.isNotApplicable(tool, rune) ? TEXT_UNAVAILABLE : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
+            //Runes that can no longer be applied to the tool and copies of a rune already listed are inactive, shown like the unavailable ones
+            int color = !Rune.isEnabled(rune) ? TEXT_DISABLED : RuneHelper.isNotApplicable(tool, rune) || RuneHelper.isDuplicate(this.toolRunes, index) ? TEXT_UNAVAILABLE : Rune.isCurse(rune) ? TEXT_CURSE : TEXT;
             String name = truncate(getDisplayName(rune).getString(), TOOL_LIST_WIDTH - REMOVE_BUTTON_WIDTH - 4);
             guiGraphics.drawString(this.font, name, x + 2, rowY + 2, color, false);
             boolean canRemove = RuneHelper.canRemoveRune(tool, rune) == RuneHelper.RemoveCheck.OK;
@@ -313,7 +313,9 @@ public class RunicTableScreen extends AbstractContainerScreen<RunicTableMenu> {
         if (toolRow >= 0) {
             Holder<Rune> rune = this.toolRunes.get(toolRow);
             List<Component> lines = getRuneTooltip(rune, tool, "disabled_rune.on_item");
-            if (Rune.isEnabled(rune) && RuneHelper.isNotApplicable(tool, rune))
+            if (Rune.isEnabled(rune) && RuneHelper.isDuplicate(this.toolRunes, toolRow))
+                lines.add(1, Component.translatable(RuneEnchanting.lang("duplicate_rune")).withStyle(ChatFormatting.RED));
+            else if (Rune.isEnabled(rune) && RuneHelper.isNotApplicable(tool, rune))
                 lines.add(1, Component.translatable(RuneEnchanting.lang("not_applicable_rune")).withStyle(ChatFormatting.RED));
             lines.add(CommonComponents.EMPTY);
             RuneHelper.RemoveCheck check = RuneHelper.canRemoveRune(tool, rune);

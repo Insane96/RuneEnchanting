@@ -70,8 +70,10 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @LoadFeature(module = RuneEnchanting.MAIN_MODULE, canBeDisabled = false)
 public class RuneFeature extends Feature {
@@ -356,8 +358,16 @@ public class RuneFeature extends Feature {
         boolean inactive = overloaded || inactiveTooltip != null;
         if (runes != null) {
             Player player = event.getEntity();
+            Set<Holder<Rune>> shown = new HashSet<>();
             for (Holder<Rune> holder : runes) {
                 boolean isCurse = Rune.isCurse(holder);
+                //Only the first copy of a rune works, the others are shown greyed out without description
+                if (!shown.add(holder)) {
+                    Component name = isCurse && mustLearnCurses && !CurseKnowledge.isLearned(player, holder) ? Component.translatable(RuneEnchanting.lang("unknown_curse")) : holder.value().getNameComponent();
+                    event.getToolTip().add(CommonComponents.space().append(getTooltipName(holder, name, ChatFormatting.DARK_GRAY)));
+                    event.getToolTip().add(CommonComponents.space().append(Component.translatable(RuneEnchanting.lang("duplicate_rune"))).withStyle(ChatFormatting.RED));
+                    continue;
+                }
                 boolean notApplicable = !stack.is(REItems.RUNE) && RuneHelper.isNotApplicable(stack, holder);
                 ChatFormatting color = notApplicable ? ChatFormatting.DARK_GRAY : isCurse ? ChatFormatting.RED : inactive ? ChatFormatting.DARK_GRAY : ChatFormatting.LIGHT_PURPLE;
                 if (isCurse && mustLearnCurses && !CurseKnowledge.isLearned(player, holder)) {

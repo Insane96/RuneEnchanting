@@ -2,6 +2,7 @@
 * Mace runes (Breach, Density, Wind Burst) now show the mace among the items they can be applied to in their tooltip
 * Fire Protection has been merged into Environmental Protection, which now also reduces fire damage by 30%
   * Items with Fire Protection now have Environmental Protection
+* Runes that are more than once on the same item (e.g. an item that had both Fire Protection and Environmental Protection) now work only once: the other copies are shown greyed out, have no effect, don't take sockets and can always be removed in a Runic Table or with a grindstone
 
 # 1.6.9.0
 * Encased Runes now need 1 rune, 3 lapis blocks and a diamond (from 2 runes, 5 lapis blocks and 2 gold blocks), so a rune is rerolled 1:1

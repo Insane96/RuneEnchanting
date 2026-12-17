@@ -376,6 +376,7 @@
   "runeenchanting.disabled_rune.on_item": "Please remove it",
   "runeenchanting.disabled_rune.rune_item": "Right click to reroll it",
   "runeenchanting.disabled_rune.stored": "Take it out of the table",
+  "runeenchanting.duplicate_rune": "Inactive: this rune is already on this item, please remove it",
   "runeenchanting.encased_rune.tooltip": "Smelt to get a random rune",
   "runeenchanting.not_applicable_rune": "Inactive: this rune doesn't work on this item",
   "runeenchanting.overloaded_runes": "Too many runes: runes are inactive. Remove some in a Runic Table or with a grindstone.",
