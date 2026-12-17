@@ -1,7 +1,7 @@
 # Upcoming
-* Mace runes (Breach, Density, Wind Burst) now show the mace among the items they can be applied to in their tooltip
 * Fire Protection has been merged into Environmental Protection, which now also reduces fire damage by 30%
   * Items with Fire Protection now have Environmental Protection
+* Mace runes (Breach, Density, Wind Burst) now show the mace among the items they can be applied to in their tooltip
 * Runes that are more than once on the same item (e.g. an item that had both Fire Protection and Environmental Protection) now work only once: the other copies are shown greyed out, have no effect, don't take sockets and can always be removed in a Runic Table or with a grindstone
 
 # 1.6.9.0
