@@ -1,3 +1,6 @@
+# Upcoming
+* Mace runes (Breach, Density, Wind Burst) now show the mace among the items they can be applied to in their tooltip
+
 # 1.6.9.0
 * Encased Runes now need 1 rune, 3 lapis blocks and a diamond (from 2 runes, 5 lapis blocks and 2 gold blocks), so a rune is rerolled 1:1
   * Also updated texture
