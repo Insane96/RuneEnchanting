@@ -13,7 +13,7 @@ public class EnvironmentalProtectionRune extends DamageReductionRune {
 
     @Override
     public String getDescription() {
-        return "Reduces damage taken from the environment (drowning, suffocation, cactus, freezing, lightning, falling blocks, flying into walls, ...)";
+        return "Reduces damage taken from the environment (fire, drowning, suffocation, cactus, freezing, lightning, falling blocks, flying into walls, ...)";
     }
 
     @Override

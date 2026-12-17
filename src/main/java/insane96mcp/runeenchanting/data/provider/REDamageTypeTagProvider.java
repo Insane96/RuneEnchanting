@@ -39,8 +39,7 @@ public class REDamageTypeTagProvider extends DamageTypeTagsProvider {
         this.tag(RERunes.ENVIRONMENTAL_PROTECTION.get().getDamageTypeTag())
                 .add(DamageTypes.DROWN, DamageTypes.IN_WALL, DamageTypes.CRAMMING, DamageTypes.CACTUS, DamageTypes.SWEET_BERRY_BUSH,
                         DamageTypes.FREEZE, DamageTypes.LIGHTNING_BOLT, DamageTypes.FALLING_ANVIL, DamageTypes.FALLING_STALACTITE,
-                        DamageTypes.FALLING_BLOCK, DamageTypes.FLY_INTO_WALL);
-        this.tag(RERunes.FIRE_PROTECTION.get().getDamageTypeTag())
+                        DamageTypes.FALLING_BLOCK, DamageTypes.FLY_INTO_WALL)
                 .addTag(DamageTypeTags.IS_FIRE);
         this.tag(RERunes.BLAST_PROTECTION.get().getDamageTypeTag())
                 .addTag(DamageTypeTags.IS_EXPLOSION);

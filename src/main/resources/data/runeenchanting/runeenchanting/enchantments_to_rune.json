@@ -10,7 +10,7 @@
   "minecraft:efficiency": "runeenchanting:efficiency",
   "minecraft:feather_falling": "runeenchanting:feather_falling",
   "minecraft:fire_aspect": "runeenchanting:flame",
-  "minecraft:fire_protection": "runeenchanting:fire_protection",
+  "minecraft:fire_protection": "runeenchanting:environmental_protection",
   "minecraft:flame": "runeenchanting:flame",
   "minecraft:fortune": "runeenchanting:luck",
   "minecraft:frost_walker": "runeenchanting:frost_walker",

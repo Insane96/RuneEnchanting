@@ -10,6 +10,7 @@
     "minecraft:falling_anvil",
     "minecraft:falling_stalactite",
     "minecraft:falling_block",
-    "minecraft:fly_into_wall"
+    "minecraft:fly_into_wall",
+    "#minecraft:is_fire"
   ]
 }

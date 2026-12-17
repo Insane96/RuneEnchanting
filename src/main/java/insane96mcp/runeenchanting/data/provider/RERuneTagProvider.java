@@ -112,7 +112,6 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
         add(ARMOR_ONLY,
                 RERunes.ENVIRONMENTAL_PROTECTION,
                 RERunes.BLAST_PROTECTION,
-                RERunes.FIRE_PROTECTION,
                 RERunes.PROJECTILE_PROTECTION,
                 RERunes.MELEE_PROTECTION,
                 RERunes.MAGIC_PROTECTION,
