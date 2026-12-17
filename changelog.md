@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.10.0
 * Fire Protection has been merged into Environmental Protection, which now also reduces fire damage by 30%
   * Items with Fire Protection now have Environmental Protection
 * Mace runes (Breach, Density, Wind Burst) now show the mace among the items they can be applied to in their tooltip
