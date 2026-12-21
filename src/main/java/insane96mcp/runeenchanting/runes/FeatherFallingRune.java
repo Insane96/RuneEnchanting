@@ -7,8 +7,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 
 public class FeatherFallingRune extends DamageReductionRune {
-    @Config
-    public static Double damageReduction = 0.75d;
+    @Config(min = 1, description = DESCRIPTION_DAMAGE_DIVISOR)
+    public static Double damageDivisor = 4.0d;
 
     @Override
     public void addItemsToApplicableTag(IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item> appender) {
@@ -28,7 +28,7 @@ public class FeatherFallingRune extends DamageReductionRune {
 
 
     @Override
-    public float damageReduction() {
-        return damageReduction.floatValue();
+    public float damageDivisor() {
+        return damageDivisor.floatValue();
     }
 }

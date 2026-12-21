@@ -7,14 +7,11 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.extensions.IAttributeExtension;
 
 import javax.annotation.Nullable;
@@ -29,16 +26,21 @@ public abstract class DamageReductionRune extends Rune {
                 .addTag(REItemTagProvider.HORSE_ARMOR);
     }
 
-    public abstract float damageReduction();
+    public static final String DESCRIPTION_DAMAGE_DIVISOR = "Damage taken is divided by this for each equipped item with the rune, with no cap (e.g. 1.7: 1 rune = 59% of the damage, 2 = 35%, 3 = 20%). If more protection runes reduce the same damage, only the strongest counts";
+
+    /**
+     * Damage is divided by this for each active copy of the rune on the entity's equipment
+     */
+    public abstract float damageDivisor();
 
     @Override
     public @Nullable String getInfo() {
-        return "Damage reduction: %s%% (max 80%% combined)";
+        return "Damage reduced by %sx per rune";
     }
 
     @Override
     public MutableComponent getInfoComponent() {
-        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(damageReduction() * 100));
+        return Component.translatable(getInfoTranslationKey(), IAttributeExtension.FORMAT.format(damageDivisor()));
     }
 
     /**
@@ -64,12 +66,5 @@ public abstract class DamageReductionRune extends Rune {
         if (damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
             return false;
         return damageSource.is(this.getDamageTypeTag()) != this.isBlacklist();
-    }
-
-    @Override
-    public float modifyDamageProtection(ServerLevel level, ItemStack stack, LivingEntity entity, DamageSource damageSource, float original, float protection) {
-        if (!shouldApply(damageSource))
-            return protection;
-        return protection + (this.damageReduction() * 25);
     }
 }

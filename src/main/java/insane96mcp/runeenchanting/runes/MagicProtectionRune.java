@@ -6,8 +6,8 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.world.item.Item;
 
 public class MagicProtectionRune extends DamageReductionRune {
-    @Config
-    public static Double damageReduction = 0.30d;
+    @Config(min = 1, description = DESCRIPTION_DAMAGE_DIVISOR)
+    public static Double damageDivisor = 1.7d;
 
     @Override
     public String getName() {
@@ -20,8 +20,8 @@ public class MagicProtectionRune extends DamageReductionRune {
     }
 
     @Override
-    public float damageReduction() {
-        return damageReduction.floatValue();
+    public float damageDivisor() {
+        return damageDivisor.floatValue();
     }
 
     @Override

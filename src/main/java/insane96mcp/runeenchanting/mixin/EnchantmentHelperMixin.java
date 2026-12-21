@@ -77,11 +77,6 @@ public class EnchantmentHelperMixin {
         return original || RuneHooks.isImmuneToDamage(level, entity, damageSource);
     }
 
-    @ModifyReturnValue(method = "getDamageProtection", at = @At("RETURN"))
-    private static float runeenchanting$getDamageProtection(float original, ServerLevel level, LivingEntity entity, DamageSource damageSource) {
-        return RuneHooks.modifyDamageProtection(original, level, entity, damageSource);
-    }
-
     @ModifyReturnValue(method = "modifyDamage", at = @At("RETURN"))
     private static float runeenchanting$modifyDamage(float original, ServerLevel level, ItemStack tool, Entity entity, DamageSource damageSource, float damage) {
         return RuneHooks.modifyDamage(level, tool, entity, damageSource, original);

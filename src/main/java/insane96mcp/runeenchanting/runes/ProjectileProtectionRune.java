@@ -3,8 +3,8 @@ package insane96mcp.runeenchanting.runes;
 import insane96mcp.insanelib.core.feature.config.Config;
 
 public class ProjectileProtectionRune extends DamageReductionRune {
-    @Config
-    public static Double damageReduction = 0.30d;
+    @Config(min = 1, description = DESCRIPTION_DAMAGE_DIVISOR)
+    public static Double damageDivisor = 1.7d;
 
     @Override
     public String getName() {
@@ -17,7 +17,7 @@ public class ProjectileProtectionRune extends DamageReductionRune {
     }
 
     @Override
-    public float damageReduction() {
-        return damageReduction.floatValue();
+    public float damageDivisor() {
+        return damageDivisor.floatValue();
     }
 }

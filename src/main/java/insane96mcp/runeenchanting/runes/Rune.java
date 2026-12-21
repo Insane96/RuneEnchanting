@@ -262,10 +262,6 @@ public abstract class Rune {
         return false;
     }
 
-    public float modifyDamageProtection(ServerLevel level, ItemStack stack, LivingEntity entity, DamageSource damageSource, float original, float protection) {
-        return protection;
-    }
-
     public float modifyDamage(ServerLevel level, ItemStack tool, Entity entity, DamageSource damageSource, float original, float damage) {
         return damage;
     }

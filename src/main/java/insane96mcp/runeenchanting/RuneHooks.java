@@ -5,11 +5,14 @@ import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.event.HurtItemStackEvent;
 import insane96mcp.insanelib.util.KillCredit;
 import insane96mcp.runeenchanting.compat.SupplementariesCompat;
+import insane96mcp.runeenchanting.runes.DamageReductionRune;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.runes.VibrationDetectionRune;
 import insane96mcp.runeenchanting.setup.REDataComponents;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.util.REUtils;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
@@ -432,8 +435,13 @@ public class RuneHooks extends Feature {
         return false;
     }
 
-    public static float modifyDamageProtection(float original, ServerLevel level, LivingEntity entity, DamageSource damageSource) {
-        float protection = original;
+    /**
+     * Returns the multiplier protection runes ({@link DamageReductionRune}) apply to the damage, after armor, resistance and vanilla protection.<br>
+     * Each rune type gives <code>1 / divisor^n</code>, n being the pieces of equipment (in their natural slot) having it active. When more rune types reduce the damage source, only the strongest (lowest multiplier) is used.<br>
+     * Damage in <code>minecraft:bypasses_enchantments</code> never reaches this (skipped by vanilla), <code>minecraft:bypasses_invulnerability</code> is skipped by {@link DamageReductionRune#shouldApply}
+     */
+    public static float getProtectionRuneMultiplier(LivingEntity entity, DamageSource damageSource) {
+        Object2IntMap<DamageReductionRune> counts = new Object2IntOpenHashMap<>();
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = entity.getItemBySlot(slot);
             EquipmentSlot naturalSlot = RuneEnchanting.getEquipmentSlotForItem(stack);
@@ -441,10 +449,18 @@ public class RuneHooks extends Feature {
             List<Holder<Rune>> runes = RuneHelper.getRunesByPriority(stack);
             if (runes == null) continue;
             for (Holder<Rune> holder : runes) {
-                protection = holder.value().modifyDamageProtection(level, stack, entity, damageSource, original, protection);
+                if (holder.value() instanceof DamageReductionRune rune && rune.shouldApply(damageSource))
+                    counts.mergeInt(rune, 1, Integer::sum);
             }
         }
-        return protection;
+        float multiplier = 1f;
+        for (Object2IntMap.Entry<DamageReductionRune> entry : counts.object2IntEntrySet()) {
+            float divisor = entry.getKey().damageDivisor();
+            if (divisor <= 1f)
+                continue;
+            multiplier = Math.min(multiplier, (float) (1d / Math.pow(divisor, entry.getIntValue())));
+        }
+        return multiplier;
     }
 
     public static float modifyDamage(ServerLevel level, ItemStack tool, Entity entity, DamageSource damageSource, float originalDamage) {
