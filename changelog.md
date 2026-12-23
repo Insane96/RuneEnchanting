@@ -2,6 +2,7 @@
 * Lowered Vibration Detection range (16 -> 12)
 * Fire Guardian cooldown increased (45s -> 90s)
   * The cooldown is now shown as a Fire Guardian Cooldown effect, that can't be removed with milk. It's on the wearer instead of the item, so changing chestplate no longer resets it
+* Explosive and Curse of Explosion now give the Primed effect, showing how long until the entity explodes. It can't be removed with milk
 * Runes no longer work in spectator mode (e.g. Vibration Detection, Magnetic, Double Jump)
 
 # 1.6.11.0

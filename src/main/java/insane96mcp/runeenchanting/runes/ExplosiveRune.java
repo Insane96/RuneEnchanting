@@ -7,6 +7,7 @@ import insane96mcp.runeenchanting.CurseKnowledge;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.setup.REAttachments;
+import insane96mcp.runeenchanting.setup.REMobEffects;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.setup.RESoundEvents;
 import insane96mcp.runeenchanting.util.REUtils;
@@ -17,6 +18,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -29,7 +31,8 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 public class ExplosiveRune extends Rune {
-    public static final ResourceLocation NBT_TIME = RuneEnchanting.id("explosive/time");
+    ///No longer written (the delay is now the Primed effect), only removed from entities saved with it
+    private static final ResourceLocation NBT_LEGACY_TIME = RuneEnchanting.id("explosive/time");
     public static final ResourceLocation NBT_POWER = RuneEnchanting.id("explosive/power");
     public static final ResourceLocation NBT_DESTROY_BLOCKS = RuneEnchanting.id("explosive/destroy_blocks");
     public static final ResourceLocation NBT_ATTACKER = RuneEnchanting.id("explosive/attacker");
@@ -70,10 +73,10 @@ public class ExplosiveRune extends Rune {
             return;
         if (!REUtils.isAttackCharged(damageSource))
             return;
-        long explodeAt = level.getGameTime() + (long) (delaySeconds * 20);
-        if (!ModNBTData.contains(attacked, NBT_TIME))
+        LivingEntity livingAttacked = (LivingEntity) attacked;
+        if (!livingAttacked.hasEffect(REMobEffects.PRIMED))
             playPrimedSound(level, attacked);
-        ModNBTData.put(attacked, NBT_TIME, explodeAt);
+        applyPrimed(livingAttacked, delaySeconds);
         ModNBTData.put(attacked, NBT_POWER, explosionPower.floatValue());
         ModNBTData.put(attacked, NBT_DESTROY_BLOCKS, destroyBlocks);
         ModNBTData.put(attacked, NBT_ATTACKER, damageSource.getEntity().getUUID());
@@ -86,27 +89,38 @@ public class ExplosiveRune extends Rune {
         tickScheduledExplosion(level, entity);
     }
 
-    /// Ticks the explosion scheduled on the entity, by either Explosive or Curse of Explosion (they share the same data)
+    /// (Re)applies the Primed effect, resetting the delay. Without particles, the fuse ones are spawned by {@link #tickScheduledExplosion}
+    public static void applyPrimed(LivingEntity entity, double delaySeconds) {
+        entity.removeEffect(REMobEffects.PRIMED);
+        entity.addEffect(new MobEffectInstance(REMobEffects.PRIMED, Math.max(1, (int) (delaySeconds * 20)), 0, false, false, true));
+    }
+
+    /// Ticks the explosion scheduled on the entity, by either Explosive or Curse of Explosion (they share the same data).<br>
+    /// The entity explodes on the last tick of the Primed effect. It's not done in {@link net.neoforged.neoforge.event.entity.living.MobEffectEvent.Expired}, as that's
+    /// fired while vanilla iterates the entity's effects: if the explosion changed them (e.g. a Totem of Undying) the effect would not be removed and would explode again.<br>
+    /// If the effect is gone (removed by a command, death, ...) the explosion is defused and its data cleared
     public static void tickScheduledExplosion(ServerLevel level, LivingEntity entity) {
-        if (!ModNBTData.contains(entity, NBT_TIME)
-                || entity.isDeadOrDying())
+        if (entity.isDeadOrDying())
             return;
-        long explodeAt = ModNBTData.get(entity, NBT_TIME, Long.class);
-        long remaining = explodeAt - level.getGameTime();
-        if (remaining > 0) {
-            spawnFuseParticles(level, entity, remaining);
+        MobEffectInstance primed = entity.getEffect(REMobEffects.PRIMED);
+        if (primed == null) {
+            if (ModNBTData.contains(entity, NBT_POWER) || ModNBTData.contains(entity, NBT_LEGACY_TIME))
+                clearExplosionData(entity);
             return;
         }
-        float power = ModNBTData.get(entity, NBT_POWER, Float.class);
-        boolean shouldDestroyBlocks = ModNBTData.get(entity, NBT_DESTROY_BLOCKS, Boolean.class);
-        ModNBTData.remove(entity, NBT_TIME);
-        ModNBTData.remove(entity, NBT_POWER);
-        ModNBTData.remove(entity, NBT_DESTROY_BLOCKS);
+        if (primed.getDuration() > 1) {
+            spawnFuseParticles(level, entity, primed.getDuration());
+            return;
+        }
+        //Without data (e.g. the effect given with a command) Explosive's values are used
+        boolean hasData = ModNBTData.contains(entity, NBT_POWER);
+        float power = hasData ? ModNBTData.get(entity, NBT_POWER, Float.class) : explosionPower.floatValue();
+        boolean shouldDestroyBlocks = hasData ? ModNBTData.get(entity, NBT_DESTROY_BLOCKS, Boolean.class) : destroyBlocks;
         UUID attackerUUID = ModNBTData.get(entity, NBT_ATTACKER, UUID.class);
-        ModNBTData.remove(entity, NBT_ATTACKER);
-        ItemStack weapon = entity.removeData(REAttachments.EXPLOSIVE_WEAPON);
+        ItemStack weapon = entity.getData(REAttachments.EXPLOSIVE_WEAPON);
         boolean fromCurse = ModNBTData.contains(entity, NBT_FROM_CURSE);
-        ModNBTData.remove(entity, NBT_FROM_CURSE);
+        clearExplosionData(entity);
+        entity.removeEffect(REMobEffects.PRIMED);
         Entity attacker = attackerUUID != null ? level.getEntity(attackerUUID) : null;
         // The explosion has no source entity, otherwise the attacker would be excluded from its damage. The attacker is only
         // the causing entity of the damage (no direct entity, so it doesn't count as a melee hit) and the one asked for griefing
@@ -118,6 +132,15 @@ public class ExplosiveRune extends Rune {
                 griefing ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
         if (fromCurse)
             CurseKnowledge.reveal(entity, RERunes.CURSE_OF_EXPLOSION);
+    }
+
+    private static void clearExplosionData(LivingEntity entity) {
+        ModNBTData.remove(entity, NBT_LEGACY_TIME);
+        ModNBTData.remove(entity, NBT_POWER);
+        ModNBTData.remove(entity, NBT_DESTROY_BLOCKS);
+        ModNBTData.remove(entity, NBT_ATTACKER);
+        ModNBTData.remove(entity, NBT_FROM_CURSE);
+        entity.removeData(REAttachments.EXPLOSIVE_WEAPON);
     }
 
     /// Fuse-like particles at the entity's feet, more frequent as the explosion approaches

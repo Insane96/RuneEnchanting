@@ -5,6 +5,7 @@ import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.runes.ExplosiveRune;
 import insane96mcp.runeenchanting.runes.Rune;
+import insane96mcp.runeenchanting.setup.REMobEffects;
 import insane96mcp.runeenchanting.setup.RERunes;
 import insane96mcp.runeenchanting.util.REUtils;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -82,10 +83,9 @@ public class CurseOfExplosionRune extends Rune {
 
     /// Schedules (or postpones, if already scheduled) the explosion of the wielder
     private static void scheduleExplosion(ServerLevel level, LivingEntity wielder) {
-        long explodeAt = level.getGameTime() + (long) (delaySeconds * 20);
-        if (!ModNBTData.contains(wielder, ExplosiveRune.NBT_TIME))
+        if (!wielder.hasEffect(REMobEffects.PRIMED))
             ExplosiveRune.playPrimedSound(level, wielder);
-        ModNBTData.put(wielder, ExplosiveRune.NBT_TIME, explodeAt);
+        ExplosiveRune.applyPrimed(wielder, delaySeconds);
         ModNBTData.put(wielder, ExplosiveRune.NBT_POWER, explosionPower.floatValue());
         ModNBTData.put(wielder, ExplosiveRune.NBT_DESTROY_BLOCKS, destroyBlocks);
         ModNBTData.put(wielder, ExplosiveRune.NBT_FROM_CURSE, true);

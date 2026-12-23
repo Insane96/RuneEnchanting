@@ -33,4 +33,8 @@ public class REMobEffects {
     ///Applied by Fire Guardian when it activates, the rune can't activate again while the entity has it
     public static final DeferredHolder<MobEffect, MobEffect> FIRE_GUARDIAN_COOLDOWN = REGISTRY.register("fire_guardian_cooldown",
             () -> new ILMobEffect(MobEffectCategory.NEUTRAL, 0xE4772B, false));
+
+    ///The entity explodes when it ends, applied by Explosive and Curse of Explosion. The explosion's data is stored on the entity, see {@link insane96mcp.runeenchanting.runes.ExplosiveRune#tickScheduledExplosion}
+    public static final DeferredHolder<MobEffect, MobEffect> PRIMED = REGISTRY.register("primed",
+            () -> new ILMobEffect(MobEffectCategory.HARMFUL, 0xD93A1F, false));
 }

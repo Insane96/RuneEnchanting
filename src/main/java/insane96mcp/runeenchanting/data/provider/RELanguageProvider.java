@@ -40,6 +40,7 @@ public class RELanguageProvider extends LanguageProvider {
         add(REMobEffects.MOVEMENT_MOMENTUM.get(), "Momentum (moving)");
         add(REMobEffects.ATTACK_MOMENTUM.get(), "Momentum (attacking)");
         add(REMobEffects.FIRE_GUARDIAN_COOLDOWN.get(), "Fire Guardian Cooldown");
+        add(REMobEffects.PRIMED.get(), "Primed");
 
         add("item.runeenchanting.rune", "Rune");
         add("item.runeenchanting.encased_rune", "Encased Rune");

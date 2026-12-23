@@ -34,6 +34,7 @@
   "effect.runeenchanting.fire_guardian_cooldown": "Fire Guardian Cooldown",
   "effect.runeenchanting.mining_momentum": "Momentum (mining)",
   "effect.runeenchanting.movement_momentum": "Momentum (moving)",
+  "effect.runeenchanting.primed": "Primed",
   "emi.info.runeenchanting.encased_rune": "Turns a Rune you don't need into a random new one. Smelting it in a Furnace takes a long time.",
   "emi.info.runeenchanting.rune": "Runes replace enchanting. Each Rune gives an item an effect, like an enchantment.",
   "emi.info.runeenchanting.rune.apply": "To apply a Rune, combine the item with it in an Anvil, or use a Runic Table. Each item has a limited number of Sockets, shown in its tooltip. A Grindstone takes all the Runes off an item and gives them back.",
