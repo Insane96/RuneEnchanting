@@ -2,7 +2,7 @@ package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
-import insane96mcp.runeenchanting.setup.REDataComponents;
+import insane96mcp.runeenchanting.setup.REMobEffects;
 import insane96mcp.runeenchanting.setup.RESoundEvents;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
@@ -23,7 +23,7 @@ public class FireGuardianRune extends Rune {
     @Config(description = "Duration of the fire resistance effect in seconds")
     public static Double resistanceDuration = 15d;
     @Config(description = "Cooldown between activations in seconds")
-    public static Double cooldown = 45d;
+    public static Double cooldown = 90d;
 
     @Override
     public String getName() { return "Fire Guardian"; }
@@ -55,11 +55,11 @@ public class FireGuardianRune extends Rune {
                 || !(event.getEntity().level() instanceof ServerLevel level)
                 || !event.getSource().is(DamageTypeTags.IS_FIRE)
                 || event.getEntity().getEffect(MobEffects.FIRE_RESISTANCE) != null
-                || stack.getOrDefault(REDataComponents.FIRE_GUARDIAN_LAST_USED, 0L) + cooldown * 20d > level.getGameTime())
+                || event.getEntity().hasEffect(REMobEffects.FIRE_GUARDIAN_COOLDOWN))
             return;
 
         event.getEntity().addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, (int) (resistanceDuration * 20d)));
-        stack.set(REDataComponents.FIRE_GUARDIAN_LAST_USED, level.getGameTime());
+        event.getEntity().addEffect(new MobEffectInstance(REMobEffects.FIRE_GUARDIAN_COOLDOWN, (int) (cooldown * 20d), 0, false, false, true));
         event.getEntity().playSound(RESoundEvents.FIRE_GUARDIAN.get());
         event.setNewDamage(0);
     }

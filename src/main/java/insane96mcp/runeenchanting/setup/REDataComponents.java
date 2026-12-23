@@ -81,6 +81,7 @@ public class REDataComponents {
                     .networkSynchronized(ByteBufCodecs.INT)
                     .build());
 
+    ///No longer written (Fire Guardian's cooldown is now the {@link REMobEffects#FIRE_GUARDIAN_COOLDOWN} effect), kept registered only to load old items
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> FIRE_GUARDIAN_LAST_USED =
             REGISTRY.register("fire_guardian_last_used", () -> DataComponentType.<Long>builder()
                     .persistent(Codec.LONG)

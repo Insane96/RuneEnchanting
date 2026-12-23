@@ -31,6 +31,7 @@
   "death.attack.runeenchanting.blood_pact": "%1$s's was consumed by the blood pact",
   "death.attack.runeenchanting.electrocution": "%1$s was electrocuted",
   "effect.runeenchanting.attack_momentum": "Momentum (attacking)",
+  "effect.runeenchanting.fire_guardian_cooldown": "Fire Guardian Cooldown",
   "effect.runeenchanting.mining_momentum": "Momentum (mining)",
   "effect.runeenchanting.movement_momentum": "Momentum (moving)",
   "emi.info.runeenchanting.encased_rune": "Turns a Rune you don't need into a random new one. Smelting it in a Furnace takes a long time.",

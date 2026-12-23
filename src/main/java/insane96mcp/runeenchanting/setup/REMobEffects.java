@@ -29,4 +29,8 @@ public class REMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> ATTACK_MOMENTUM = REGISTRY.register("attack_momentum",
             () -> new ILMobEffect(MobEffectCategory.BENEFICIAL, MOMENTUM_COLOR, false)
                     .addAttributeModifier(Attributes.ATTACK_SPEED, RuneEnchanting.id("effect.attack_momentum"), ATTACK_MOMENTUM_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+
+    ///Applied by Fire Guardian when it activates, the rune can't activate again while the entity has it
+    public static final DeferredHolder<MobEffect, MobEffect> FIRE_GUARDIAN_COOLDOWN = REGISTRY.register("fire_guardian_cooldown",
+            () -> new ILMobEffect(MobEffectCategory.NEUTRAL, 0xE4772B, false));
 }
