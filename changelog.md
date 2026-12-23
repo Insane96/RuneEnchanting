@@ -1,3 +1,6 @@
+# Upcoming
+* Rune tooltips now also show the brush, flint and steel, carrot on a stick and warped fungus on a stick among the items they can be applied to
+
 # 1.6.12.0
 * Lowered Vibration Detection range (16 -> 12)
 * Fire Guardian cooldown increased (45s -> 90s)

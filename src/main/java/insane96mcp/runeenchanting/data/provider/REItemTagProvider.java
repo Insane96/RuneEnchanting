@@ -70,7 +70,7 @@ public class REItemTagProvider extends ItemTagsProvider {
         tag(DISPLAY_ON_RUNE)
                 .add(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.DIAMOND_AXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE)
                 .add(Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)
-                .add(Items.SHEARS, Items.FISHING_ROD, Items.BOW, Items.CROSSBOW, Items.TRIDENT, Items.MACE, Items.SHIELD, Items.ELYTRA)
+                .add(Items.SHEARS, Items.BRUSH, Items.FLINT_AND_STEEL, Items.FISHING_ROD, Items.CARROT_ON_A_STICK, Items.WARPED_FUNGUS_ON_A_STICK, Items.BOW, Items.CROSSBOW, Items.TRIDENT, Items.MACE, Items.SHIELD, Items.ELYTRA)
                 .add(Items.DIAMOND_HORSE_ARMOR, Items.WOLF_ARMOR);
         tag(DEFAULT_SOCKETS)
                 .addTag(ItemTags.DURABILITY_ENCHANTABLE)
