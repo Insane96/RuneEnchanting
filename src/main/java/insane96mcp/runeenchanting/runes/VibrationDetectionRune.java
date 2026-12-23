@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 
 public class VibrationDetectionRune extends Rune {
     @Config(description = "Range (in blocks) within which sounds are detected")
-    public static Double range = 16d;
+    public static Double range = 12d;
     @Config(description = "Duration in seconds the sound source glows for")
     public static Double glowDuration = 1d;
     @Config(min = 0, max = 1, description = "Chance for the glowing effect to be applied")

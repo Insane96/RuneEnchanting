@@ -1,3 +1,6 @@
+# Upcoming
+* Lowered Vibration Detection range (16 -> 12)
+
 # 1.6.11.0
 * Protection runes have been reworked: each rune now reduces damage by 1.7x (Feather Falling 4x) for each piece of equipment having it, with no cap (previously -30% each, -75% Feather Falling, up to -80% combined)
   * E.g. Melee Protection on 1/2/3/4 pieces: 59% / 35% / 20% / 12% of the damage taken
