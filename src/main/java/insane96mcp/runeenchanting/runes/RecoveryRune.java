@@ -4,7 +4,6 @@ import insane96mcp.insanelib.core.ModNBTData;
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
-import insane96mcp.runeenchanting.setup.REDataComponents;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -67,9 +66,6 @@ public class RecoveryRune extends Rune {
     public void tickEffects(ServerLevel level, ItemStack stack, LivingEntity entity) {
         if ((entity.tickCount + entity.getId()) % 20 != 0)
             return;
-        // Items saved before the damage was moved to the entity
-        if (stack.has(REDataComponents.STORED_DAMAGE))
-            stack.remove(REDataComponents.STORED_DAMAGE);
         float damageToRegenStored = ModNBTData.get(entity, NBT_STORED_DAMAGE, Float.class);
         if (damageToRegenStored <= 0)
             return;

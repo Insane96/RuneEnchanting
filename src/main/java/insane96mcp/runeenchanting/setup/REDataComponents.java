@@ -49,13 +49,6 @@ public class REDataComponents {
                     .networkSynchronized(ByteBufCodecs.FLOAT)
                     .build());
 
-    ///No longer used, Recovery now stores it on the entity. Kept registered so items saved with it can still be loaded (Recovery removes it)
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> STORED_DAMAGE =
-            REGISTRY.register("stored_damage", () -> DataComponentType.<Float>builder()
-                    .persistent(Codec.FLOAT)
-                    .networkSynchronized(ByteBufCodecs.FLOAT)
-                    .build());
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> ELECTROCUTION_CHARGE =
             REGISTRY.register("electrocution_charge", () -> DataComponentType.<Float>builder()
                     .persistent(Codec.FLOAT)
@@ -79,12 +72,5 @@ public class REDataComponents {
             REGISTRY.register("charged_jump", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.INT)
-                    .build());
-
-    ///No longer written (Fire Guardian's cooldown is now the {@link REMobEffects#FIRE_GUARDIAN_COOLDOWN} effect), kept registered only to load old items
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> FIRE_GUARDIAN_LAST_USED =
-            REGISTRY.register("fire_guardian_last_used", () -> DataComponentType.<Long>builder()
-                    .persistent(Codec.LONG)
-                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
                     .build());
 }
