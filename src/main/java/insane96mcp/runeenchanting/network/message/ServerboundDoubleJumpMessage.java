@@ -30,7 +30,7 @@ public record ServerboundDoubleJumpMessage() implements CustomPacketPayload {
         context.enqueueWork(() -> {
             ServerPlayer player = (ServerPlayer) context.player();
             ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-            if (!RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
+            if (player.isSpectator() || !RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
                 return;
             int damage = DoubleJumpRune.durabilityConsumed;
             if (damage <= 0)

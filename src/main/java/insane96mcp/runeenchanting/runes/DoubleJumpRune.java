@@ -61,7 +61,7 @@ public class DoubleJumpRune extends Rune {
     @OnlyIn(Dist.CLIENT)
     public static void tryDoubleJump(LocalPlayer player) {
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-        if (RuneEnchanting.getEquipmentSlotForItem(boots) != EquipmentSlot.FEET || !RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
+        if (player.isSpectator() || RuneEnchanting.getEquipmentSlotForItem(boots) != EquipmentSlot.FEET || !RuneHelper.hasRune(boots, RERunes.DOUBLE_JUMP))
             return;
         if (canJumpNormally(player))
             return;

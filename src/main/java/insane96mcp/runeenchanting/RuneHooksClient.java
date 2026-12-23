@@ -21,7 +21,6 @@ import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.BlockDestructionProgress;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -64,10 +63,7 @@ public class RuneHooksClient {
     @SubscribeEvent
     public static void onSprintCheck(PlayerSprintEvent event) {
         LocalPlayer player = event.getPlayer();
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            ItemStack stack = player.getItemBySlot(slot);
-            RuneHooks.forRunes(stack, slot, rune -> rune.onSprintCheck(event, stack));
-        }
+        RuneHooks.forEquipmentForRunes(player, (stack, rune) -> rune.onSprintCheck(event, stack));
     }
 
     @SubscribeEvent

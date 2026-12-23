@@ -508,6 +508,9 @@ public class RuneHooks extends Feature {
     }
 
     public static void tickEffects(ServerLevel level, LivingEntity entity) {
+        //Runes don't tick in spectator, but their effects are kept as they are instead of being removed (e.g. Healthy's max health, that would lose health)
+        if (entity.isSpectator())
+            return;
         boolean removeInactiveEffects = (entity.tickCount + entity.getId()) % 5 == 0;
         Set<Rune> activeRunes = removeInactiveEffects ? new HashSet<>() : null;
         forEquipmentForRunes(entity, (stack, rune) -> {
@@ -647,6 +650,9 @@ public class RuneHooks extends Feature {
     }
 
     static void forEquipmentForRunes(LivingEntity entity, BiConsumer<ItemStack, Rune> action) {
+        //Runes don't work in spectator
+        if (entity.isSpectator())
+            return;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = entity.getItemBySlot(slot);
             forRunes(stack, slot, rune -> action.accept(stack, rune));

@@ -98,6 +98,10 @@ A block (`setup/REBlocks`, `REBlockEntities`, `REMenus`; classes in `block/`, `m
 - `RERecipeProvider.java` — generates recipes (encased rune, rune reforging, runic table).
 - `REBlockTagProvider.java` / `REBlockLootProvider.java` — block tags (mineable, `extra_breakable_with_shears`) and the runic table loot table.
 
+### Spectator
+
+Runes don't work in spectator: `RuneHooks.forEquipmentForRunes` (all equipment hooks, `tickEffects`, `onLocationChanged`, sprint check, ...) and `RuneHelper.hasRuneOnArmor` skip spectators, `RuneHooks.tickEffects` returns before `removeEffects` (effects are kept as they are, e.g. Healthy's max health), Vibration Detection ignores sounds of spectators and Double Jump checks it on both sides. Runes' attribute modifiers stay applied, like vanilla enchantments'.
+
 ### Mixins
 
 All declared in `runeenchanting.mixins.json`. Server-side:

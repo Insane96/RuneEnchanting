@@ -104,7 +104,8 @@ public class RuneHelper {
     }
 
     public static boolean hasRuneOnArmor(LivingEntity entity, Holder<Rune> rune) {
-        if (!Rune.isEnabled(rune))
+        //Runes don't work in spectator
+        if (!Rune.isEnabled(rune) || entity.isSpectator())
             return false;
         for (ItemStack stack : entity.getArmorAndBodyArmorSlots()) {
             List<Holder<Rune>> runes = stack.get(REDataComponents.RUNES);

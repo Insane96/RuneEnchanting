@@ -53,6 +53,7 @@ public class VibrationDetectionRune extends Rune {
 
     public static void onEntitySound(ServerLevel level, Entity source) {
         if (!(source instanceof LivingEntity)
+                || source.isSpectator()
                 || !Rune.isEnabled(RERunes.VIBRATION_DETECTION)
                 || source.getRandom().nextFloat() >= chance)
             return;
