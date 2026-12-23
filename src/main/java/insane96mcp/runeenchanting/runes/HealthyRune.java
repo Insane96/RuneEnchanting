@@ -62,8 +62,8 @@ public class HealthyRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        EquipmentSlot slot = RuneEnchanting.getEquipmentSlotForItem(event.getItemStack());
-        event.addModifier(Attributes.MAX_HEALTH, new AttributeModifier(RuneEnchanting.id("healthy_" + slot.getName()), bonusHealth, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(slot));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.MAX_HEALTH, new AttributeModifier(modifierId("healthy", slot), bonusHealth, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 
     ///Whether the stack gives the bonus max health when in the given slot

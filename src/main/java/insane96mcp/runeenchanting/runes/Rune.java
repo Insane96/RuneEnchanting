@@ -24,6 +24,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -201,6 +202,17 @@ public abstract class Rune {
     public void onLivingFall(LivingFallEvent event, ItemStack stack) {}
 
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {}
+
+    /**
+     * The id of an attribute modifier given by an item with a rune: {@code runeenchanting:<name>/<slot>}, like vanilla's enchantments.
+     * Vanilla removes the modifiers of an unequipped item by id, so modifiers with the same id given by items in different slots
+     * (e.g. Reach on a weapon and on the chestplate) would replace each other, and unequipping one item would remove the other's too.
+     * {@code slot} must be the group of a single slot (e.g. {@link EquipmentSlotGroup#MAINHAND} or {@link EquipmentSlotGroup#bySlot}),
+     * not one covering more slots (e.g. {@link EquipmentSlotGroup#ARMOR}), or items in different slots would share the id again.
+     */
+    public static ResourceLocation modifierId(String name, EquipmentSlotGroup slot) {
+        return RuneEnchanting.id(name).withSuffix("/" + slot.getSerializedName());
+    }
 
     public float modifyEnchantmentDamage(LivingEntity attacker, Entity attacked, float damage, float originalDamage, DamageSource damageSource, ItemStack stack) {
         return damage;

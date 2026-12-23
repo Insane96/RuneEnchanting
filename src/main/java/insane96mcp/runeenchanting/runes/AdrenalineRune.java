@@ -57,6 +57,7 @@ public class AdrenalineRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
         Tool tool = event.getItemStack().get(DataComponents.TOOL);
         if (tool != null) {
             float toolSpeed = tool.rules().stream()
@@ -64,9 +65,9 @@ public class AdrenalineRune extends Rune {
                     .map(r -> r.speed().get())
                     .max(Float::compare)
                     .orElse(tool.defaultMiningSpeed());
-            event.addModifier(Attributes.MINING_EFFICIENCY, new AttributeModifier(RuneEnchanting.id("adrenaline"), toolSpeed * getSpeedBonus(event.getItemStack(), maxBonusMiningSpeed.floatValue()), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+            event.addModifier(Attributes.MINING_EFFICIENCY, new AttributeModifier(modifierId("adrenaline", slot), toolSpeed * getSpeedBonus(event.getItemStack(), maxBonusMiningSpeed.floatValue()), AttributeModifier.Operation.ADD_VALUE), slot);
         }
-        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(RuneEnchanting.id("adrenaline"), getSpeedBonus(event.getItemStack(), maxBonusAttackSpeed.floatValue()), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(modifierId("adrenaline", slot), getSpeedBonus(event.getItemStack(), maxBonusAttackSpeed.floatValue()), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
     }
 
     public static float getSpeedBonus(ItemStack stack, float maxBonus) {

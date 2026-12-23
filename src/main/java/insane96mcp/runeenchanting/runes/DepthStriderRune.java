@@ -49,6 +49,7 @@ public class DepthStriderRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(RuneEnchanting.id("depth_strider"), waterMovementEfficiency, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(modifierId("depth_strider", slot), waterMovementEfficiency, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 }

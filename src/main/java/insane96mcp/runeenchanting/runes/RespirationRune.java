@@ -49,6 +49,7 @@ public class RespirationRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.OXYGEN_BONUS, new AttributeModifier(RuneEnchanting.id("respiration"), oxygenBonus, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.OXYGEN_BONUS, new AttributeModifier(modifierId("respiration", slot), oxygenBonus, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 }

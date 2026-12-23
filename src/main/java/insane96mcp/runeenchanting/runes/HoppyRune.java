@@ -48,7 +48,8 @@ public class HoppyRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.JUMP_STRENGTH, new AttributeModifier(RuneEnchanting.id("hoppy"), bonusJumpHeight, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.JUMP_STRENGTH, new AttributeModifier(modifierId("hoppy", slot), bonusJumpHeight, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
     }
 
     @Override

@@ -39,7 +39,8 @@ public class CurseOfExposureRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(ILAttributes.MOB_DETECTION_RANGE, new AttributeModifier(RuneEnchanting.id("curse_of_exposure"), detectionRangeIncrease, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(ILAttributes.MOB_DETECTION_RANGE, new AttributeModifier(modifierId("curse_of_exposure", slot), detectionRangeIncrease, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 
     @Override

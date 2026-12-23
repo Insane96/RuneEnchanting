@@ -55,6 +55,7 @@ public class CurseOfUnhurriedRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(RuneEnchanting.id("curse_of_unhurried"), -speedReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(modifierId("curse_of_unhurried", slot), -speedReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
     }
 }

@@ -82,6 +82,6 @@ public class CurseOfSlowSwingRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(RuneEnchanting.id("curse_of_slow_swing"), -attackSpeedReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
+        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(modifierId("curse_of_slow_swing", EquipmentSlotGroup.MAINHAND), -attackSpeedReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
     }
 }

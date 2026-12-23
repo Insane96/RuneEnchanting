@@ -96,7 +96,7 @@ public class EarthbendRune extends Rune {
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
         if (!(event.getItemStack().getItem() instanceof DiggerItem))
             return;
-        event.addModifier(Attributes.BLOCK_BREAK_SPEED, new AttributeModifier(RuneEnchanting.id("earthbend"), -miningSpeedPenalty, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND);
+        event.addModifier(Attributes.BLOCK_BREAK_SPEED, new AttributeModifier(modifierId("earthbend", EquipmentSlotGroup.MAINHAND), -miningSpeedPenalty, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND);
     }
 
     @Override

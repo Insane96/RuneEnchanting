@@ -49,6 +49,7 @@ public class StepUpRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.STEP_HEIGHT, new AttributeModifier(RuneEnchanting.id("step_up"), bonusStepHeight, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.STEP_HEIGHT, new AttributeModifier(modifierId("step_up", slot), bonusStepHeight, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 }

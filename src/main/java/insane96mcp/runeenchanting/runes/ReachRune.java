@@ -49,7 +49,8 @@ public class ReachRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(RuneEnchanting.id("reach"), bonusReach, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
-        event.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(RuneEnchanting.id("reach"), bonusReach, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(modifierId("reach", slot), bonusReach, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
+        event.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(modifierId("reach", slot), bonusReach, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
     }
 }

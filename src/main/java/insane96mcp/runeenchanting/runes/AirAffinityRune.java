@@ -27,6 +27,7 @@ public class AirAffinityRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(ILAttributes.OFF_GROUND_MINING_SPEED, new AttributeModifier(RuneEnchanting.id("air_affinity"), 1, AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(ILAttributes.OFF_GROUND_MINING_SPEED, new AttributeModifier(modifierId("air_affinity", slot), 1, AttributeModifier.Operation.ADD_VALUE), slot);
     }
 }

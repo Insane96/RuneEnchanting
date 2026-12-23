@@ -66,6 +66,7 @@ public class EfficiencyRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
         Tool tool = event.getItemStack().get(DataComponents.TOOL);
         if (tool != null) {
             float toolSpeed = tool.rules().stream()
@@ -73,7 +74,7 @@ public class EfficiencyRune extends Rune {
                     .map(r -> r.speed().get())
                     .max(Float::compare)
                     .orElse(tool.defaultMiningSpeed());
-            event.addModifier(Attributes.MINING_EFFICIENCY, new AttributeModifier(RuneEnchanting.id("efficiency"), toolSpeed * bonusMiningSpeed + bonusFlatMiningSpeed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+            event.addModifier(Attributes.MINING_EFFICIENCY, new AttributeModifier(modifierId("efficiency", slot), toolSpeed * bonusMiningSpeed + bonusFlatMiningSpeed, AttributeModifier.Operation.ADD_VALUE), slot);
         }
     }
 }

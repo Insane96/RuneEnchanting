@@ -48,7 +48,8 @@ public class SprintPactRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(RuneEnchanting.id("sprint_pact"), bonusSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(modifierId("sprint_pact", slot), bonusSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), slot);
     }
 
     @Override

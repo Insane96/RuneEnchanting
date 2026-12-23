@@ -1,7 +1,6 @@
 package insane96mcp.runeenchanting.runes;
 
 import insane96mcp.insanelib.core.feature.config.Config;
-import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.util.REUtils;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -58,7 +57,7 @@ public class SharpnessRune extends Rune {
         //Bows and crossbows aren't melee weapons, their bonus is applied to arrows
         if (event.getItemStack().getItem() instanceof ProjectileWeaponItem)
             return;
-        event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(RuneEnchanting.id("sharpness"), bonusDamage, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
+        event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(modifierId("sharpness", EquipmentSlotGroup.MAINHAND), bonusDamage, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
     }
 
     //Melee and thrown tridents get the bonus from the attack damage modifier

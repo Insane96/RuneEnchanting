@@ -49,6 +49,7 @@ public class ZippyRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(RuneEnchanting.id("zippy"), bonusSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(modifierId("zippy", slot), bonusSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
     }
 }

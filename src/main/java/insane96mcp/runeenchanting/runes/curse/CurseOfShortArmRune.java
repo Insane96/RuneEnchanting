@@ -1,7 +1,6 @@
 package insane96mcp.runeenchanting.runes.curse;
 
 import insane96mcp.insanelib.core.feature.config.Config;
-import insane96mcp.runeenchanting.RuneEnchanting;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import insane96mcp.runeenchanting.runes.Rune;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -54,7 +53,7 @@ public class CurseOfShortArmRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(RuneEnchanting.id("curse_of_short_arm"), -reachReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
-        event.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(RuneEnchanting.id("curse_of_short_arm"), -reachReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
+        event.addModifier(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(modifierId("curse_of_short_arm", EquipmentSlotGroup.MAINHAND), -reachReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
+        event.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(modifierId("curse_of_short_arm", EquipmentSlotGroup.MAINHAND), -reachReduction, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
     }
 }

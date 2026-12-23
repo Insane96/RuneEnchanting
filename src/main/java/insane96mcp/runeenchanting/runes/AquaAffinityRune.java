@@ -27,6 +27,7 @@ public class AquaAffinityRune extends Rune {
 
     @Override
     public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-        event.addModifier(Attributes.SUBMERGED_MINING_SPEED, new AttributeModifier(RuneEnchanting.id("aqua_affinity"), 4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack())));
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(RuneEnchanting.getEquipmentSlotForItem(event.getItemStack()));
+        event.addModifier(Attributes.SUBMERGED_MINING_SPEED, new AttributeModifier(modifierId("aqua_affinity", slot), 4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), slot);
     }
 }
