@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import insane96mcp.runeenchanting.RuneHooks;
-import insane96mcp.runeenchanting.runes.InvulnerabilityRune;
+import insane96mcp.runeenchanting.runes.IFramedRune;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -21,22 +21,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LivingEntityMixin {
     @ModifyExpressionValue(method = "hurt", at = @At(value = "CONSTANT", args = "floatValue=10.0", ordinal = 0))
     private float runeenchanting$invulnerabilityTime(float original) {
-        return InvulnerabilityRune.getInvulnerableTime((LivingEntity) (Object) this, original);
+        return IFramedRune.getInvulnerableTime((LivingEntity) (Object) this, original);
     }
 
     @ModifyExpressionValue(method = "hurt", at = @At(value = "CONSTANT", args = "intValue=10", ordinal = 0))
     private int runeenchanting$hurtDuration(int original) {
-        return InvulnerabilityRune.getHurtDuration((LivingEntity) (Object) this, original);
+        return IFramedRune.getHurtDuration((LivingEntity) (Object) this, original);
     }
 
     @ModifyExpressionValue(method = "handleDamageEvent", at = @At(value = "CONSTANT", args = "intValue=10", ordinal = 0))
     private int runeenchanting$hurtDuration2(int original) {
-        return InvulnerabilityRune.getHurtDuration((LivingEntity) (Object) this, original);
+        return IFramedRune.getHurtDuration((LivingEntity) (Object) this, original);
     }
 
     @ModifyExpressionValue(method = "animateHurt", at = @At(value = "CONSTANT", args = "intValue=10", ordinal = 0))
     private int runeenchanting$hurtDuration3(int original) {
-        return InvulnerabilityRune.getHurtDuration((LivingEntity) (Object) this, original);
+        return IFramedRune.getHurtDuration((LivingEntity) (Object) this, original);
     }
 
     @Inject(method = "onChangedBlock", at = @At("TAIL"))

@@ -1,3 +1,7 @@
+# Upcoming
+* Invulnerability has been renamed to I-Framed
+  * Items with Invulnerability now have I-Framed
+
 # 1.6.12.1
 * Rune tooltips now also show the brush, flint and steel, carrot on a stick and warped fungus on a stick among the items they can be applied to
 * Fixed Reach on the chestplate stopping working after switching away from a held item with Reach, until the chestplate lost durability

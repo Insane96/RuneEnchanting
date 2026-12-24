@@ -87,7 +87,7 @@ public class RERuneTagProvider extends TagsProvider<Rune> {
                 RERunes.AIR_AFFINITY,
                 RERunes.VINDICATION,
                 RERunes.RECOVERY,
-                RERunes.INVULNERABILITY,
+                RERunes.I_FRAMED,
                 RERunes.FIRE_GUARDIAN,
                 RERunes.CURSE_OF_FRENZY);
 

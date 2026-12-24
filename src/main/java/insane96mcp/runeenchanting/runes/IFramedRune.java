@@ -13,12 +13,12 @@ import net.neoforged.neoforge.common.extensions.IAttributeExtension;
 
 import javax.annotation.Nullable;
 
-public class InvulnerabilityRune extends Rune {
+public class IFramedRune extends Rune {
     @Config(description = "Ticks subtracted from the invulnerability threshold and added to hurt duration after being hit")
     public static Integer bonusInvulnerability = 10;
 
     @Override
-    public String getName() { return "Invulnerability"; }
+    public String getName() { return "I-Framed"; }
 
     @Override
     public String getDescription() { return "Increases the time you're invulnerable after a hit"; }
@@ -41,14 +41,14 @@ public class InvulnerabilityRune extends Rune {
     }
 
     public static float getInvulnerableTime(LivingEntity entity, float original) {
-        if (!Rune.isEnabled(RERunes.INVULNERABILITY))
+        if (!Rune.isEnabled(RERunes.I_FRAMED))
             return original;
-        return RuneHelper.hasRuneOnArmor(entity, RERunes.INVULNERABILITY) ? original - bonusInvulnerability : original;
+        return RuneHelper.hasRuneOnArmor(entity, RERunes.I_FRAMED) ? original - bonusInvulnerability : original;
     }
 
     public static int getHurtDuration(LivingEntity entity, int original) {
-        if (!Rune.isEnabled(RERunes.INVULNERABILITY))
+        if (!Rune.isEnabled(RERunes.I_FRAMED))
             return original;
-        return RuneHelper.hasRuneOnArmor(entity, RERunes.INVULNERABILITY) ? original + bonusInvulnerability : original;
+        return RuneHelper.hasRuneOnArmor(entity, RERunes.I_FRAMED) ? original + bonusInvulnerability : original;
     }
 }

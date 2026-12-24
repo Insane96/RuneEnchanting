@@ -111,7 +111,7 @@ public class RERunes {
     public static final DeferredHolder<Rune, AirAffinityRune> AIR_AFFINITY = register("air_affinity", new AirAffinityRune());
     public static final DeferredHolder<Rune, VindicationRune> VINDICATION = register("vindication", new VindicationRune());
     public static final DeferredHolder<Rune, RecoveryRune> RECOVERY = register("recovery", new RecoveryRune());
-    public static final DeferredHolder<Rune, InvulnerabilityRune> INVULNERABILITY = register("invulnerability", new InvulnerabilityRune());
+    public static final DeferredHolder<Rune, IFramedRune> I_FRAMED = register("i_framed", new IFramedRune());
     public static final DeferredHolder<Rune, FireGuardianRune> FIRE_GUARDIAN = register("fire_guardian", new FireGuardianRune());
     public static final DeferredHolder<Rune, AbsorbingRune> ABSORBING = register("absorbing", new AbsorbingRune());
 
@@ -195,6 +195,8 @@ public class RERunes {
         RUNES.addAlias(RuneEnchanting.id("protection"), RuneEnchanting.id("environmental_protection"));
         //Fire Protection has been merged into Environmental Protection, items with Fire Protection are loaded with Environmental Protection (duplicates are inactive, see RuneHelper.isDuplicate)
         RUNES.addAlias(RuneEnchanting.id("fire_protection"), RuneEnchanting.id("environmental_protection"));
+        //Invulnerability has been renamed to I-Framed, items with Invulnerability are loaded with I-Framed
+        RUNES.addAlias(RuneEnchanting.id("invulnerability"), RuneEnchanting.id("i_framed"));
     }
 
     private static <T extends Rune> DeferredHolder<Rune, T> register(String id, T instance) {
