@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.13.0
 * Invulnerability has been renamed to I-Framed
   * Items with Invulnerability now have I-Framed
 * Wooden equipment can now have 2 curses (like leather)
