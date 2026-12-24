@@ -2,6 +2,6 @@
     "item": "#insanelib:equipment/wooden",
     "components": {
         "runeenchanting:sockets": 4,
-        "runeenchanting:curse_sockets": 1
+        "runeenchanting:curse_sockets": 2
     }
 }

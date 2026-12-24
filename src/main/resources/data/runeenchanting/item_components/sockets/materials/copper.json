@@ -1,7 +1,7 @@
 {
     "item": "#insanelib:equipment/copper",
     "components": {
-        "runeenchanting:sockets": 4,
+        "runeenchanting:sockets": 5,
         "runeenchanting:curse_sockets": 1
     }
 }

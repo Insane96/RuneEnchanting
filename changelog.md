@@ -1,6 +1,8 @@
 # Upcoming
 * Invulnerability has been renamed to I-Framed
   * Items with Invulnerability now have I-Framed
+* Wooden equipment can now have 2 curses (like leather)
+* Copper equipment now has 5 sockets (was 4)
 
 # 1.6.12.1
 * Rune tooltips now also show the brush, flint and steel, carrot on a stick and warped fungus on a stick among the items they can be applied to
