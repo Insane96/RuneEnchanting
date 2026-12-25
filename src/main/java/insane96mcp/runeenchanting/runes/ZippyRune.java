@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 
 public class ZippyRune extends Rune {
     @Config
-    public static Double bonusSpeed = 0.15d;
+    public static Double bonusSpeed = 0.1d;
 
     @Override
     public String getName() {

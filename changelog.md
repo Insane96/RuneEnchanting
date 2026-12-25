@@ -1,5 +1,6 @@
 # Upcoming
 * Lowered Sprinty sprint speed bonus (+20% -> +15%)
+* Lowered Zippy movement speed bonus (+15% -> +10%)
 
 # 1.6.13.0
 * Invulnerability has been renamed to I-Framed
