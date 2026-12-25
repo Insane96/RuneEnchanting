@@ -1,4 +1,4 @@
-# Upcoming
+# 1.6.14.0
 * Lowered Sprinty sprint speed bonus (+20% -> +15%)
 * Lowered Zippy movement speed bonus (+15% -> +10%)
 
