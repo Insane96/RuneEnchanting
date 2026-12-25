@@ -27,7 +27,7 @@ public class SprintyRune extends Rune {
     private static final ResourceLocation MODIFIER_ID = RuneEnchanting.id("sprinty");
 
     @Config(min = 0d, description = "Movement speed bonus while sprinting (not while swimming), applied multiplicatively on top of the sprint speed")
-    public static Double bonusSprintSpeed = 0.2d;
+    public static Double bonusSprintSpeed = 0.15d;
     @Config(min = 0d, description = "Extra hunger exhaustion while sprinting, as a percentage of the vanilla sprint exhaustion")
     public static Double extraExhaustion = 0.5d;
     @Config(min = 0d, description = "Extra stamina consumed while sprinting, as a percentage of the normal consumption. Only applied if Stamina is installed")

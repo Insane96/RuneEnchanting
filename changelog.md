@@ -1,3 +1,6 @@
+# Upcoming
+* Lowered Sprinty sprint speed bonus (+20% -> +15%)
+
 # 1.6.13.0
 * Invulnerability has been renamed to I-Framed
   * Items with Invulnerability now have I-Framed
